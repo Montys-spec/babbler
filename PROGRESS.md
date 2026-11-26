@@ -274,7 +274,7 @@
     `round.js` now switches the fade off while refilling the card (`.card.no-anim` in style.css).
     Measured in the browser: the answer stays invisible until you tap.
   - `sw.js`: cache "talk-it-v7".
-  - Status: tested by Claude in the browser. Committed, not pushed yet.
+  - Status: tested by Claude in the browser. Committed and published.
 
 ## iPhone: install & transfer progress
 1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ (address keeps the old name) → Teilen (□↑) →
