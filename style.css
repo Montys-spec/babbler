@@ -317,6 +317,198 @@ h2 {
   gap: 16px;
 }
 
+/* ---------- Fortschritt page (stats.js) ---------- */
+
+.stats-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.stats-title {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.stats-lead {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.stats-note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.stats-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stats-row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.stats-num {
+  color: var(--mint);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Two fills on top of each other: "gekonnt" (soft) under "sicher" (full) */
+.stats-bar {
+  position: relative;
+}
+
+.stats-bar .bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.stats-bar .bar-fill-soft {
+  background: var(--mint);
+  opacity: 0.3;
+}
+
+.stats-topic .stats-row-head {
+  font-size: 0.9rem;
+}
+
+.stats-group {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* gekonnt · sicher · insgesamt */
+.stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stats-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  background: var(--surface-2);
+  border-radius: 12px;
+}
+
+.stats-tile-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-tile-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* The five Niveaus as a short route */
+.level-route {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.level-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.level-step-mark {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.level-step.done .level-step-mark {
+  color: var(--on-mint);
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.level-step.current .level-step-mark {
+  color: var(--mint);
+  border: 2px solid var(--mint);
+}
+
+.level-step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.level-step-name {
+  font-weight: 600;
+}
+
+.level-step.ahead .level-step-name {
+  color: var(--muted);
+}
+
+.level-step-need {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stats-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  font-size: 0.95rem;
+}
+
+.stats-list dd {
+  margin: 0;
+  text-align: right;
+}
+
+.stats-card .stats-link {
+  margin-top: 0;
+  align-self: flex-start;
+  padding-left: 0;
+}
+
 /* "Sicherung speichern · Sicherung laden" */
 .data-links {
   display: flex;
@@ -371,87 +563,39 @@ h1 {
   color: var(--muted);
 }
 
-/* Etappe (10 blocks) + overall bar */
-.overview {
+/* The calm progress line: Niveau, a thin bar, what is missing; opens the Fortschritt page */
+.progress-entry {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  width: 100%;
   padding: 18px 20px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
+  cursor: pointer;
 }
 
-.overview-row {
+.progress-entry-head {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.overview-head {
-  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-weight: 600;
+  gap: 12px;
 }
 
-.overview-num {
-  color: var(--mint);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.journey-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.journey-title {
-  font-size: 1.25rem;
+.progress-entry-title {
+  font-size: 1.1rem;
   font-weight: 700;
-}
-
-/* The Etappe as 10 blocks; the one in progress fills partly */
-.segments {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 5px;
-}
-
-.segment {
-  height: 12px;
-  border-radius: 4px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-
-.segment-fill {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--green-2), var(--mint));
-  transition: width 0.4s;
 }
 
 .journey-hint {
   margin: 0;
   font-size: 0.85rem;
+  line-height: 1.4;
   color: var(--muted);
-}
-
-.overview-total {
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-}
-
-.overview-total .overview-head {
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.total-num {
-  font-variant-numeric: tabular-nums;
 }
 
 .bar {

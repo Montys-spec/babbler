@@ -45,48 +45,13 @@ function practiceItems(list, kind) {
 
 // ---------- Start screen ----------
 
-const SEGMENTS = 10;  // the Etappe bar is drawn as 10 small blocks
-
-// The current Etappe as 10 blocks; the block you are working on fills partly.
-function showEtappe() {
-  const etappe = etappeInfo();
-  $("etappe-title").textContent = "Etappe " + etappe.number;
-  $("etappe-count").textContent = etappe.done + " / " + etappe.size;
-  const left = etappe.size - etappe.done;
-  $("etappe-hint").textContent =
-    "Noch " + left + (left === 1 ? " gelöste Aufgabe" : " gelöste Aufgaben") + " bis Etappe " + (etappe.number + 1);
-
-  const perSegment = etappe.size / SEGMENTS;
-  const segments = $("etappe-segments");
-  segments.innerHTML = "";
-  for (let i = 0; i < SEGMENTS; i++) {
-    const fill = Math.min(Math.max((etappe.done - i * perSegment) / perSegment, 0), 1);
-    const segment = document.createElement("span");
-    segment.className = "segment";
-    const inner = document.createElement("span");
-    inner.className = "segment-fill";
-    inner.style.width = fill * 100 + "%";
-    segment.append(inner);
-    segments.append(segment);
-  }
-}
-
-// Your Niveau (level.js) and the way to the next one: words and grammar topics needed,
-// and what the next Niveau brings. (The vocabulary Stufen still open by themselves – cards.js.)
+// The calm progress line: your Niveau (level.js) and what is missing for the next one.
+// Tapping it opens the Fortschritt page (stats.js).
 function showLevel() {
   const info = levelInfo();
   $("level-title").textContent = "Niveau " + info.level + " · " + info.name;
-  $("level-count").textContent = info.level + " / " + LEVELS.length;
-  if (!info.next) {
-    $("level-hint").textContent = "Höchstes Niveau erreicht";
-    $("level-bar").style.width = "100%";
-    return;
-  }
-  const { words: w, grammar: g } = info.next;
-  $("level-hint").textContent =
-    "Für Niveau " + info.next.level + ": " + w.have + " / " + w.need + " Wörter · " +
-    g.have + " / " + g.need + " Grammatik-Themen · neu: " + info.next.unlocks;
-  $("level-bar").style.width = ((w.have / w.need + g.have / g.need) / 2) * 100 + "%";
+  $("level-hint").textContent = levelHintText(info);
+  $("level-bar").style.width = levelShare(info) * 100 + "%";
 }
 
 // The line under "Üben": which sections a session has at this Niveau.
@@ -102,7 +67,6 @@ function sessionSummary() {
 }
 
 function showStart() {
-  showEtappe();
   showLevel();
   $("session-summary").textContent = sessionSummary();
   showTopicPicker(false);

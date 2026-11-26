@@ -15,7 +15,6 @@ let missedCards = [];  // word/sentence cards answered wrong (for "Fehler wieder
 let missedSpots = [];  // "Fehler finden" sentences that were judged wrongly
 let missedGaps = [];   // gap sentences answered wrong
 let revealed = false;  // has the hidden side of the current card been shown?
-let etappeAtStart = 1; // to notice when an Etappe was completed during the round
 let levelAtStart = 1;  // to notice when a new Niveau was reached (level.js)
 
 // The swipe gesture; answer() runs once the card has flown off screen.
@@ -32,7 +31,6 @@ function playRound(list) {
   missedCards = [];
   missedSpots = [];
   missedGaps = [];
-  etappeAtStart = etappeInfo().number;
   levelAtStart = currentLevel();
   showTask();
 }
@@ -220,13 +218,10 @@ function showRoundResult() {
   }
   sectionList.classList.toggle("hidden", sectionScores.length === 0);
 
-  // Etappe: completed during this round, or how far into it you are now
-  const etappe = etappeInfo();
-  $("etappe-result-text").textContent =
-    etappe.number > etappeAtStart
-      ? "Etappe " + (etappe.number - 1) + " geschafft – weiter mit Etappe " + etappe.number
-      : "Etappe " + etappe.number + " · " + etappe.done + " / " + etappe.size;
-  $("etappe-result-bar").style.width = (etappe.done / etappe.size) * 100 + "%";
+  // The way to the next Niveau after this round (level.js)
+  const info = levelInfo();
+  $("level-result-text").textContent = "Niveau " + info.level + " · " + levelHintText(info);
+  $("level-result-bar").style.width = levelShare(info) * 100 + "%";
 
   // New Niveau reached during this session? Say what it brings.
   const level = currentLevel();

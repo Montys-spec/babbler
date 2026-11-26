@@ -6,7 +6,7 @@
 //
 // When you add a new file to the app, add it to FILES below.
 
-const CACHE = "babbler-v4";
+const CACHE = "babbler-v5";
 const NETWORK_TIMEOUT = 4000;  // ms – after this, use the kept copy instead of waiting
 
 const FILES = [
@@ -28,6 +28,7 @@ const FILES = [
   "listen.js",
   "speak.js",
   "level.js",
+  "stats.js",
   "backup.js",
   "app.js",
   "data/vocab.json",

@@ -60,22 +60,45 @@ function currentLevel() {
   return level;
 }
 
-// Everything the start screen needs: current Niveau and the way to the next one.
+// Current Niveau and the way to the next one (start screen, result screen, Fortschritt page).
+// "from" is what the current Niveau needed, so bars can show the way between the two Niveaus.
 function levelInfo() {
   const level = currentLevel();
+  const now = LEVELS[level - 1];
   const next = LEVELS[level];  // undefined at the highest Niveau
   const known = knownWordCount();
   const grammar = finishedGrammarCount();
   return {
     level: level,
-    name: LEVELS[level - 1].name,
+    name: now.name,
+    known: known,
+    grammar: grammar,
     next: next && {
       level: level + 1,
       unlocks: next.unlocks,
-      words: { have: Math.min(known, next.words), need: next.words },
-      grammar: { have: Math.min(grammar, next.grammar), need: next.grammar },
+      words: { have: Math.min(known, next.words), need: next.words, from: now.words },
+      grammar: { have: Math.min(grammar, next.grammar), need: next.grammar, from: now.grammar },
     },
   };
+}
+
+// "Noch 46 Wörter und 1 Grammatik-Thema bis Niveau 2 · neu: Hören"
+function levelHintText(info) {
+  if (!info.next) return "Höchstes Niveau erreicht";
+  const { words: w, grammar: g } = info.next;
+  const missing = [];
+  if (w.have < w.need) missing.push(w.need - w.have + (w.need - w.have === 1 ? " Wort" : " Wörter"));
+  if (g.have < g.need) {
+    missing.push(g.need - g.have + (g.need - g.have === 1 ? " Grammatik-Thema" : " Grammatik-Themen"));
+  }
+  return "Noch " + missing.join(" und ") + " bis Niveau " + info.next.level + " · neu: " + info.next.unlocks;
+}
+
+// How far along the way to the next Niveau (0–1): words and grammar count half each.
+function levelShare(info) {
+  if (!info.next) return 1;
+  const part = ({ have, need, from }) => Math.max(have - from, 0) / (need - from);
+  return (part(info.next.words) + part(info.next.grammar)) / 2;
 }
 
 function sessionPlan() {

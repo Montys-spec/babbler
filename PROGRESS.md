@@ -214,6 +214,18 @@
   - "No gamification" made precise: no points, streaks, badges or rewards; showing progress is fine.
   - New commit rule: the agent tests each step itself and may commit without asking; **pushing**
     (= publishing on GitHub Pages) still only after Monty says so.
+  - **Calmer progress display** (Monty's choice "C: calm + detail page"): the start screen shows only
+    one line – "Niveau 2 · Grundlagen", a thin bar for the way to the next Niveau and what is missing
+    ("Noch 80 Wörter und 2 Grammatik-Themen bis Niveau 3 · neu: Sprechen"). The Etappe blocks are gone
+    from the start and result screens; the result screen shows the same Niveau line.
+  - Tapping the line opens the new **Fortschritt** page (`stats.js`): Niveau with separate bars for
+    words and grammar plus the route of all five Niveaus; words gekonnt / sicher / insgesamt and every
+    topic (grouped by Stufe, two-tone bar: light = gekonnt, strong = sicher); grammar with a link to all
+    explanations; solved tasks, current Etappe, sentences and conversations.
+  - `level.js`: `levelHintText` and `levelShare` (bar = way from the current Niveau to the next,
+    words and grammar half each). `sw.js`: cache "babbler-v5", `stats.js` added.
+  - Status: tested by Claude in the browser (dark + light, iPhone size, fresh / middle / highest
+    Niveau texts, links back and forth, result screen, no errors). Committed, not pushed yet.
 
 ## iPhone: install & transfer progress
 1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ → Teilen (□↑) →
@@ -229,7 +241,7 @@
 - `util.js` – small helpers (find element, switch screen, shuffle, random number)
 - `progress.js` – saving progress and choosing which cards come next (card box system)
 - `rules.js` – counting right/wrong per grammar rule, weighted picking
-- `journey.js` – Etappen: counting solved tasks
+- `journey.js` – Etappen: counting solved tasks (shown on the Fortschritt page)
 - `cards.js` – turns words/sentences into cards (direction, sentence levels), coloured articles
 - `audio.js` – pronunciation (🔊)
 - `swipe.js` – the drag/swipe gesture for the card
@@ -237,7 +249,8 @@
 - `spot.js` – one "Fehler finden" task
 - `quiz.js` – multiple choice, fill the gap, typing
 - `grammar.js` – grammar units: current unit, explanations, Grammatik screen
-- `level.js` – Niveau 1–5 and the session plan per Niveau
+- `level.js` – Niveau 1–5, the session plan per Niveau, the progress line text
+- `stats.js` – the Fortschritt page (all progress details)
 - `listen.js` – listening tasks (hear → choose, dictation)
 - `speak.js` – speaking: conversations as self-check cards
 - `app.js` – start screen, putting a round together, loading the data, registers the service worker

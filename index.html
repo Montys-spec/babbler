@@ -26,21 +26,16 @@
         <p class="subtitle">Italienisch für jeden Tag</p>
       </div>
 
-      <!-- Progress in Etappen (journey.js) plus one thin overall bar; filled in by app.js -->
-      <div class="overview">
-        <div class="journey-head">
-          <span id="etappe-title" class="journey-title"></span>
-          <span id="etappe-count" class="overview-num"></span>
-        </div>
-        <div id="etappe-segments" class="segments"></div>
-        <p id="etappe-hint" class="journey-hint"></p>
-        <!-- Niveau (level.js) and the way to the next one -->
-        <div class="overview-row overview-total">
-          <span class="overview-head"><span id="level-title"></span><span id="level-count" class="total-num"></span></span>
-          <span class="bar bar-thin"><span id="level-bar" class="bar-fill"></span></span>
-          <span id="level-hint" class="journey-hint"></span>
-        </div>
-      </div>
+      <!-- Kept calm: only the Niveau (level.js) and the way to the next one.
+           Tapping it opens the Fortschritt page with all details (stats.js). -->
+      <button id="btn-progress" class="progress-entry">
+        <span class="progress-entry-head">
+          <span id="level-title" class="progress-entry-title"></span>
+          <span class="chevron chevron-right" aria-hidden="true"></span>
+        </span>
+        <span class="bar bar-thin"><span id="level-bar" class="bar-fill"></span></span>
+        <span id="level-hint" class="journey-hint"></span>
+      </button>
 
       <!-- The app puts the session together; you just press "Üben". -->
       <div class="start-actions">
@@ -110,6 +105,15 @@
         <div id="grammar-detail-body" class="explanation"></div>
         <button id="btn-grammar-back" class="btn btn-ghost">Zurück zur Übersicht</button>
       </div>
+    </section>
+
+    <!-- Fortschritt: everything about your progress in one place (stats.js) -->
+    <section id="screen-stats" class="screen screen-stats hidden">
+      <div class="topbar">
+        <button id="btn-stats-close" class="icon-btn" aria-label="Zur Startseite">✕</button>
+        <h2 class="topbar-title">Fortschritt</h2>
+      </div>
+      <div id="stats-body" class="stats-body"></div>
     </section>
 
     <section id="screen-card" class="screen screen-card hidden">
@@ -194,10 +198,10 @@
       <!-- How each section went (round.js) -->
       <ul id="section-results" class="section-results hidden"></ul>
 
-      <!-- Where you are in the current Etappe after this round -->
+      <!-- The way to the next Niveau after this round (same line as on the start screen) -->
       <div class="etappe-result">
-        <span id="etappe-result-text" class="etappe-result-text"></span>
-        <span class="bar bar-thin"><span id="etappe-result-bar" class="bar-fill"></span></span>
+        <span id="level-result-text" class="etappe-result-text"></span>
+        <span class="bar bar-thin"><span id="level-result-bar" class="bar-fill"></span></span>
       </div>
 
       <!-- Shown when a new Niveau was reached during the session (round.js) -->
@@ -231,6 +235,7 @@
   <script src="listen.js"></script>
   <script src="speak.js"></script>
   <script src="level.js"></script>
+  <script src="stats.js"></script>
   <script src="backup.js"></script>
   <script src="app.js"></script>
 </body>
