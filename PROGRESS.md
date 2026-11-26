@@ -282,7 +282,7 @@
     session now use the same rule (`newWordsPerSession` in app.js); with more than 20 due words
     a note explains that reviews are caught up first (up to 15 per session).
   - `sw.js`: cache "talk-it-v8".
-  - Status: tested by Claude in the browser. Committed, not pushed yet.
+  - Status: tested by Claude in the browser. Committed and published.
 
 ## iPhone: install & transfer progress
 1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ (address keeps the old name) → Teilen (□↑) →
