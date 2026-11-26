@@ -260,7 +260,7 @@
   - `sw.js`: cache "babbler-v6" with `drills.js` and `data/verbs.json`.
   - Status: tested by Claude in the browser – 90 simulated days of one session per day (no
     errors, every multiple-choice task has exactly one right answer, Satz bauen accepts the right
-    order), conversion of old progress, dark + light, iPhone size. Committed, not pushed yet.
+    order), conversion of old progress, dark + light, iPhone size. Committed and published.
 
 ## iPhone: install & transfer progress
 1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ → Teilen (□↑) →
