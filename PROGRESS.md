@@ -275,6 +275,14 @@
     Measured in the browser: the answer stays invisible until you tap.
   - `sw.js`: cache "talk-it-v7".
   - Status: tested by Claude in the browser. Committed and published.
+- **Session 15 (2026-11-26, Claude Code):** iPhone feedback.
+  - More space at the top: on the iPhone the content started right under the status bar, where
+    iOS fades it (the date looked washed out). `main` now has 28 px extra below the status bar.
+  - Home: "neue Wörter" showed 11 although a session with many due words brings only 1. Home and
+    session now use the same rule (`newWordsPerSession` in app.js); with more than 20 due words
+    a note explains that reviews are caught up first (up to 15 per session).
+  - `sw.js`: cache "talk-it-v8".
+  - Status: tested by Claude in the browser. Committed, not pushed yet.
 
 ## iPhone: install & transfer progress
 1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ (address keeps the old name) → Teilen (□↑) →

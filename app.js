@@ -80,9 +80,11 @@ function greeting() {
 function showToday() {
   const plan = sessionPlan();
   const dueToday = dueForecast(1)[0];
-  const unseen = practiceItems(words, "wort").filter((w) => !itemStarted("wort", w)).length;
-  const newLeft = Math.min(newCardsLeftToday(), unseen, plan.vokabeln + plan.saetze);
-  const tasks = Math.min(dueToday, REVIEW_MAX) + newLeft + 10;
+  const focusWords = practiceItems(words, "wort");
+  const dueWords = buildCards("wort", focusWords).filter((c) => cardStatus(c.key) === "faellig").length;
+  const unseen = focusWords.filter((w) => !itemStarted("wort", w)).length;
+  const newLeft = Math.min(newCardsLeftToday(), unseen, newWordsPerSession(plan, dueWords));
+  const tasks = Math.min(dueWords, REVIEW_MAX) + newLeft + 10;
   $("home-date").textContent = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
   $("home-greet").textContent = greeting();
   $("today-due").textContent = dueToday;
@@ -93,10 +95,14 @@ function showToday() {
   $("session-summary").textContent = sessionSummary();
 
   const limitReached = newCardsLeftToday() === 0 && unseen > 0;
-  $("today-note").classList.toggle("hidden", !limitReached && !allDone);
+  const catchingUp = !limitReached && dueWords > 20;
+  $("today-note").classList.toggle("hidden", !limitReached && !allDone && !catchingUp);
   $("today-note-text").textContent = allDone
     ? "Für heute ist alles erledigt. Morgen sind " + dueForecast(2)[1] + " Karten fällig."
-    : "Tageslimit für neue Wörter erreicht.";
+    : limitReached
+      ? "Tageslimit für neue Wörter erreicht."
+      : "Viele Wiederholungen offen – erst aufholen, dann kommen wieder mehr neue Wörter. " +
+        "Jede Runde nimmt bis zu " + REVIEW_MAX + " davon mit.";
   $("btn-more-new").classList.toggle("hidden", !limitReached);
 }
 
@@ -185,6 +191,15 @@ const GRAMMAR_EXERCISES = 4;  // + 1 gap sentence of the topic + verb drills
 const TOPIC_GAPS = 1;
 const REVIEW_MAX = 15;        // due word cards per session; more wait for the next session
 
+// How many new words the next session brings: fewer the more words are due, so the pile of
+// reviews cannot keep growing. (The daily limit in progress.js applies on top.)
+function newWordsPerSession(plan, dueWordCount) {
+  const max = plan.vokabeln + (knownWordCount() >= SENTENCES_FROM_WORDS ? 0 : plan.saetze);
+  if (dueWordCount > 40) return 1;
+  if (dueWordCount > 20) return 3;
+  return Math.max(3, max - Math.floor(dueWordCount / 4));
+}
+
 function startPractice() {
   const plan = sessionPlan();
   newBudget = newCardsLeftToday();
@@ -217,10 +232,7 @@ function startPractice() {
   const dueWords = allWordCards.filter(due);
   const reviewCards = take(dueWords, REVIEW_MAX);
   // Many reviews waiting → fewer new words, so the pile cannot keep growing
-  const newMax = plan.vokabeln + (sentencesOpen ? 0 : plan.saetze);
-  const backlog = dueWords.length;
-  const newCount = backlog > 40 ? 1 : backlog > 20 ? 3 : Math.max(3, newMax - Math.floor(backlog / 4));
-  const newCards = take(allWordCards.filter(fresh), newCount);
+  const newCards = take(allWordCards.filter(fresh), newWordsPerSession(plan, dueWords.length));
 
   // Vokabel-Check: typing (German → Italian, only for words you recognise), choice, and
   // article / plural drills of nouns you know

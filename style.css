@@ -94,8 +94,9 @@ body {
 main {
   max-width: 480px;
   margin: 0 auto;
-  /* Respect the iPhone notch / home bar */
-  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  /* Respect the iPhone notch / home bar – with extra room below the status bar, where iOS
+     fades the content of an installed web app */
+  padding: max(28px, calc(env(safe-area-inset-top) + 28px)) 16px max(20px, env(safe-area-inset-bottom));
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
