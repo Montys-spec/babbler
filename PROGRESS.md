@@ -208,6 +208,12 @@
   - `sw.js`: cache "babbler-v4", `data/core.json` added.
   - Status: tested by Claude in the browser (12-session beginner run, all Niveaus × 4 topics, no
     planted mistake outside the covered rules) and by Monty, works. Committed and published.
+- **Session 12 (2026-11-26, Claude Code):** audit of the agent rules (AGENTS.md), decided with Monty:
+  - "What Babbler is" now describes the current app (vocabulary, sentences, grammar, listening,
+    speaking, spotting mistakes) instead of "Version 1: flashcards and simple sentences".
+  - "No gamification" made precise: no points, streaks, badges or rewards; showing progress is fine.
+  - New commit rule: the agent tests each step itself and may commit without asking; **pushing**
+    (= publishing on GitHub Pages) still only after Monty says so.
 
 ## iPhone: install & transfer progress
 1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ → Teilen (□↑) →

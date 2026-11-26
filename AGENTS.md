@@ -2,9 +2,11 @@
 
 ## What Babbler is
 - A personal app that teaches Italian to a German speaker.
-- Version 1: vocabulary flashcards and simple sentences
-  (e.g. translate a sentence, fill in the missing word).
-- No gamification, no accounts, no login.
+- Short practice sessions: vocabulary, sentences, grammar,
+  listening, speaking and spotting mistakes, growing with the
+  learner's level.
+- No gamification (no points, streaks, badges or rewards), no
+  accounts, no login. Showing progress, e.g. a progress bar, is fine.
 - Runs on iPhone as a Progressive Web App (installed via Safari
   "Add to Home Screen"); also works in a desktop browser.
 
@@ -31,7 +33,9 @@
 
 ## Working rules
 - One small feature at a time; make sure it runs before moving on.
-- Commit to Git only after Monty confirms a step works.
+- Test each step yourself; once it works, you may commit to Git
+  without asking. Push only after Monty says so: pushing to main
+  publishes the live app on GitHub Pages.
 - Never delete or rename files without asking. Stay inside this folder.
 - The machine is an Intel Mac with 8 GB RAM: prefer lightweight
   tools, never install heavy software (Xcode, Docker) without asking.
