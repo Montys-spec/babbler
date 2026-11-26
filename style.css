@@ -1,4 +1,4 @@
-/* Babbler – design. Mobile first (iPhone), dark mode first, light mode below.
+/* Talk-IT – design. Mobile first (iPhone), dark mode first, light mode below.
    All colours and fonts are tokens on :root – change them here, nowhere else.
    Italian text is set in a serif (New York on iPhone), the interface in SF Rounded. */
 
@@ -269,6 +269,18 @@ h2 {
 
 .home-head {
   padding: 8px 4px 0;
+}
+
+/* "Talk-IT": the language part in mint, so "Talk-ES" etc. would fit the same pattern */
+.brand {
+  margin: 0 0 10px;
+  font: 800 1.05rem var(--font-ui);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.brand-lang {
+  color: var(--accent);
 }
 
 .home-date {
@@ -1149,6 +1161,11 @@ body.with-tabs .tabbar {
   -webkit-user-select: none;
   touch-action: pan-y;  /* we handle horizontal drags ourselves */
   transition: transform 0.25s ease-out;  /* keep in sync with FLY_DURATION in swipe.js */
+}
+
+/* While a new card is filled in: no fading, so the answer never shows (round.js) */
+.card.no-anim * {
+  transition: none !important;
 }
 
 .card.dragging {

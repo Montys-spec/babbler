@@ -1,7 +1,10 @@
-# Babbler – project rules
+# Talk-IT – project rules
 
-## What Babbler is
-- A personal app that teaches Italian to a German speaker.
+## What Talk-IT is
+- A personal app that teaches Italian to a German speaker. Formerly
+  "Babbler": the folder, the GitHub repository (and its web address)
+  and the storage keys ("babbler-…") keep the old name on purpose.
+  The pattern leaves room for other languages later (Talk-ES …).
 - Short practice sessions: vocabulary, sentences, grammar,
   listening, speaking and spotting mistakes, growing with the
   learner's level.

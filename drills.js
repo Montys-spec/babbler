@@ -1,4 +1,4 @@
-// Babbler – drills built from the existing data, so there is always fresh material:
+// Talk-IT – drills built from the existing data, so there is always fresh material:
 //   { type: "artikel", card, options }  – which article? "___ libro" → il / lo / la / l'
 //   { type: "mehrzahl", card, options } – the plural of a noun you know
 //   { type: "verb", card, options }     – the right verb form: "noi ___ (parlare)" → parliamo,

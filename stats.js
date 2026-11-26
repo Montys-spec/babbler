@@ -1,4 +1,4 @@
-// Babbler – the Fortschritt page: everything about your progress in one place.
+// Talk-IT – the Fortschritt page: everything about your progress in one place.
 // The start screen only shows one calm line (app.js); this page has the details:
 // the way through the five Niveaus, words per topic, grammar, and how much you have practised.
 // Only reads progress – nothing here changes it.

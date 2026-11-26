@@ -1,4 +1,4 @@
-# Babbler – Progress
+# Talk-IT – Progress (formerly Babbler)
 
 ## Done
 - **Session 1 (2026-10-17, Claude Code):** smallest working version.
@@ -261,9 +261,23 @@
   - Status: tested by Claude in the browser – 90 simulated days of one session per day (no
     errors, every multiple-choice task has exactly one right answer, Satz bauen accepts the right
     order), conversion of old progress, dark + light, iPhone size. Committed and published.
+- **Session 14 (2026-11-26, Claude Code):** new name and a bug fix.
+  - **Name: Talk-IT** (Monty's choice; generic pattern for other languages, e.g. Talk-ES).
+    Changed: page title, home-screen name and manifest, a small "Talk-IT" wordmark on the home
+    screen, backups ("app": "Talk-IT", file `talk-it-sicherung-….json`; old "Babbler" backups still
+    load), file headers, `start.command`, AGENTS.md. New icon: mint speech bubble with "IT".
+    Kept on purpose: folder `Babbler`, repository `babbler` and its address
+    https://montys-spec.github.io/babbler/ (renaming would break the installed iPhone app), and the
+    storage keys `babbler-…` (renaming would lose the progress).
+  - **Bug fixed:** when the next flashcard appeared, its answer was visible for about a quarter
+    second while fading out (the fade of the previous card ran on the new text). `showCard` in
+    `round.js` now switches the fade off while refilling the card (`.card.no-anim` in style.css).
+    Measured in the browser: the answer stays invisible until you tap.
+  - `sw.js`: cache "talk-it-v7".
+  - Status: tested by Claude in the browser. Committed, not pushed yet.
 
 ## iPhone: install & transfer progress
-1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ → Teilen (□↑) →
+1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ (address keeps the old name) → Teilen (□↑) →
    **"Zum Home-Bildschirm"** → Hinzufügen. Then always start Babbler from the home-screen icon.
 2. Transfer from the Mac: open Babbler on the Mac as before (start.command) → tab **Mehr** → **"Sicherung speichern"**
    → AirDrop to the iPhone (in Chrome the file is downloaded; then Finder → right-click → Teilen → AirDrop).
@@ -326,10 +340,11 @@
   - "la Borsa" (stock exchange) is written with a capital B, unlike "la borsa" (bag).
 
 ## Next
-- Monty: test the overhaul on the iPhone; then decide on publishing and on a new app name
-  (suggestions in the chat of session 13).
+- Monty: test Talk-IT on the iPhone (the home-screen icon and name update after reopening; if not,
+  remove the icon and add it again from Safari – the progress stays).
 - Ideas, not decided: a level 4 for sentences; feminine/plural forms for adjectives;
   more conversations; own mnemonics ("Eselsbrücken") for difficult words.
 
 ## Open questions
-- New app name? (Babbler stays until Monty picks one.)
+- Rename the GitHub repository / web address to "talk-it" too? Only together with re-installing
+  the app on the iPhone (progress would need a backup first, see below).

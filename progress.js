@@ -1,4 +1,4 @@
-// Babbler – learning progress, stored on this device only (localStorage).
+// Talk-IT – learning progress, stored on this device only (localStorage).
 //
 // Spaced repetition like Anki (SM-2): every card has its own interval and "ease".
 // After each answer you rate how well you knew it:

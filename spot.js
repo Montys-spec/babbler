@@ -1,4 +1,4 @@
-// Babbler – "Fehler finden" (spot the mistake), one task inside a round.
+// Talk-IT – "Fehler finden" (spot the mistake), one task inside a round.
 // A task shows four sentences; one or two of them contain a deliberate mistake
 // (the "wrong" version from data/sentences.json). Tap the faulty ones, then "Prüfen":
 // every sentence is marked, and mistakes are shown with the correction and a short rule.

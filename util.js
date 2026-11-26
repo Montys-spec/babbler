@@ -1,4 +1,4 @@
-// Babbler – small helpers used by all other scripts. Loaded first.
+// Talk-IT – small helpers used by all other scripts. Loaded first.
 
 // Shortcut for finding elements by their id in index.html
 const $ = (id) => document.getElementById(id);

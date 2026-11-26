@@ -1,4 +1,4 @@
-// Babbler – turns words and sentences into practice "cards".
+// Talk-IT – turns words and sentences into practice "cards".
 // A card is one item (a word or a sentence) asked in one direction:
 //   "it-de" = Italian is shown, German is hidden
 //   "de-it" = German is shown, Italian is hidden

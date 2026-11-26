@@ -1,4 +1,4 @@
-// Babbler – pronunciation.
+// Talk-IT – pronunciation.
 // Uses the voice that is built into the device/browser (Web Speech API):
 // no internet, no extra files. On iPhone and Mac an Italian voice is preinstalled.
 

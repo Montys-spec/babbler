@@ -1,4 +1,4 @@
-// Babbler – which grammar rules you get right or wrong, stored on this device only.
+// Talk-IT – which grammar rules you get right or wrong, stored on this device only.
 // Every gap sentence and every "Fehler finden" sentence has a "rule" tag, e.g.
 // "artikel", "angleichung", "verbform", "hilfsverb", "praeposition", "mehrzahl",
 // "schreibung", "wortwahl". Each answer is counted here.

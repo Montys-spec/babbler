@@ -1,4 +1,4 @@
-// Babbler – service worker: lets the app work offline (e.g. on the iPhone without internet).
+// Talk-IT – service worker: lets the app work offline (e.g. on the iPhone without internet).
 //
 // Strategy "network first": with internet, every file is fetched fresh – so updates arrive
 // right away – and a copy is kept. Without internet (or if the network takes too long),
@@ -6,7 +6,7 @@
 //
 // When you add a new file to the app, add it to FILES below.
 
-const CACHE = "babbler-v6";
+const CACHE = "talk-it-v7";
 const NETWORK_TIMEOUT = 4000;  // ms – after this, use the kept copy instead of waiting
 
 const FILES = [

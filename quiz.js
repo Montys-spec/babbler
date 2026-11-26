@@ -1,4 +1,4 @@
-// Babbler – quiz tasks inside a round, all on the same screen (#screen-quiz):
+// Talk-IT – quiz tasks inside a round, all on the same screen (#screen-quiz):
 //   { type: "wahl", card, options }  – multiple choice: pick the right translation out of 4
 //   { type: "luecke", card }         – fill the gap: pick the missing word out of 3
 //   { type: "tippen", card }         – typing: see the German word, type the Italian one

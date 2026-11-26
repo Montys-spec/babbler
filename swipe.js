@@ -1,4 +1,4 @@
-// Babbler – swipe gesture for the flashcard.
+// Talk-IT – swipe gesture for the flashcard.
 // Lets the user drag the card left or right with a finger or the mouse.
 // Far enough → the card flies off screen; not far enough → it snaps back.
 // Works with touch (iPhone) and mouse (desktop) via "pointer" events.

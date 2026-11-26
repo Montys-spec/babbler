@@ -1,4 +1,4 @@
-// Babbler – start screen, building a session, loading the lesson data.
+// Talk-IT – start screen, building a session, loading the lesson data.
 // Loaded last: the session itself lives in round.js, "Fehler finden" in spot.js,
 // grammar in grammar.js.
 

@@ -1,4 +1,4 @@
-// Babbler – speaking: short everyday conversations (data/dialogues.json).
+// Talk-IT – speaking: short everyday conversations (data/dialogues.json).
 // Each turn of a conversation is a card on the card screen: the question is read aloud and
 // shown, with a German hint what to answer. You answer out loud, tap to see and hear a model
 // answer, then judge yourself (swipe right / left) – like the flashcards. Nothing is recorded.

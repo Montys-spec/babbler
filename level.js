@@ -1,4 +1,4 @@
-// Babbler – Niveau: one overall level (1–5) that makes the sessions harder step by step.
+// Talk-IT – Niveau: one overall level (1–5) that makes the sessions harder step by step.
 // It is worked out from what you know: words answered right at least once (any direction)
 // and finished grammar units. Both thresholds of a Niveau must be reached.
 // The Niveau decides which sections a session has and how hard they are (SESSION_PLANS).

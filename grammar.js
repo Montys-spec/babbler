@@ -1,4 +1,4 @@
-// Babbler – grammar: short explanations and exercises (data/grammar.json).
+// Talk-IT – grammar: short explanations and exercises (data/grammar.json).
 //
 // The topics ("units") are learned in file order. A unit counts as done once 70 % of its
 // exercises – at most 10 – were answered right at least once; then the next unit becomes the

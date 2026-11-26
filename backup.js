@@ -1,9 +1,11 @@
-// Babbler – backup & transfer of the learning progress.
-// Everything Babbler stores lives on the device (localStorage, keys starting with "babbler-").
+// Talk-IT – backup & transfer of the learning progress.
+// Everything the app stores lives on the device (localStorage, keys starting with "babbler-" –
+// the app's old name; the keys stay so that progress and older backups keep working).
 // "Sicherung speichern" puts all of it into one small file; "Sicherung laden" reads such a file
 // back – e.g. to move your progress from the Mac to the iPhone (send the file via AirDrop).
 
 const BACKUP_PREFIX = "babbler-";
+const BACKUP_APPS = ["Talk-IT", "Babbler"];  // backups made before the rename say "Babbler"
 
 function babblerKeys() {
   return Object.keys(localStorage).filter((key) => key.startsWith(BACKUP_PREFIX));
@@ -12,7 +14,7 @@ function babblerKeys() {
 function collectBackup() {
   const data = {};
   for (const key of babblerKeys()) data[key] = localStorage.getItem(key);
-  return { app: "Babbler", format: 1, created: new Date().toISOString(), data: data };
+  return { app: "Talk-IT", format: 1, created: new Date().toISOString(), data: data };
 }
 
 // Save: on iPhone/Mac Safari the share sheet opens (AirDrop, Dateien, Mail …),
@@ -25,12 +27,12 @@ async function saveBackup() {
     alert("Der Speicher dieses Geräts ist nicht erreichbar.");
     return;
   }
-  const name = "babbler-sicherung-" + dateString(0) + ".json";
+  const name = "talk-it-sicherung-" + dateString(0) + ".json";
   const file = new File([JSON.stringify(backup)], name, { type: "application/json" });
 
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: "Babbler-Sicherung" });
+      await navigator.share({ files: [file], title: "Talk-IT-Sicherung" });
       return;
     } catch (err) {
       if (err.name === "AbortError") return;  // closed the share sheet – nothing to do
@@ -56,8 +58,8 @@ function loadBackup(file) {
     } catch (err) {
       // not JSON – handled below
     }
-    if (!backup || backup.app !== "Babbler" || typeof backup.data !== "object") {
-      alert("Diese Datei ist keine Babbler-Sicherung.");
+    if (!backup || !BACKUP_APPS.includes(backup.app) || typeof backup.data !== "object") {
+      alert("Diese Datei ist keine Talk-IT-Sicherung.");
       return;
     }
     const date = new Date(backup.created).toLocaleDateString("de-DE");

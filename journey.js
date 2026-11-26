@@ -1,4 +1,4 @@
-// Babbler – "Etappen": progress in small steps, so you always see that you are moving forward.
+// Talk-IT – "Etappen": progress in small steps, so you always see that you are moving forward.
 // Every task you solve counts one step; ETAPPE_SIZE steps complete an Etappe, then the next begins.
 // Kept calm on purpose: no points, no badges, no streaks (AGENTS.md: no gamification).
 // Stored on this device only.

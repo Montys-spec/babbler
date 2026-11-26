@@ -1,4 +1,4 @@
-// Babbler – listening tasks ("Hören"), shown on the quiz screen (see quiz.js):
+// Talk-IT – listening tasks ("Hören"), shown on the quiz screen (see quiz.js):
 //   { type: "hoeren", card, options } – hear an Italian word or sentence, pick the German meaning
 //   { type: "diktat", card }          – hear a word or a short sentence and type it in Italian
 // Only words and sentences you already know (answered right once) are used, and the text is

@@ -1,4 +1,4 @@
-// Babbler – a practice session, put together by the app (see startPractice in app.js).
+// Talk-IT – a practice session, put together by the app (see startPractice in app.js).
 // A session consists of sections ("Wiederholen", "Neue Wörter", …); each section has tasks of
 // one kind. A task is one of
 //   { type: "intro", … }                – the title screen of a section (not counted as a task)
@@ -184,9 +184,12 @@ $("card").append(cardSpeak);
 
 const RATE_BUTTONS = [...document.querySelectorAll(".rate")];
 
-// Fill the card, hidden side still covered.
+// Fill the card, hidden side still covered. The fade animations are switched off while the
+// card is refilled – otherwise the new answer would be visible for a moment, fading out.
 function showCard(card) {
   revealed = false;
+  $("card").classList.add("no-anim");
+  $("card").classList.remove("revealed");
   const isNew = boxOf(card.key) < 0;
   const task = tasks[taskIndex];
   $("card-badge").textContent = task.retry ? "Nochmal" : isNew ? "Neu" : "";
@@ -210,9 +213,10 @@ function showCard(card) {
   }
   $("card").classList.toggle("long", card.kind !== "wort");  // smaller text for sentences
   $("card").classList.toggle("italian-hidden", card.dir === "de-it");
-  $("card").classList.remove("revealed");
   $("answer-buttons").classList.add("inactive");
   swiper.reset();
+  void $("card").offsetWidth;  // apply the covered state at once, then allow animations again
+  $("card").classList.remove("no-anim");
 }
 
 // A conversation turn (speak.js): question + German hint what to say; after tapping
