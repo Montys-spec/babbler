@@ -11,19 +11,25 @@ const LEVELS = [
   { name: "Sicher", words: 700, grammar: 14, unlocks: "schwierigere Gespräche" },
 ];
 
-// What a session contains per Niveau (index 0 = Niveau 1); about 20 tasks each.
+// What a session contains per Niveau (index 0 = Niveau 1). Due words always come first
+// (up to REVIEW_MAX in app.js); the numbers below are for the rest.
+//   vokabeln:  new words (fewer when many words are due)
+//   check:     tasks in the Vokabel-Check, of which typing = typed answers and
+//              formen = article and plural drills each (drills.js)
 //   hoeren:    listening tasks – "wort" / "satz" = hear and choose the meaning,
 //              "diktat-wort" / "diktat-satz" = hear and type it
+//   saetze:    sentence cards; satzbau: build a known sentence from its words
 //   satzLevel: hardest sentence level used (sentence cards, gaps, Fehler finden)
+//   verben:    verb-form drills in the grammar section (verbs of units you have reached)
 //   sprechen:  highest conversation level (0 = no speaking yet); one conversation per session
 //   fehler:    "Fehler finden" tasks (none at Niveau 1 – there you would only be guessing)
 // Always added: Grammatik (3 exercises + 1 topic gap).
 const SESSION_PLANS = [
-  { vokabeln: 8, check: 4, typing: 1, hoeren: [], saetze: 3, satzLevel: 1, sprechen: 0, fehler: 0 },
-  { vokabeln: 6, check: 4, typing: 2, hoeren: ["wort", "wort", "wort"], saetze: 2, satzLevel: 1, sprechen: 0, fehler: 1 },
-  { vokabeln: 4, check: 3, typing: 2, hoeren: ["wort", "satz", "satz"], saetze: 2, satzLevel: 2, sprechen: 1, fehler: 1 },
-  { vokabeln: 4, check: 3, typing: 3, hoeren: ["satz", "satz", "diktat-wort"], saetze: 2, satzLevel: 3, sprechen: 2, fehler: 1 },
-  { vokabeln: 4, check: 3, typing: 3, hoeren: ["satz", "diktat-wort", "diktat-satz"], saetze: 2, satzLevel: 3, sprechen: 3, fehler: 1 },
+  { vokabeln: 8, check: 4, typing: 1, formen: 1, hoeren: [], saetze: 3, satzbau: 1, satzLevel: 1, verben: 1, sprechen: 0, fehler: 0 },
+  { vokabeln: 6, check: 5, typing: 2, formen: 1, hoeren: ["wort", "wort", "wort"], saetze: 2, satzbau: 1, satzLevel: 1, verben: 2, sprechen: 0, fehler: 1 },
+  { vokabeln: 5, check: 5, typing: 2, formen: 1, hoeren: ["wort", "satz", "satz"], saetze: 2, satzbau: 2, satzLevel: 2, verben: 2, sprechen: 1, fehler: 1 },
+  { vokabeln: 5, check: 5, typing: 3, formen: 1, hoeren: ["satz", "satz", "diktat-wort"], saetze: 2, satzbau: 2, satzLevel: 3, verben: 2, sprechen: 2, fehler: 1 },
+  { vokabeln: 5, check: 5, typing: 3, formen: 1, hoeren: ["satz", "diktat-wort", "diktat-satz"], saetze: 2, satzbau: 2, satzLevel: 3, verben: 3, sprechen: 3, fehler: 1 },
 ];
 
 // Whole sentences only once you know this many words – before that they are guesswork,

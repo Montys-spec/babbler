@@ -43,10 +43,10 @@ function practiceItems(list, kind) {
   return list.filter((item) => item.stufe <= open || itemStarted(kind, item));
 }
 
-// ---------- Start screen ----------
+// ---------- Heute (start screen) ----------
 
 // The calm progress line: your Niveau (level.js) and what is missing for the next one.
-// Tapping it opens the Fortschritt page (stats.js).
+// Tapping it opens the Fortschritt tab (stats.js).
 function showLevel() {
   const info = levelInfo();
   $("level-title").textContent = "Niveau " + info.level + " · " + info.name;
@@ -54,7 +54,7 @@ function showLevel() {
   $("level-bar").style.width = levelShare(info) * 100 + "%";
 }
 
-// The line under "Üben": which sections a session has at this Niveau.
+// The line under the button: which sections a session has at this Niveau.
 function sessionSummary() {
   const plan = sessionPlan();
   const names = ["Vokabeln", "Check"];
@@ -63,18 +63,73 @@ function sessionSummary() {
   names.push("Grammatik");
   if (plan.sprechen) names.push("Sprechen");
   if (plan.fehler) names.push("Fehler finden");
-  return names.length + " Abschnitte · " + names.join(", ");
+  return names.join(" · ");
+}
+
+// "Buongiorno!" in the morning, "Buon pomeriggio!" in the afternoon, "Buonasera!" in the evening.
+function greeting() {
+  const hour = new Date().getHours();
+  if (hour < 5) return "Buonanotte!";
+  if (hour < 12) return "Buongiorno!";
+  if (hour < 18) return "Buon pomeriggio!";
+  return "Buonasera!";
+}
+
+// Today's work: due cards, new words still allowed today (and left in the focus topic),
+// and a rough time for one session (about 12 seconds per task).
+function showToday() {
+  const plan = sessionPlan();
+  const dueToday = dueForecast(1)[0];
+  const unseen = practiceItems(words, "wort").filter((w) => !itemStarted("wort", w)).length;
+  const newLeft = Math.min(newCardsLeftToday(), unseen, plan.vokabeln + plan.saetze);
+  const tasks = Math.min(dueToday, REVIEW_MAX) + newLeft + 10;
+  $("home-date").textContent = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+  $("home-greet").textContent = greeting();
+  $("today-due").textContent = dueToday;
+  $("today-new").textContent = newLeft;
+  $("today-min").textContent = "~" + Math.max(3, Math.round((tasks * 12) / 60));
+  const allDone = dueToday === 0 && newLeft === 0;
+  $("btn-start").textContent = allDone ? "Freiwillig üben" : "Lernen";
+  $("session-summary").textContent = sessionSummary();
+
+  const limitReached = newCardsLeftToday() === 0 && unseen > 0;
+  $("today-note").classList.toggle("hidden", !limitReached && !allDone);
+  $("today-note-text").textContent = allDone
+    ? "Für heute ist alles erledigt. Morgen sind " + dueForecast(2)[1] + " Karten fällig."
+    : "Tageslimit für neue Wörter erreicht.";
+  $("btn-more-new").classList.toggle("hidden", !limitReached);
+}
+
+function showLeechEntry() {
+  const count = leechCards().length;
+  $("btn-leeches").classList.toggle("hidden", count === 0);
+  $("leech-title").textContent = count === 1 ? "1 schwieriges Wort" : count + " schwierige Wörter";
 }
 
 function showStart() {
+  showToday();
   showLevel();
-  $("session-summary").textContent = sessionSummary();
+  showLeechEntry();
   showTopicPicker(false);
-  $("grammar-current").textContent = grammarStatusText();
   showScreen("start");
 }
 
-// ---------- Topic fold-out ----------
+// ---------- Mehr (settings) ----------
+
+function showSettings() {
+  const limit = String(newCardsPerDay());
+  for (const button of $("new-per-day").children) {
+    button.setAttribute("aria-checked", String(button.dataset.value === limit));
+  }
+  showScreen("settings");
+}
+
+for (const button of $("new-per-day").children) {
+  button.addEventListener("click", () => {
+    setNewCardsPerDay(Number(button.dataset.value));
+    showSettings();
+  });
+}
 
 let topicNames = [];  // filled when the data has loaded
 
@@ -119,47 +174,87 @@ function showTopicPicker(open) {
 
 // ---------- Building a round ----------
 
-// The app decides what comes next – you just press "Üben".
-// A session has sections in a fixed order, each with one kind of task, so you only switch
-// the kind of exercise between sections. How big each section is – and whether Hören and
-// Sprechen are part of it – depends on your Niveau (SESSION_PLANS in level.js):
-//   Vokabeln → Vokabel-Check → Hören → Sätze → Grammatik → Sprechen → Fehler finden
-// Which words/sentences come is decided by pickRound (due first, then new), and both
-// directions are mixed in (see buildCards). Empty sections are left out.
-const GRAMMAR_EXERCISES = 3;  // + 1 gap sentence of the topic
+// The app decides what comes next – you just press "Lernen".
+// Like Anki, what is due comes first; then new material, then the other kinds of exercise.
+// Sections in a fixed order, each with one kind of task:
+//   Wiederholen → Neue Wörter → Vokabel-Check → Hören → Sätze → Grammatik → Sprechen → Fehler finden
+// How big each section is – and which sections there are – depends on your Niveau
+// (SESSION_PLANS in level.js). New words are limited per day (progress.js). Empty sections
+// are left out.
+const GRAMMAR_EXERCISES = 4;  // + 1 gap sentence of the topic + verb drills
 const TOPIC_GAPS = 1;
+const REVIEW_MAX = 15;        // due word cards per session; more wait for the next session
 
 function startPractice() {
   const plan = sessionPlan();
+  newBudget = newCardsLeftToday();
   const topicWords = practiceItems(words, "wort");
   // Sentences up to the level that fits your Niveau (plus any you have already started)
   const topicSentences = practiceItems(sentences, "satz").filter(
     (s) => s.level <= plan.satzLevel || itemStarted("satz", s)
   );
   const rules = coveredRules();
-  // Before you know enough words, sentence cards would be guesswork → more word cards instead
-  const sentencesOpen = knownWordCount() >= SENTENCES_FROM_WORDS;
-  const vocabCount = plan.vokabeln + (sentencesOpen ? 0 : plan.saetze);
-  const allWordCards = buildCards("wort", topicWords);
+  // Each card only once per session, and each word only in one direction
+  const used = new Set();
+  const usedWords = new Set();
+  const take = (cards, n) => {
+    const free = cards.filter((c) => !used.has(c.key) && !(c.kind === "wort" && usedWords.has(c.item)));
+    const picked = pickRound(free, n);
+    for (const c of picked) {
+      used.add(c.key);
+      if (c.kind === "wort") usedWords.add(c.item);
+    }
+    return picked;
+  };
+  // Drills and gaps: only due or new ones – no extra rounds of the same few items
+  const takeDueOrNew = (cards, n) => take(cards.filter((c) => cardStatus(c.key) !== "spaeter"), n);
+  const due = (card) => cardStatus(card.key) === "faellig";
+  const fresh = (card) => cardStatus(card.key) === "neu";
 
-  // Vokabel-Check: typing only for German→Italian cards – these exist once a word was
-  // recognised from the Italian side, so beginners get multiple choice only.
-  const typingCards = pickRound(allWordCards.filter((c) => c.dir === "de-it"), Math.min(plan.typing, plan.check));
-  const typed = new Set(typingCards.map((card) => card.item));
-  const wordCards = pickRound(
-    allWordCards.filter((card) => !typed.has(card.item)),
-    vocabCount + plan.check - typingCards.length
+  // Words: due ones first; the more there are, the fewer new words (keeps sessions short)
+  const sentencesOpen = knownWordCount() >= SENTENCES_FROM_WORDS;
+  const allWordCards = buildCards("wort", topicWords);
+  const dueWords = allWordCards.filter(due);
+  const reviewCards = take(dueWords, REVIEW_MAX);
+  // Many reviews waiting → fewer new words, so the pile cannot keep growing
+  const newMax = plan.vokabeln + (sentencesOpen ? 0 : plan.saetze);
+  const backlog = dueWords.length;
+  const newCount = backlog > 40 ? 1 : backlog > 20 ? 3 : Math.max(3, newMax - Math.floor(backlog / 4));
+  const newCards = take(allWordCards.filter(fresh), newCount);
+
+  // Vokabel-Check: typing (German → Italian, only for words you recognise), choice, and
+  // article / plural drills of nouns you know
+  const known = topicWords.filter((w) => itemPractised("wort", w));
+  const typingCards = take(allWordCards.filter((c) => c.dir === "de-it" && !fresh(c)), Math.min(plan.typing, plan.check));
+  const formCards = [];
+  if (rules.has("artikel")) formCards.push(...takeDueOrNew(artikelCards(known), plan.formen));
+  if (rules.has("mehrzahl")) formCards.push(...takeDueOrNew(mehrzahlCards(known), plan.formen));
+  const choiceCount = Math.max(plan.check - typingCards.length - formCards.length, 1);
+  // Not enough known words yet (first sessions)? Then check the new words of this session.
+  const choiceCards = take(allWordCards.filter((c) => !fresh(c)), choiceCount);
+  for (const card of shuffle(newCards)) {
+    if (choiceCards.length >= choiceCount) break;
+    if (card.dir === "it-de") choiceCards.push(card);
+  }
+  const checkTasks = shuffle(
+    choiceCards.map((card) => makeChoiceTask(card, topicWords))
+      .concat(typingCards.map((card) => ({ type: "tippen", card: card })))
+      .concat(formCards.map((card) => (card.kind === "artikel" ? makeArtikelTask(card) : makeMehrzahlTask(card))))
   );
-  const flashCards = wordCards.slice(0, vocabCount);
-  const choiceCards = wordCards.slice(vocabCount);
 
   const listeningTasks = makeListeningTasks(plan.hoeren, topicWords, topicSentences);
-  const sentenceCards = sentencesOpen ? pickRound(buildCards("satz", topicSentences), plan.saetze) : [];
 
-  // Grammar: the current unit, plus one topic gap – only of a mistake type you have learned
+  // Sentences: cards, then building known sentences from their words
+  const sentenceCards = sentencesOpen ? take(buildCards("satz", topicSentences), plan.saetze) : [];
+  const knownSentences = topicSentences.filter((s) => s.level <= plan.satzLevel && itemPractised("satz", s));
+  const satzbauTasks = takeDueOrNew(satzbauCards(knownSentences), plan.satzbau).map(makeSatzbauTask);
+
+  // Grammar: the current unit, verb forms you have reached, plus one topic gap –
+  // only of a mistake type you have learned
   const grammar = grammarForSession(GRAMMAR_EXERCISES);
+  const verbTasks = takeDueOrNew(shuffle(verbCards()), plan.verben).map(makeVerbTask);
   const fairGaps = practiceItems(gaps, "luecke").filter((g) => rules.has(g.rule) && g.level <= plan.satzLevel);
-  const topicGaps = pickRound(gapCards(fairGaps, topicSentences), TOPIC_GAPS);
+  const topicGaps = takeDueOrNew(gapCards(fairGaps, topicSentences), TOPIC_GAPS);
 
   const speaking = plan.sprechen ? dialogueForSession(plan.sprechen) : null;
 
@@ -170,18 +265,15 @@ function startPractice() {
     : [];
 
   const asCards = (cards) => cards.map((card) => ({ type: "card", card: card }));
+  const rateText = "Tippen zum Aufdecken, dann ehrlich bewerten: Nochmal · Schwer · Gut · Leicht. " +
+    "Wischen geht auch: links = Nochmal, rechts = Gut.";
   const sections = [
-    {
-      name: "Vokabeln",
-      text: "Tippen zum Aufdecken, dann wischen: rechts = gewusst, links = nicht gewusst.",
-      tasks: shuffle(asCards(flashCards)),
-    },
+    { name: "Wiederholen", text: "Diese Wörter sind heute fällig. " + rateText, tasks: shuffle(asCards(reviewCards)) },
+    { name: "Neue Wörter", text: rateText + " Was du nicht wusstest, kommt gleich nochmal.", tasks: asCards(newCards) },
     {
       name: "Vokabel-Check",
-      text: "Wähle die richtige Übersetzung" + (typingCards.length ? " oder schreib das Wort auf Italienisch." : "."),
-      tasks: choiceCards
-        .map((card) => makeChoiceTask(card, topicWords))
-        .concat(typingCards.map((card) => ({ type: "tippen", card: card }))),
+      text: "Übersetzung wählen, Wörter schreiben, Artikel und Mehrzahl – gemischt.",
+      tasks: checkTasks,
     },
     {
       name: "Hören",
@@ -192,8 +284,8 @@ function startPractice() {
     },
     {
       name: "Sätze",
-      text: "Ganze Sätze: tippen zum Aufdecken, dann wischen.",
-      tasks: shuffle(asCards(sentenceCards)),
+      text: "Ganze Sätze verstehen und selbst bauen.",
+      tasks: shuffle(asCards(sentenceCards)).concat(satzbauTasks),
     },
     {
       name: "Grammatik",
@@ -201,7 +293,7 @@ function startPractice() {
         ? "Wiederholung · Thema " + (grammar.index + 1) + " von " + grammarUnits.length
         : "Thema " + (grammar.index + 1) + " von " + grammarUnits.length + " · erst lesen, dann üben.",
       unit: grammar.unit,
-      tasks: grammar.cards.concat(topicGaps).map((card) => ({ type: "luecke", card: card })),
+      tasks: grammar.cards.concat(topicGaps).map((card) => ({ type: "luecke", card: card })).concat(verbTasks),
     },
     {
       name: "Sprechen",
@@ -217,7 +309,18 @@ function startPractice() {
       tasks: spotTasks,
     },
   ];
+  newBudget = Infinity;  // the limit only applies while building the session
   playSections(sections.filter((section) => section.tasks.length));
+}
+
+// Extra practice of the words you keep forgetting ("schwierig", see progress.js).
+function leechCards() {
+  return buildCards("wort", words).filter((card) => isLeech(card.key));
+}
+
+function practiseLeeches() {
+  const cards = leechCards().slice(0, 15);
+  if (cards.length) playCards(cards, "Schwierige Wörter");
 }
 
 // ---------- Loading ----------
@@ -256,14 +359,17 @@ async function init() {
   $("btn-start").disabled = true;
   try {
     let vocabLists, grammarData, dialogueData, coreWords;
-    [vocabLists, sentences, gaps, grammarData, dialogueData, coreWords] = await Promise.all([
+    let verbData;
+    [vocabLists, sentences, gaps, grammarData, dialogueData, coreWords, verbData] = await Promise.all([
       Promise.all(VOCAB_FILES.map(loadJson)),
       loadJson(SENTENCES_FILE),
       loadJson(GAPS_FILE),
       loadJson(GRAMMAR_FILE),
       loadJson(DIALOGUES_FILE),
       loadJson(CORE_FILE),
+      loadJson(VERBS_FILE),
     ]);
+    prepareVerbs(verbData);
     prepareGrammar(grammarData);
     prepareDialogues(dialogueData);
     // File 1 → Stufe 1, file 2 → Stufe 2, …
@@ -296,6 +402,15 @@ $("topic-toggle").addEventListener("click", () => {
 });
 
 $("btn-start").addEventListener("click", startPractice);
+$("btn-more-new").addEventListener("click", () => {
+  addExtraNewCards(10);
+  showToday();
+});
+$("btn-leeches").addEventListener("click", practiseLeeches);
+$("tab-start").addEventListener("click", showStart);
+$("tab-grammar").addEventListener("click", showGrammarList);
+$("tab-stats").addEventListener("click", showStats);
+$("tab-settings").addEventListener("click", showSettings);
 $("btn-again").addEventListener("click", startPractice);
 $("btn-home").addEventListener("click", showStart);
 $("btn-quit").addEventListener("click", showStart);

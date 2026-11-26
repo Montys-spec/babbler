@@ -1,13 +1,16 @@
 // Babbler – grammar: short explanations and exercises (data/grammar.json).
 //
 // The topics ("units") are learned in file order. A unit counts as done once 70 % of its
-// exercises were answered right at least once; then the next unit becomes the current one.
-// Each session practises the current unit (plus one due exercise from an earlier unit).
+// exercises – at most 10 – were answered right at least once; then the next unit becomes the
+// current one. Each session brings mostly new exercises of the current unit, one due exercise
+// of it, and one due exercise from an earlier unit. The other exercises keep coming back
+// for review, so there is always enough variety.
 // The "Grammatik" screen lists all units to read up on them at any time.
 // Exercises are fill-the-gap tasks and reuse the gap screen from quiz.js.
 
 const GRAMMAR_FILE = "data/grammar.json";
 const UNIT_DONE_SHARE = 0.7;
+const UNIT_DONE_MAX = 10;   // big units do not need more than 10 known exercises
 const GRAMMAR_TOPICS = ["Substantive & Adjektive", "Pronomen", "Verben & Adverbien", "Präpositionen"];
 
 let grammarUnits = [];
@@ -40,9 +43,15 @@ function unitCards(unit) {
   return unit.exercises.map(exerciseCard);
 }
 
+// Answered right at least once – also if it was forgotten again later (progress.js).
+function everKnown(key) {
+  return boxOf(key) >= 1 || (progress[key] && progress[key].lapses > 0);
+}
+
 function unitDone(unit) {
   const cards = unitCards(unit);
-  return cards.filter((card) => boxOf(card.key) >= 1).length / cards.length >= UNIT_DONE_SHARE;
+  const needed = Math.min(Math.ceil(cards.length * UNIT_DONE_SHARE), UNIT_DONE_MAX);
+  return cards.filter((card) => everKnown(card.key)).length >= needed;
 }
 
 // The unit to work on: the first one that is not done yet (or -1 when all are done).
@@ -50,23 +59,34 @@ function currentUnitIndex() {
   return grammarUnits.findIndex((unit) => !unitDone(unit));
 }
 
-// The grammar part of a session: `count` exercises of the current unit; if an exercise of an
-// earlier unit is due, it replaces the last one. When all units are done, a random unit is repeated.
+// The grammar part of a session: `count` exercises of the current unit – new ones first, but
+// one due exercise of the unit if there is one; a due exercise of an earlier unit replaces the
+// last one. When all units are done, a random unit is repeated.
 function grammarForSession(count) {
   let index = currentUnitIndex();
   const allDone = index < 0;
   if (allDone) index = randomInt(0, grammarUnits.length - 1);
   const unit = grammarUnits[index];
-  const cards = pickRound(unitCards(unit), count);
+  const all = unitCards(unit);
+  let cards;
+  if (allDone) {
+    cards = pickRound(all, count);
+  } else {
+    const due = all.filter((card) => cardStatus(card.key) === "faellig");
+    const fresh = all.filter((card) => cardStatus(card.key) === "neu");
+    cards = pickRound(due, Math.min(due.length, 1)).concat(fresh.slice(0, count));
+    if (cards.length < count) cards = cards.concat(pickRound(all.filter((c) => !cards.includes(c)), count - cards.length));
+    cards = cards.slice(0, count);
+  }
 
   const earlierDue = grammarUnits
     .slice(0, index)
     .flatMap(unitCards)
     .filter((card) => cardStatus(card.key) === "faellig")
-    .sort((a, b) => boxOf(a.key) - boxOf(b.key));
-  if (!allDone && earlierDue.length && cards.length) cards[cards.length - 1] = earlierDue[0];
+    .sort((a, b) => progress[a.key].due.localeCompare(progress[b.key].due));
+  if (!allDone && earlierDue.length && cards.length > 2) cards[cards.length - 1] = earlierDue[0];
 
-  return { unit: unit, index: index, allDone: allDone, cards: cards };
+  return { unit: unit, index: index, allDone: allDone, cards: shuffle(cards) };
 }
 
 // ---------- Explanation (used in the session and on the Grammatik screen) ----------
@@ -133,6 +153,7 @@ function showGrammarList() {
       list.append(row);
     });
   }
+  $("grammar-current").textContent = grammarStatusText();
   $("grammar-list").classList.remove("hidden");
   $("grammar-detail").classList.add("hidden");
   showScreen("grammar");
@@ -145,6 +166,4 @@ function showGrammarDetail(unit) {
   window.scrollTo(0, 0);
 }
 
-$("btn-grammar").addEventListener("click", showGrammarList);
 $("btn-grammar-back").addEventListener("click", showGrammarList);
-$("btn-grammar-close").addEventListener("click", () => showStart());

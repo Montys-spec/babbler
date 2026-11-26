@@ -228,6 +228,120 @@
     ]
   },
   {
+    "id": "taxi",
+    "level": 1,
+    "title": "Im Taxi",
+    "situation": "Du steigst in Rom in ein Taxi.",
+    "turns": [
+      {
+        "q": "Buongiorno! Dove la porto?",
+        "qDe": "Guten Tag! Wohin darf ich Sie bringen?",
+        "hint": "Sag: zum Bahnhof Termini, bitte.",
+        "answers": [
+          "Alla stazione Termini, per favore.",
+          "Alla stazione, per favore."
+        ]
+      },
+      {
+        "q": "Ha fretta?",
+        "qDe": "Haben Sie es eilig?",
+        "hint": "Sag, dass dein Zug um zehn fährt.",
+        "answers": [
+          "Sì, il mio treno parte alle dieci.",
+          "Sì, il treno parte alle dieci."
+        ]
+      },
+      {
+        "q": "Ecco, siamo arrivati. Sono quindici euro.",
+        "qDe": "So, wir sind da. Das macht fünfzehn Euro.",
+        "hint": "Frag, ob du mit Karte zahlen kannst.",
+        "answers": [
+          "Posso pagare con la carta?",
+          "Posso pagare con carta?"
+        ]
+      },
+      {
+        "q": "Certo! Buon viaggio!",
+        "qDe": "Natürlich! Gute Reise!",
+        "hint": "Bedank dich und verabschiede dich.",
+        "answers": [
+          "Grazie, arrivederci!",
+          "Grazie mille, buona giornata!"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wetter",
+    "level": 1,
+    "title": "Smalltalk über das Wetter",
+    "situation": "Du triffst deine Nachbarin im Treppenhaus.",
+    "turns": [
+      {
+        "q": "Che caldo oggi, vero?",
+        "qDe": "Ganz schön heiß heute, oder?",
+        "hint": "Stimm zu: Ja, es ist sehr heiß.",
+        "answers": [
+          "Sì, fa molto caldo.",
+          "Sì, fa caldissimo."
+        ]
+      },
+      {
+        "q": "Ti piace l'estate?",
+        "qDe": "Magst du den Sommer?",
+        "hint": "Sag, dass du den Frühling lieber magst.",
+        "answers": [
+          "Preferisco la primavera.",
+          "Mi piace di più la primavera."
+        ]
+      },
+      {
+        "q": "Domani piove, dicono.",
+        "qDe": "Morgen soll es regnen, heißt es.",
+        "hint": "Sag: Dann bleibe ich zu Hause.",
+        "answers": [
+          "Allora resto a casa.",
+          "Allora sto a casa."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baeckerei",
+    "level": 1,
+    "title": "In der Bäckerei",
+    "situation": "Du kaufst morgens Brot und Gebäck.",
+    "turns": [
+      {
+        "q": "Buongiorno, desidera?",
+        "qDe": "Guten Morgen, was darf es sein?",
+        "hint": "Bestell ein Brot und zwei Croissants (cornetti).",
+        "answers": [
+          "Un pane e due cornetti, per favore.",
+          "Vorrei un pane e due cornetti."
+        ]
+      },
+      {
+        "q": "Altro?",
+        "qDe": "Sonst noch etwas?",
+        "hint": "Sag, dass das alles ist.",
+        "answers": [
+          "No, basta così, grazie.",
+          "No, è tutto, grazie."
+        ]
+      },
+      {
+        "q": "Sono quattro euro e cinquanta.",
+        "qDe": "Das macht vier Euro fünfzig.",
+        "hint": "Sag: Hier, bitte.",
+        "answers": [
+          "Ecco a Lei.",
+          "Ecco, prego."
+        ]
+      }
+    ]
+  },
+  {
     "id": "restaurant",
     "level": 2,
     "title": "Im Restaurant",
@@ -462,6 +576,138 @@
     ]
   },
   {
+    "id": "apotheke",
+    "level": 2,
+    "title": "In der Apotheke",
+    "situation": "Du hast Halsschmerzen und gehst in die Apotheke.",
+    "turns": [
+      {
+        "q": "Buonasera, come posso aiutarLa?",
+        "qDe": "Guten Abend, wie kann ich Ihnen helfen?",
+        "hint": "Sag, dass dir der Hals wehtut.",
+        "answers": [
+          "Ho mal di gola.",
+          "Mi fa male la gola."
+        ]
+      },
+      {
+        "q": "Ha anche la febbre?",
+        "qDe": "Haben Sie auch Fieber?",
+        "hint": "Sag: Nein, aber ich bin sehr müde.",
+        "answers": [
+          "No, ma sono molto stanco.",
+          "No, ma sono molto stanca."
+        ]
+      },
+      {
+        "q": "Allora Le do queste pastiglie. Due al giorno.",
+        "qDe": "Dann gebe ich Ihnen diese Tabletten. Zwei am Tag.",
+        "hint": "Frag: Vor oder nach dem Essen?",
+        "answers": [
+          "Prima o dopo i pasti?",
+          "Prima o dopo aver mangiato?"
+        ]
+      },
+      {
+        "q": "Dopo i pasti. E beva molta acqua!",
+        "qDe": "Nach dem Essen. Und trinken Sie viel Wasser!",
+        "hint": "Bedank dich und frag, was es kostet.",
+        "answers": [
+          "Grazie. Quanto costa?",
+          "Grazie, quanto Le devo?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tisch-reservieren",
+    "level": 2,
+    "title": "Einen Tisch reservieren",
+    "situation": "Du rufst in einem Restaurant an.",
+    "turns": [
+      {
+        "q": "Ristorante Da Mario, buonasera!",
+        "qDe": "Restaurant Da Mario, guten Abend!",
+        "hint": "Sag, dass du einen Tisch für vier Personen reservieren möchtest.",
+        "answers": [
+          "Buonasera, vorrei prenotare un tavolo per quattro persone.",
+          "Vorrei prenotare un tavolo per quattro."
+        ]
+      },
+      {
+        "q": "Per quando?",
+        "qDe": "Für wann?",
+        "hint": "Sag: für Samstag um acht Uhr abends.",
+        "answers": [
+          "Per sabato alle otto di sera.",
+          "Per sabato sera alle otto."
+        ]
+      },
+      {
+        "q": "Va bene. A che nome?",
+        "qDe": "In Ordnung. Auf welchen Namen?",
+        "hint": "Nenne deinen Namen (Beispiel: Weber).",
+        "answers": [
+          "A nome Weber.",
+          "Weber."
+        ]
+      },
+      {
+        "q": "Perfetto, a sabato!",
+        "qDe": "Perfekt, bis Samstag!",
+        "hint": "Bedank dich und verabschiede dich.",
+        "answers": [
+          "Grazie, a sabato!",
+          "Grazie mille, arrivederci!"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wohnung",
+    "level": 2,
+    "title": "Eine Wohnung besichtigen",
+    "situation": "Du schaust dir in Bologna eine Mietwohnung an.",
+    "turns": [
+      {
+        "q": "Ecco il soggiorno. Le piace?",
+        "qDe": "Hier ist das Wohnzimmer. Gefällt es Ihnen?",
+        "hint": "Sag, dass es sehr hell ist.",
+        "answers": [
+          "Sì, è molto luminoso.",
+          "Sì, è molto luminoso e bello."
+        ]
+      },
+      {
+        "q": "Ci sono due camere e un bagno.",
+        "qDe": "Es gibt zwei Zimmer und ein Bad.",
+        "hint": "Frag, wie hoch die Miete ist.",
+        "answers": [
+          "Quanto è l'affitto?",
+          "Quanto costa l'affitto?"
+        ]
+      },
+      {
+        "q": "Ottocento euro al mese, spese incluse.",
+        "qDe": "Achthundert Euro im Monat, Nebenkosten inklusive.",
+        "hint": "Frag, ab wann die Wohnung frei ist.",
+        "answers": [
+          "Da quando è libero l'appartamento?",
+          "Da quando è disponibile?"
+        ]
+      },
+      {
+        "q": "Dal primo marzo.",
+        "qDe": "Ab dem ersten März.",
+        "hint": "Sag, dass du darüber nachdenkst und dich meldest.",
+        "answers": [
+          "Ci penso e Le faccio sapere.",
+          "Ci penso e La richiamo."
+        ]
+      }
+    ]
+  },
+  {
     "id": "wochenende",
     "level": 3,
     "title": "Das Wochenende",
@@ -660,6 +906,138 @@
         "hint": "Sag: bis Ende des Monats.",
         "answers": [
           "Entro la fine del mese."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reklamation",
+    "level": 3,
+    "title": "Etwas reklamieren",
+    "situation": "Dein neuer Staubsauger funktioniert nicht. Du bringst ihn zurück.",
+    "turns": [
+      {
+        "q": "Buongiorno, mi dica.",
+        "qDe": "Guten Tag, was kann ich für Sie tun?",
+        "hint": "Sag, dass du den Staubsauger letzte Woche gekauft hast und er nicht funktioniert.",
+        "answers": [
+          "Ho comprato questo aspirapolvere la settimana scorsa e non funziona.",
+          "La settimana scorsa ho comprato questo aspirapolvere, ma non funziona."
+        ]
+      },
+      {
+        "q": "Ha lo scontrino?",
+        "qDe": "Haben Sie den Kassenbon?",
+        "hint": "Sag: Ja, hier ist er.",
+        "answers": [
+          "Sì, eccolo.",
+          "Sì, ecco lo scontrino."
+        ]
+      },
+      {
+        "q": "Preferisce un cambio o il rimborso?",
+        "qDe": "Möchten Sie lieber umtauschen oder Ihr Geld zurück?",
+        "hint": "Sag, dass du lieber das Geld zurück möchtest.",
+        "answers": [
+          "Preferisco il rimborso.",
+          "Vorrei il rimborso, per favore."
+        ]
+      },
+      {
+        "q": "Nessun problema. Le ridiamo i soldi sulla carta.",
+        "qDe": "Kein Problem. Wir erstatten Ihnen das Geld auf die Karte.",
+        "hint": "Bedank dich für die Hilfe.",
+        "answers": [
+          "Grazie per l'aiuto.",
+          "La ringrazio per l'aiuto."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bank",
+    "level": 3,
+    "title": "Bei der Bank",
+    "situation": "Du möchtest in Italien ein Konto eröffnen.",
+    "turns": [
+      {
+        "q": "Buongiorno, in che cosa posso esserLe utile?",
+        "qDe": "Guten Tag, womit kann ich Ihnen dienen?",
+        "hint": "Sag, dass du ein Girokonto eröffnen möchtest.",
+        "answers": [
+          "Vorrei aprire un conto corrente.",
+          "Buongiorno, vorrei aprire un conto corrente."
+        ]
+      },
+      {
+        "q": "Ha un documento d'identità e il codice fiscale?",
+        "qDe": "Haben Sie einen Ausweis und Ihre Steuernummer?",
+        "hint": "Sag: Ja, hier sind der Pass und die Steuernummer.",
+        "answers": [
+          "Sì, ecco il passaporto e il codice fiscale.",
+          "Sì, ecco il mio passaporto e il codice fiscale."
+        ]
+      },
+      {
+        "q": "Desidera anche una carta di credito?",
+        "qDe": "Möchten Sie auch eine Kreditkarte?",
+        "hint": "Sag: Nein, eine Debitkarte reicht mir.",
+        "answers": [
+          "No, mi basta una carta di debito.",
+          "No, mi basta il bancomat."
+        ]
+      },
+      {
+        "q": "Ha altre domande?",
+        "qDe": "Haben Sie noch Fragen?",
+        "hint": "Frag, wie hoch die monatlichen Kontogebühren sind.",
+        "answers": [
+          "Quanto costa il conto al mese?",
+          "Quali sono le spese mensili del conto?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it-support",
+    "level": 3,
+    "title": "Beim IT-Support",
+    "situation": "Bei der Arbeit verbindet sich dein Laptop nicht mehr. Du rufst den IT-Support an.",
+    "turns": [
+      {
+        "q": "Supporto tecnico, buongiorno. Qual è il problema?",
+        "qDe": "Technischer Support, guten Tag. Was ist das Problem?",
+        "hint": "Sag, dass sich dein Laptop nicht mehr mit dem WLAN verbindet.",
+        "answers": [
+          "Il mio portatile non si connette più al Wi-Fi.",
+          "Il portatile non si collega più alla rete Wi-Fi."
+        ]
+      },
+      {
+        "q": "Ha già provato a riavviarlo?",
+        "qDe": "Haben Sie schon versucht, ihn neu zu starten?",
+        "hint": "Sag: Ja, zweimal, aber es funktioniert nicht.",
+        "answers": [
+          "Sì, due volte, ma non funziona.",
+          "Sì, l'ho riavviato due volte, ma non funziona."
+        ]
+      },
+      {
+        "q": "Mi può dire il numero del dispositivo?",
+        "qDe": "Können Sie mir die Gerätenummer sagen?",
+        "hint": "Sag: Einen Moment, ich schaue nach.",
+        "answers": [
+          "Un attimo, controllo.",
+          "Un momento, lo cerco."
+        ]
+      },
+      {
+        "q": "Va bene, apro un ticket e La richiamo entro un'ora.",
+        "qDe": "Gut, ich eröffne ein Ticket und rufe Sie innerhalb einer Stunde zurück.",
+        "hint": "Bedank dich.",
+        "answers": [
+          "Perfetto, grazie mille.",
+          "Grazie, aspetto la Sua chiamata."
         ]
       }
     ]

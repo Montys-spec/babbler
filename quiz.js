@@ -55,9 +55,13 @@ function showQuizTask(task) {
   $("quiz-feedback").classList.add("hidden");
   $("quiz-type-form").classList.add("hidden");
   $("btn-quiz").classList.add("hidden");
+  $("btn-quiz").disabled = false;
+  $("quiz-prompt").lang = "";
   if (task.type === "wahl" || task.type === "hoeren") showChoice(task);
   else if (task.type === "luecke") showGap(task);
   else if (task.type === "tippen" || task.type === "diktat") showTyping(task);
+  else if (task.type === "satzbau") showSatzbau(task);
+  else showDrill(task);  // artikel, mehrzahl, verb (drills.js)
 }
 
 // Listening tasks (listen.js): ▶ buttons instead of the text, read out right away.
@@ -193,7 +197,7 @@ function checkTyped(typed, item) {
   const plain = withoutAccents(got);
   const plainAccepted = accepted.map(withoutAccents);
   if (plainAccepted.includes(plain)) {
-    return { right: true, verdict: "✓ Richtig – achte auf den Akzent:" };
+    return { right: true, hard: true, verdict: "✓ Richtig – achte auf den Akzent:" };
   }
   const nounOnly = plainAccepted.map((a) => a.replace(/^(il |lo |la |i |gli |le |l')/, ""));
   if (item.g && nounOnly.includes(plain)) {
@@ -213,8 +217,11 @@ function answerTyping() {
   input.disabled = true;
   input.blur();  // so Enter now means "Weiter"
   input.classList.add(result.right ? "ok" : "bad");
-  recordAnswer(card.key, result.right);
-  if (!result.right) missedCards.push(card);
+  review(card.key, !result.right ? GRADE.again : result.hard ? GRADE.hard : GRADE.good);
+  if (!result.right) {
+    missedCards.push(card);
+    relearnLater(card);
+  }
 
   const answer = document.createElement("span");
   setItalian(answer, card.item);
@@ -238,7 +245,10 @@ function answerChoice(right, picked) {
   const card = quizTask.card;
   markOptions(picked);
   recordAnswer(card.key, right);
-  if (!right) missedCards.push(card);
+  if (!right) {
+    missedCards.push(card);
+    relearnLater(card);
+  }
 
   const answer = document.createElement("span");
   if (quizTask.type === "hoeren") {
@@ -307,6 +317,7 @@ function quizNext() {
 // The main button: "Prüfen" for an unanswered typing task, otherwise "Weiter".
 $("btn-quiz").addEventListener("click", () => {
   if (!quizAnswered && (quizTask.type === "tippen" || quizTask.type === "diktat")) answerTyping();
+  else if (!quizAnswered && quizTask.type === "satzbau") answerSatzbau();
   else quizNext();
 });
 
@@ -320,11 +331,11 @@ $("quiz-type-form").addEventListener("submit", (e) => {
 document.addEventListener("keydown", (e) => {
   if ($("screen-quiz").classList.contains("hidden")) return;
   if (document.activeElement === $("quiz-input")) return;  // typing tasks handle their own keys
-  const options = $("quiz-options").children;
+  const options = $("quiz-options").querySelectorAll(".quiz-option");
   if (!quizAnswered && e.key >= "1" && e.key <= String(options.length)) {
     options[Number(e.key) - 1].click();
   } else if (e.key === "Enter") {
     e.preventDefault();
-    quizNext();
+    $("btn-quiz").click();
   }
 });

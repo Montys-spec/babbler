@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0c1a15">
+  <meta name="theme-color" content="#0b1411">
   <title>Babbler</title>
   <!-- iPhone app (PWA): name, icon, full screen when opened from the home screen -->
   <link rel="manifest" href="manifest.json">
@@ -18,72 +18,140 @@
 </head>
 <body>
   <main>
-    <!-- Seven screens; util.js shows exactly one at a time by removing "hidden". -->
+    <!-- One screen at a time; util.js shows it by removing "hidden".
+         Home, Grammatik, Fortschritt and Mehr are tabs (tab bar at the bottom);
+         the other screens belong to a running session and hide the tab bar. -->
 
+    <!-- ===== Heute (home) ===== -->
     <section id="screen-start" class="screen screen-start">
-      <div class="brand">
-        <h1>Babbler<span class="dot">.</span></h1>
-        <p class="subtitle">Italienisch für jeden Tag</p>
-      </div>
+      <header class="home-head">
+        <p id="home-date" class="home-date"></p>
+        <h1 id="home-greet" class="home-greet">Ciao!</h1>
+      </header>
+
+      <!-- Today's work: due cards, new words, rough time; one button starts the session (app.js) -->
+      <section class="today">
+        <div class="today-stats">
+          <div class="today-stat"><span id="today-due" class="today-num">0</span><span class="today-label">fällig</span></div>
+          <div class="today-stat"><span id="today-new" class="today-num">0</span><span class="today-label">neue Wörter</span></div>
+          <div class="today-stat"><span id="today-min" class="today-num">0</span><span class="today-label">Minuten</span></div>
+        </div>
+        <button id="btn-start" class="btn btn-primary btn-big">Lernen</button>
+        <p id="session-summary" class="today-sections"></p>
+        <p id="today-note" class="today-note hidden">
+          <span id="today-note-text"></span>
+          <button id="btn-more-new" class="link-btn">+10 neue Wörter</button>
+        </p>
+        <p id="error" class="error hidden"></p>
+      </section>
 
       <!-- Kept calm: only the Niveau (level.js) and the way to the next one.
-           Tapping it opens the Fortschritt page with all details (stats.js). -->
-      <button id="btn-progress" class="progress-entry">
+           Tapping it opens the Fortschritt tab (stats.js). -->
+      <button id="btn-progress" class="row-card progress-entry">
         <span class="progress-entry-head">
           <span id="level-title" class="progress-entry-title"></span>
           <span class="chevron chevron-right" aria-hidden="true"></span>
         </span>
-        <span class="bar bar-thin"><span id="level-bar" class="bar-fill"></span></span>
-        <span id="level-hint" class="journey-hint"></span>
+        <span class="bar"><span id="level-bar" class="bar-fill"></span></span>
+        <span id="level-hint" class="row-hint"></span>
       </button>
 
-      <!-- The app puts the session together; you just press "Üben". -->
-      <div class="start-actions">
-        <button id="btn-start" class="btn btn-primary">Üben</button>
-        <p id="session-summary" class="muted"></p>
-        <p id="error" class="error hidden"></p>
-      </div>
+      <!-- Words you keep forgetting – only shown when there are some (app.js) -->
+      <button id="btn-leeches" class="row-card leech-entry hidden">
+        <span class="leech-icon" aria-hidden="true">!</span>
+        <span class="leech-text">
+          <span id="leech-title" class="row-title"></span>
+          <span class="row-hint">Kurze Extra-Runde mit den Wörtern, die nicht hängen bleiben.</span>
+        </span>
+        <span class="chevron chevron-right" aria-hidden="true"></span>
+      </button>
 
-      <ol class="howto">
-        <li><span class="howto-icon">👆</span> Tippen – Übersetzung ansehen</li>
-        <li><span class="howto-icon yes">→</span> Nach rechts wischen – gewusst</li>
-        <li><span class="howto-icon no">←</span> Nach links wischen – nicht gewusst</li>
-        <li><span class="howto-icon"><span class="art art-m">il</span></span>
-          <span>Artikel: <span class="art art-m">männlich</span> · <span class="art art-f">weiblich</span></span></li>
-      </ol>
-
-      <!-- Topic: one row that folds out into the list of all topics (app.js) -->
+      <!-- Focus: one row that folds out into the list of all topics (app.js) -->
       <div class="topic-picker">
-        <button id="topic-toggle" class="topic-toggle" aria-expanded="false" aria-controls="topic-list">
-          <span class="field-label">Thema</span>
+        <button id="topic-toggle" class="row-card topic-toggle" aria-expanded="false" aria-controls="topic-list">
+          <span class="field-label">Fokus</span>
           <span id="topic-current" class="topic-current"></span>
           <span class="chevron" aria-hidden="true"></span>
         </button>
         <div id="topic-list" class="topic-list hidden" role="listbox"></div>
       </div>
-
-      <!-- Grammar: current unit, opens the list of all explanations (grammar.js) -->
-      <button id="btn-grammar" class="grammar-entry">
-        <span class="field-label">Grammatik</span>
-        <span id="grammar-current" class="grammar-current"></span>
-        <span class="chevron chevron-right" aria-hidden="true"></span>
-      </button>
-
-      <!-- Backup & transfer (backup.js), e.g. Mac → iPhone via AirDrop -->
-      <div class="data-links">
-        <button id="btn-backup-save" class="link-btn">Sicherung speichern</button>
-        <button id="btn-backup-load" class="link-btn">Sicherung laden</button>
-        <input id="backup-file" type="file" accept="application/json,.json" hidden>
-      </div>
-      <button id="btn-reset" class="link-btn link-reset">Fortschritt zurücksetzen</button>
     </section>
 
-    <!-- Title screen of a session section; for "Grammatik" with the explanation (round.js) -->
+    <!-- ===== Grammatik: list of all units and their explanations (grammar.js) ===== -->
+    <section id="screen-grammar" class="screen screen-grammar hidden">
+      <header class="page-head">
+        <h2 class="page-title">Grammatik</h2>
+        <p id="grammar-current" class="page-sub"></p>
+      </header>
+      <div id="grammar-list" class="grammar-list"></div>
+      <div id="grammar-detail" class="grammar-detail hidden">
+        <div id="grammar-detail-body" class="explanation"></div>
+        <button id="btn-grammar-back" class="btn btn-ghost">Zurück zur Übersicht</button>
+      </div>
+    </section>
+
+    <!-- ===== Fortschritt: everything about your progress (stats.js) ===== -->
+    <section id="screen-stats" class="screen screen-stats hidden">
+      <header class="page-head">
+        <h2 class="page-title">Fortschritt</h2>
+      </header>
+      <div id="stats-body" class="stats-body"></div>
+    </section>
+
+    <!-- ===== Mehr: settings, how it works, backup (settings in app.js, backup.js) ===== -->
+    <section id="screen-settings" class="screen screen-settings hidden">
+      <header class="page-head">
+        <h2 class="page-title">Mehr</h2>
+      </header>
+
+      <section class="panel">
+        <h3 class="panel-title">Neue Wörter pro Tag</h3>
+        <div id="new-per-day" class="segmented" role="radiogroup" aria-label="Neue Wörter pro Tag">
+          <button data-value="10" role="radio">10</button>
+          <button data-value="15" role="radio">15</button>
+          <button data-value="20" role="radio">20</button>
+          <button data-value="30" role="radio">30</button>
+        </div>
+        <p class="panel-note">Wie bei Anki: Wiederholungen kommen immer zuerst, neue Wörter nur bis zu diesem Limit.
+          Weniger neue Wörter = kürzere Wiederholungen in den nächsten Tagen.</p>
+      </section>
+
+      <section class="panel">
+        <h3 class="panel-title">So funktioniert's</h3>
+        <ul class="howto">
+          <li><span class="howto-icon">👆</span><span>Karte antippen – die Übersetzung erscheint.</span></li>
+          <li><span class="howto-icon rate-dot again"></span><span><b>Nochmal</b>: nicht gewusst. Kommt in dieser Runde wieder und morgen nochmal.</span></li>
+          <li><span class="howto-icon rate-dot hard"></span><span><b>Schwer</b>: mit Mühe gewusst. Kommt bald wieder.</span></li>
+          <li><span class="howto-icon rate-dot good"></span><span><b>Gut</b>: gewusst. Der Abstand wächst mit jedem Mal.</span></li>
+          <li><span class="howto-icon rate-dot easy"></span><span><b>Leicht</b>: sofort gewusst. Kommt erst viel später wieder.</span></li>
+          <li><span class="howto-icon">↔</span><span>Wischen geht auch: links = Nochmal, rechts = Gut.</span></li>
+          <li><span class="howto-icon"><span class="art art-m">il</span></span>
+            <span>Artikel-Farben: <span class="art art-m">männlich</span> · <span class="art art-f">weiblich</span></span></li>
+        </ul>
+      </section>
+
+      <!-- Backup & transfer (backup.js), e.g. Mac → iPhone via AirDrop -->
+      <section class="panel">
+        <h3 class="panel-title">Sicherung</h3>
+        <p class="panel-note">Dein Fortschritt liegt nur auf diesem Gerät. Mit einer Sicherung nimmst du ihn mit – zum Beispiel per AirDrop vom Mac aufs iPhone.</p>
+        <div class="panel-actions">
+          <button id="btn-backup-save" class="btn btn-ghost">Sicherung speichern</button>
+          <button id="btn-backup-load" class="btn btn-ghost">Sicherung laden</button>
+        </div>
+        <input id="backup-file" type="file" accept="application/json,.json" hidden>
+      </section>
+
+      <button id="btn-reset" class="link-btn link-danger">Fortschritt zurücksetzen</button>
+    </section>
+
+    <!-- ===== Session screens ===== -->
+
+    <!-- Title screen of a section; for "Grammatik" with the explanation (round.js) -->
     <section id="screen-intro" class="screen screen-intro hidden">
       <div class="topbar">
-        <button id="btn-intro-quit" class="icon-btn" aria-label="Zur Startseite">✕</button>
-        <div class="progress"><div id="intro-progress-bar" class="progress-bar"></div></div>
-        <span id="intro-counter" class="counter"></span>
+        <button id="btn-intro-quit" class="icon-btn" aria-label="Runde beenden">✕</button>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <span class="counter"></span>
       </div>
       <div class="intro-body">
         <p id="intro-step" class="intro-step"></p>
@@ -94,40 +162,20 @@
       <button id="btn-intro" class="btn btn-primary">Los geht's</button>
     </section>
 
-    <!-- Grammatik: list of all units and their explanations (grammar.js) -->
-    <section id="screen-grammar" class="screen screen-grammar hidden">
-      <div class="topbar">
-        <button id="btn-grammar-close" class="icon-btn" aria-label="Zur Startseite">✕</button>
-        <h2 class="topbar-title">Grammatik</h2>
-      </div>
-      <div id="grammar-list" class="grammar-list"></div>
-      <div id="grammar-detail" class="grammar-detail hidden">
-        <div id="grammar-detail-body" class="explanation"></div>
-        <button id="btn-grammar-back" class="btn btn-ghost">Zurück zur Übersicht</button>
-      </div>
-    </section>
-
-    <!-- Fortschritt: everything about your progress in one place (stats.js) -->
-    <section id="screen-stats" class="screen screen-stats hidden">
-      <div class="topbar">
-        <button id="btn-stats-close" class="icon-btn" aria-label="Zur Startseite">✕</button>
-        <h2 class="topbar-title">Fortschritt</h2>
-      </div>
-      <div id="stats-body" class="stats-body"></div>
-    </section>
-
     <section id="screen-card" class="screen screen-card hidden">
       <div class="topbar">
-        <button id="btn-quit" class="icon-btn" aria-label="Zur Startseite">✕</button>
-        <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
-        <span id="counter" class="counter"></span>
+        <button id="btn-quit" class="icon-btn" aria-label="Runde beenden">✕</button>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <span class="counter"></span>
       </div>
+      <p class="topbar-section"></p>
 
       <div class="card-area">
-        <!-- The card: tap to reveal, then swipe. See swipe.js and round.js. -->
+        <!-- The card: tap to reveal, then rate or swipe. See swipe.js and round.js. -->
         <div id="card" class="card" role="button" tabindex="0" aria-label="Karte aufdecken">
-          <span class="stamp stamp-yes">Gewusst</span>
-          <span class="stamp stamp-no">Nicht gewusst</span>
+          <span class="stamp stamp-yes">Gut</span>
+          <span class="stamp stamp-no">Nochmal</span>
+          <span id="card-badge" class="card-badge"></span>
           <span id="card-cat" class="card-cat"></span>
           <span id="card-front" class="card-front"></span>
           <span id="card-hint" class="card-hint"></span>
@@ -135,23 +183,25 @@
           <span id="card-back" class="card-back"></span>
           <span id="card-extra" class="card-extra"></span>
           <span id="hint-before" class="hint hint-before">Tippen zum Aufdecken</span>
-          <span class="hint hint-after">← nicht gewusst · gewusst →</span>
         </div>
       </div>
 
-      <!-- Buttons do the same as swiping (handy on desktop). -->
-      <div id="answer-buttons" class="answer-buttons inactive">
-        <button id="btn-no" class="btn btn-no">✗ Nicht gewusst</button>
-        <button id="btn-yes" class="btn btn-yes">✓ Gewusst</button>
+      <!-- Rating like Anki; each button shows when the card comes back. Keys 1–4 on desktop. -->
+      <div id="answer-buttons" class="rate-buttons inactive">
+        <button class="rate again" data-grade="1"><span class="rate-label">Nochmal</span><span class="rate-ivl"></span></button>
+        <button class="rate hard" data-grade="2"><span class="rate-label">Schwer</span><span class="rate-ivl"></span></button>
+        <button class="rate good" data-grade="3"><span class="rate-label">Gut</span><span class="rate-ivl"></span></button>
+        <button class="rate easy" data-grade="4"><span class="rate-label">Leicht</span><span class="rate-ivl"></span></button>
       </div>
     </section>
 
     <section id="screen-spot" class="screen screen-spot hidden">
       <div class="topbar">
-        <button id="btn-spot-quit" class="icon-btn" aria-label="Zur Startseite">✕</button>
-        <div class="progress"><div id="spot-progress-bar" class="progress-bar"></div></div>
-        <span id="spot-counter" class="counter"></span>
+        <button id="btn-spot-quit" class="icon-btn" aria-label="Runde beenden">✕</button>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <span class="counter"></span>
       </div>
+      <p class="topbar-section"></p>
 
       <div class="spot-intro">
         <h2>Welche Sätze enthalten einen Fehler?</h2>
@@ -165,13 +215,14 @@
       <button id="btn-spot" class="btn btn-primary">Prüfen</button>
     </section>
 
-    <!-- Multiple choice, fill the gap and typing tasks – see quiz.js -->
+    <!-- Choice, gap, typing, listening and drill tasks – see quiz.js and drills.js -->
     <section id="screen-quiz" class="screen screen-quiz hidden">
       <div class="topbar">
-        <button id="btn-quiz-quit" class="icon-btn" aria-label="Zur Startseite">✕</button>
-        <div class="progress"><div id="quiz-progress-bar" class="progress-bar"></div></div>
-        <span id="quiz-counter" class="counter"></span>
+        <button id="btn-quiz-quit" class="icon-btn" aria-label="Runde beenden">✕</button>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <span class="counter"></span>
       </div>
+      <p class="topbar-section"></p>
 
       <div class="quiz-body">
         <p id="quiz-label" class="quiz-label"></p>
@@ -189,36 +240,57 @@
     </section>
 
     <section id="screen-done" class="screen screen-done hidden">
-      <h2>Runde geschafft!</h2>
-      <div class="score">
+      <div id="score-ring" class="score-ring">
         <span id="score-num" class="score-num"></span>
-        <span id="score-label" class="muted"></span>
+        <span id="score-label" class="score-label"></span>
       </div>
+      <h2 class="done-title">Runde geschafft!</h2>
+      <p id="result-forecast" class="done-forecast"></p>
+
+      <!-- Shown when a new Niveau was reached during the session (round.js) -->
+      <p id="level-up" class="level-up hidden"></p>
 
       <!-- How each section went (round.js) -->
       <ul id="section-results" class="section-results hidden"></ul>
 
       <!-- The way to the next Niveau after this round (same line as on the start screen) -->
-      <div class="etappe-result">
-        <span id="level-result-text" class="etappe-result-text"></span>
-        <span class="bar bar-thin"><span id="level-result-bar" class="bar-fill"></span></span>
+      <div class="panel level-result">
+        <span id="level-result-text" class="row-hint"></span>
+        <span class="bar"><span id="level-result-bar" class="bar-fill"></span></span>
       </div>
 
-      <!-- Shown when a new Niveau was reached during the session (round.js) -->
-      <p id="level-up" class="level-up hidden"></p>
-
       <div id="missed-box" class="missed-box hidden">
-        <h3>Das übst du nochmal</h3>
+        <h3>Das merkst du dir als Nächstes</h3>
         <ul id="missed-list" class="missed-list"></ul>
       </div>
 
       <div class="done-actions">
-        <button id="btn-repeat" class="btn btn-primary hidden">Fehler wiederholen</button>
-        <button id="btn-again" class="btn btn-primary">Neue Runde</button>
-        <button id="btn-home" class="btn btn-ghost">Zur Startseite</button>
+        <button id="btn-again" class="btn btn-primary">Weiterlernen</button>
+        <button id="btn-repeat" class="btn btn-ghost hidden">Fehler nochmal üben</button>
+        <button id="btn-home" class="btn btn-ghost">Fertig</button>
       </div>
     </section>
   </main>
+
+  <!-- Tab bar for the four main pages (util.js hides it during a session) -->
+  <nav id="tabbar" class="tabbar" aria-label="Hauptnavigation">
+    <button id="tab-start" class="tab" data-screen="start">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>Heute</span>
+    </button>
+    <button id="tab-grammar" class="tab" data-screen="grammar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zm0 15A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>
+      <span>Grammatik</span>
+    </button>
+    <button id="tab-stats" class="tab" data-screen="stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4m5 4V8m5 8v-7"/></svg>
+      <span>Fortschritt</span>
+    </button>
+    <button id="tab-settings" class="tab" data-screen="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/></svg>
+      <span>Mehr</span>
+    </button>
+  </nav>
 
   <!-- Order matters: helpers first, start screen (app.js) last. -->
   <script src="util.js"></script>
@@ -231,6 +303,7 @@
   <script src="round.js"></script>
   <script src="spot.js"></script>
   <script src="quiz.js"></script>
+  <script src="drills.js"></script>
   <script src="grammar.js"></script>
   <script src="listen.js"></script>
   <script src="speak.js"></script>

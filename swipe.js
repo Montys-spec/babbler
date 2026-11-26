@@ -8,7 +8,8 @@ const FLY_DURATION = 250;    // milliseconds; must match the transition in style
 
 // card:              the element to make swipeable
 // options.canSwipe:  function → true when swiping is allowed (after revealing)
-// options.onSwipe:   function("left" | "right"), called after the card has flown out
+// options.onSwipe:   function("left" | "right", grade), called after the card has flown out
+//                    (grade is set when a rating button started the flight, else undefined)
 // Returns { fly, reset } so buttons and keyboard can trigger the same animation.
 function makeSwipeable(card, options) {
   let startX = null;  // finger position when the drag started (null = not dragging)
@@ -50,14 +51,14 @@ function makeSwipeable(card, options) {
   card.addEventListener("pointercancel", endDrag);
 
   // Animate the card off screen, then report the direction.
-  function fly(direction) {
+  function fly(direction, grade) {
     if (busy) return;
     busy = true;
     const sign = direction === "right" ? 1 : -1;
     moveTo(sign * window.innerWidth * 1.2);
     setTimeout(() => {
       busy = false;
-      options.onSwipe(direction);
+      options.onSwipe(direction, grade);
     }, FLY_DURATION);
   }
 

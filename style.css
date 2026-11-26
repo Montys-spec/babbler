@@ -1,44 +1,75 @@
-/* Babbler – design: dark green + mint, dark mode first.
-   All colours are defined once here as variables; a light version
-   is used only when the device is set to light mode. */
+/* Babbler – design. Mobile first (iPhone), dark mode first, light mode below.
+   All colours and fonts are tokens on :root – change them here, nowhere else.
+   Italian text is set in a serif (New York on iPhone), the interface in SF Rounded. */
 
 :root {
-  --bg: #0c1a15;
-  --bg-glow: rgba(46, 168, 119, 0.22);
-  --surface: #142821;
-  --surface-2: #1c372d;
-  --border: rgba(126, 231, 183, 0.14);
-  --text: #e6f4ee;
-  --muted: #8fb3a4;
-  --green: #1f7a55;
-  --green-2: #2fa877;
-  --mint: #7ee7b7;
-  --on-mint: #08261a;
+  --bg: #0b1411;
+  --hero-a: #17402f;
+  --hero-b: #0f2119;
+  --surface: #14221d;
+  --surface-2: #1b2d26;
+  --surface-3: #243a31;
+  --line: rgba(160, 235, 200, 0.1);
+  --line-strong: rgba(160, 235, 200, 0.2);
+  --text: #ebf6f0;
+  --text-2: #a3beb2;
+  --text-3: #6d897d;
+  --accent: #6ee7b7;
+  --accent-strong: #34d399;
+  --accent-ink: #052e1f;
+  --accent-soft: rgba(110, 231, 183, 0.12);
+  --btn-a: #22a06b;
+  --btn-b: #34d399;
+  --warm: #f4b860;
+  --warm-soft: rgba(244, 184, 96, 0.14);
   --danger: #f28b82;
-  --danger-bg: rgba(242, 139, 130, 0.1);
-  --mint-bg: rgba(126, 231, 183, 0.08);
+  --danger-soft: rgba(242, 139, 130, 0.12);
+  --blue: #7cc4fa;
+  --blue-soft: rgba(124, 196, 250, 0.13);
   --masc: #8ab4ff;  /* article colour: masculine */
   --fem: #f59ac0;   /* article colour: feminine */
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  --glass: rgba(11, 20, 17, 0.78);
+
+  --font-ui: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-text: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-it: "New York", ui-serif, "Iowan Old Style", "Palatino", Georgia, serif;
+
+  --r-l: 24px;
+  --r-m: 18px;
+  --r-s: 12px;
+  --tabbar-h: 64px;
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #eef7f2;
-    --bg-glow: rgba(46, 168, 119, 0.18);
+    --bg: #f5f3ec;
+    --hero-a: #dff3e8;
+    --hero-b: #ffffff;
     --surface: #ffffff;
-    --surface-2: #e2f2ea;
-    --border: rgba(31, 122, 85, 0.15);
-    --text: #10261e;
-    --muted: #557a6a;
-    --mint: #2bb380;
-    --on-mint: #ffffff;
-    --danger: #d64545;
-    --danger-bg: rgba(214, 69, 69, 0.08);
-    --mint-bg: rgba(43, 179, 128, 0.08);
+    --surface-2: #edf2ee;
+    --surface-3: #e0e9e3;
+    --line: rgba(20, 60, 40, 0.1);
+    --line-strong: rgba(20, 60, 40, 0.18);
+    --text: #12231c;
+    --text-2: #557064;
+    --text-3: #87a095;
+    --accent: #17945f;
+    --accent-strong: #0f7a4d;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(23, 148, 95, 0.1);
+    --btn-a: #138a58;
+    --btn-b: #1fb071;
+    --warm: #b9750c;
+    --warm-soft: rgba(201, 133, 18, 0.12);
+    --danger: #cf3f3f;
+    --danger-soft: rgba(207, 63, 63, 0.09);
+    --blue: #2a72c4;
+    --blue-soft: rgba(42, 114, 196, 0.1);
     --masc: #2f6fd6;
     --fem: #c2417a;
-    --shadow: 0 12px 32px rgba(16, 38, 30, 0.12);
+    --shadow: 0 16px 36px rgba(18, 35, 28, 0.1);
+    --glass: rgba(245, 243, 236, 0.85);
   }
 }
 
@@ -46,13 +77,18 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, system-ui, sans-serif;
+  font-family: var(--font-text);
   color: var(--text);
-  background: radial-gradient(ellipse at top, var(--bg-glow), transparent 60%) var(--bg);
+  background: radial-gradient(120% 60% at 50% -10%, var(--accent-soft), transparent 60%) var(--bg);
   background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 main {
@@ -65,12 +101,23 @@ main {
   display: flex;
 }
 
+/* Room for the tab bar on the four main pages */
+body.with-tabs main {
+  padding-bottom: calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom));
+}
+
 .screen {
   flex: 1;
   min-width: 0;  /* never wider than the phone screen, even with wide content */
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  animation: screen-in 0.22s ease-out;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
 .hidden {
@@ -78,8 +125,12 @@ main {
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--text-2);
   margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-ui);
 }
 
 h2 {
@@ -87,108 +138,588 @@ h2 {
   margin: 0;
 }
 
+[lang="it"] {
+  font-family: var(--font-it);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* ---------- Buttons ---------- */
 
 .btn {
   width: 100%;
   padding: 16px;
-  font: inherit;
-  font-size: 1.1rem;
-  font-weight: 600;
+  font: 600 1.05rem var(--font-ui);
+  color: var(--text);
   border: none;
-  border-radius: 16px;
+  border-radius: var(--r-m);
   cursor: pointer;
   transition: transform 0.1s, opacity 0.2s;
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--green), var(--green-2));
+  background: linear-gradient(135deg, var(--btn-a), var(--btn-b));
   color: #fff;
-  box-shadow: 0 6px 18px rgba(31, 122, 85, 0.35);
+  box-shadow: 0 10px 24px rgba(34, 160, 107, 0.28);
 }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.btn-big {
+  padding: 19px;
+  font-size: 1.2rem;
+  border-radius: 20px;
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-  border: none;
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface-2);
-  color: var(--muted);
+  color: var(--text-2);
   font-size: 1rem;
   cursor: pointer;
 }
 
-/* Start screen row "Grammatik · Thema 3 von 19 · … ›" */
-.grammar-entry {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 16px;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+.link-btn {
+  align-self: center;
+  padding: 8px;
+  font: 500 0.9rem var(--font-ui);
+  color: var(--accent);
+  background: none;
+  border: none;
   cursor: pointer;
 }
 
-.grammar-current {
-  flex: 1;
-  font-weight: 600;
-  font-size: 0.95rem;
+.link-danger {
+  color: var(--danger);
+  margin-top: 4px;
+}
+
+.chevron {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-right: 2px solid var(--text-3);
+  border-bottom: 2px solid var(--text-3);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
 }
 
 .chevron.chevron-right {
   transform: rotate(-45deg);  /* points right: opens a page instead of folding out */
 }
 
-/* ---------- Section title screen ---------- */
-
-.intro-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 6vh;
-}
-
-.intro-step {
-  margin: 0;
-  font-size: 0.8rem;
+.field-label {
+  font: 600 0.75rem var(--font-ui);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--mint);
+  letter-spacing: 0.08em;
+  color: var(--text-3);
 }
 
-.intro-title {
-  font-size: 2.2rem;
+/* ---------- Bars ---------- */
+
+.bar {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  min-width: 6px;  /* a tiny dot even at 0, so the bar reads as a bar */
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  transition: width 0.5s ease-out;
+}
+
+/* ---------- Heute (home) ---------- */
+
+.home-head {
+  padding: 8px 4px 0;
+}
+
+.home-date {
+  margin: 0;
+  font: 600 0.8rem var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+
+.home-greet {
+  margin: 4px 0 0;
+  font-size: 2.3rem;
   letter-spacing: -0.02em;
 }
 
-.intro-text {
-  margin: 0 0 8px;
-  color: var(--muted);
+/* The big card with today's work */
+.today {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 20px 18px;
+  background: linear-gradient(155deg, var(--hero-a), var(--hero-b));
+  border: 1px solid var(--line-strong);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
 }
 
-/* ---------- Grammar explanation (session + Grammatik screen) ---------- */
+.today-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.today-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.today-stat + .today-stat {
+  border-left: 1px solid var(--line-strong);
+}
+
+.today-num {
+  font: 700 2rem var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.today-label {
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+.today-sections {
+  margin: -4px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-2);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.today-note {
+  margin: 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 8px;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--r-s);
+}
+
+.today-note .link-btn {
+  padding: 4px;
+}
+
+/* Rows below the hero: Niveau, difficult words, focus */
+.row-card {
+  display: flex;
+  width: 100%;
+  padding: 16px 18px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  cursor: pointer;
+}
+
+.row-title {
+  font: 600 1rem var(--font-ui);
+}
+
+.row-hint {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.progress-entry {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progress-entry-title {
+  font: 700 1.05rem var(--font-ui);
+}
+
+.leech-entry {
+  align-items: center;
+  gap: 14px;
+}
+
+.leech-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font: 800 1rem var(--font-ui);
+  color: var(--warm);
+  background: var(--warm-soft);
+  border-radius: 50%;
+}
+
+.leech-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Focus: one row that folds out into the list of all topics */
+.topic-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topic-toggle {
+  align-items: center;
+  gap: 12px;
+}
+
+.topic-current {
+  flex: 1;
+  font: 600 1rem var(--font-ui);
+}
+
+.topic-toggle.open .chevron {
+  transform: rotate(225deg);
+}
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+}
+
+.topic-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: var(--r-s);
+  cursor: pointer;
+}
+
+.topic-option[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.topic-option-label {
+  flex: 1;
+}
+
+.topic-tag {
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+
+/* ---------- Tab bar ---------- */
+
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(448px, calc(100% - 24px));
+  height: var(--tabbar-h);
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+
+body.with-tabs .tabbar {
+  display: grid;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font: 600 0.68rem var(--font-ui);
+  color: var(--text-3);
+  background: none;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- Pages (Grammatik, Fortschritt, Mehr) ---------- */
+
+.page-head {
+  padding: 8px 4px 0;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.page-sub {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.page-sub:empty {
+  display: none;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+
+.panel-note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.panel-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.panel-actions .btn {
+  padding: 13px 8px;
+  font-size: 0.92rem;
+}
+
+/* 10 / 15 / 20 / 30 */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
+  border-radius: 14px;
+}
+
+.segmented button {
+  padding: 10px 0;
+  font: 600 1rem var(--font-ui);
+  color: var(--text-2);
+  background: none;
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.segmented button[aria-checked="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.howto {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.howto li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.howto-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+
+.rate-dot::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rate-dot.again { color: var(--danger); }
+.rate-dot.hard { color: var(--warm); }
+.rate-dot.good { color: var(--accent); }
+.rate-dot.easy { color: var(--blue); }
+
+/* Article coloured by gender (setItalian in cards.js) */
+.art-m {
+  color: var(--masc);
+}
+
+.art-f {
+  color: var(--fem);
+}
+
+.art-mf {
+  color: var(--accent);
+}
+
+/* ---------- Grammatik ---------- */
+
+.grammar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grammar-group {
+  margin: 14px 4px 4px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+
+.grammar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  cursor: pointer;
+}
+
+.grammar-number {
+  width: 22px;
+  color: var(--text-3);
+  font: 600 0.9rem var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.grammar-title {
+  flex: 1;
+}
+
+.grammar-status {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.grammar-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Grammar explanation (session + Grammatik page) ---------- */
 
 .explanation {
   min-width: 0;
@@ -197,18 +728,18 @@ h2 {
   gap: 12px;
   padding: 18px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
 }
 
 .explanation-title {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .explanation-intro {
   margin: 0;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* Wide tables (e.g. a + il = al …) scroll sideways instead of breaking the layout */
@@ -226,10 +757,10 @@ h2 {
 
 .explanation th,
 .explanation td {
-  padding: 7px 8px;
+  padding: 8px 8px;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
 }
 
 .explanation-table.wide th,
@@ -239,14 +770,15 @@ h2 {
 }
 
 .explanation tr:first-child th {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: var(--text-3);
 }
 
 .explanation td {
-  color: var(--mint);
+  color: var(--accent);
+  font-family: var(--font-it);
   font-weight: 600;
 }
 
@@ -257,67 +789,11 @@ h2 {
   flex-direction: column;
   gap: 6px;
   font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.4;
+  color: var(--text-2);
+  line-height: 1.45;
 }
 
-/* ---------- Grammatik screen ---------- */
-
-.topbar-title {
-  font-size: 1.3rem;
-  margin: 0;
-}
-
-.grammar-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.grammar-group {
-  margin: 12px 0 2px;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.grammar-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 14px;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  cursor: pointer;
-}
-
-.grammar-number {
-  width: 22px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.grammar-title {
-  flex: 1;
-}
-
-.grammar-status {
-  color: var(--mint);
-  font-weight: 700;
-}
-
-.grammar-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* ---------- Fortschritt page (stats.js) ---------- */
+/* ---------- Fortschritt (stats.js) ---------- */
 
 .stats-body {
   display: flex;
@@ -329,31 +805,30 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 18px 20px;
+  padding: 18px 18px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
 }
 
 .stats-title {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--text-3);
 }
 
 .stats-lead {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 700;
+  font: 700 1.25rem var(--font-ui);
 }
 
 .stats-note {
   margin: 0;
   font-size: 0.85rem;
-  line-height: 1.4;
-  color: var(--muted);
+  line-height: 1.45;
+  color: var(--text-2);
 }
 
 .stats-row {
@@ -370,17 +845,13 @@ h2 {
 }
 
 .stats-num {
-  color: var(--mint);
-  font-weight: 600;
+  color: var(--accent);
+  font: 600 0.95rem var(--font-ui);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 /* Two fills on top of each other: "gekonnt" (soft) under "sicher" (full) */
-.stats-bar {
-  position: relative;
-}
-
 .stats-bar .bar-fill {
   position: absolute;
   left: 0;
@@ -388,7 +859,7 @@ h2 {
 }
 
 .stats-bar .bar-fill-soft {
-  background: var(--mint);
+  background: var(--accent);
   opacity: 0.3;
 }
 
@@ -398,9 +869,8 @@ h2 {
 
 .stats-group {
   margin: 8px 0 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--muted);
+  font: 600 0.85rem var(--font-ui);
+  color: var(--text-2);
 }
 
 /* gekonnt · sicher · insgesamt */
@@ -415,20 +885,88 @@ h2 {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 10px 4px;
+  padding: 12px 4px;
   background: var(--surface-2);
-  border-radius: 12px;
+  border-radius: var(--r-s);
 }
 
 .stats-tile-num {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font: 700 1.3rem var(--font-ui);
   font-variant-numeric: tabular-nums;
 }
 
 .stats-tile-label {
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+
+/* The next 7 days as small columns */
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 6px;
+  height: 120px;
+}
+
+.forecast-day {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.forecast-num {
+  font: 600 0.75rem var(--font-ui);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-col {
+  width: 100%;
+  min-height: 4px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  border-radius: 6px 6px 3px 3px;
+  opacity: 0.85;
+}
+
+.forecast-day.is-today .forecast-col {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.forecast-label {
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+
+/* Difficult words */
+.leech-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.leech-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.leech-list li:last-child {
+  border-bottom: none;
+}
+
+.leech-list .leech-de {
+  color: var(--text-2);
+  text-align: right;
 }
 
 /* The five Niveaus as a short route */
@@ -453,22 +991,21 @@ h2 {
   height: 26px;
   display: grid;
   place-items: center;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font: 700 0.8rem var(--font-ui);
   border-radius: 50%;
-  color: var(--muted);
-  border: 1px solid var(--border);
+  color: var(--text-3);
+  border: 1px solid var(--line-strong);
 }
 
 .level-step.done .level-step-mark {
-  color: var(--on-mint);
-  background: var(--mint);
-  border-color: var(--mint);
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .level-step.current .level-step-mark {
-  color: var(--mint);
-  border: 2px solid var(--mint);
+  color: var(--accent);
+  border: 2px solid var(--accent);
 }
 
 .level-step-text {
@@ -478,23 +1015,23 @@ h2 {
 }
 
 .level-step-name {
-  font-weight: 600;
+  font: 600 1rem var(--font-ui);
 }
 
 .level-step.ahead .level-step-name {
-  color: var(--muted);
+  color: var(--text-2);
 }
 
 .level-step-need {
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--text-3);
 }
 
 .stats-list {
   margin: 0;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 8px 12px;
+  gap: 10px 12px;
   font-size: 0.95rem;
 }
 
@@ -504,278 +1041,11 @@ h2 {
 }
 
 .stats-card .stats-link {
-  margin-top: 0;
   align-self: flex-start;
   padding-left: 0;
 }
 
-/* "Sicherung speichern · Sicherung laden" */
-.data-links {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 8px;
-}
-
-.data-links .link-btn {
-  margin-top: 0;
-}
-
-.link-reset {
-  margin-top: -12px !important;  /* sits close under the backup links */
-}
-
-.link-btn {
-  align-self: center;
-  margin-top: 8px;
-  padding: 8px;
-  font: inherit;
-  font-size: 0.85rem;
-  color: var(--muted);
-  background: none;
-  border: none;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* ---------- Start screen ---------- */
-
-.screen-start {
-  padding-top: 6vh;
-}
-
-.brand {
-  text-align: center;
-}
-
-h1 {
-  font-size: 3rem;
-  letter-spacing: -0.03em;
-  margin: 0;
-}
-
-.dot {
-  color: var(--mint);
-}
-
-.subtitle {
-  margin: 4px 0 0;
-  color: var(--muted);
-}
-
-/* The calm progress line: Niveau, a thin bar, what is missing; opens the Fortschritt page */
-.progress-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  padding: 18px 20px;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  cursor: pointer;
-}
-
-.progress-entry-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.progress-entry-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.journey-hint {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: var(--muted);
-}
-
-.bar {
-  display: block;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-
-.bar-fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  min-width: 6px;  /* a tiny dot even at 0, so the bar reads as a bar */
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--green-2), var(--mint));
-  transition: width 0.4s;
-}
-
-.bar-thin {
-  height: 4px;
-}
-
-/* Topic fold-out: one row, opens into the list of all topics */
-.topic-picker {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.topic-toggle {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.field-label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.topic-current {
-  flex: 1;
-  font-weight: 600;
-}
-
-.chevron {
-  width: 8px;
-  height: 8px;
-  margin-right: 4px;
-  border-right: 2px solid var(--mint);
-  border-bottom: 2px solid var(--mint);
-  transform: translateY(-25%) rotate(45deg);
-  transition: transform 0.2s;
-}
-
-.topic-toggle.open .chevron {
-  transform: translateY(25%) rotate(-135deg);
-}
-
-.topic-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border);
-}
-
-.topic-option {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 13px 16px;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  background: none;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-}
-
-.topic-option:last-child {
-  border-bottom: none;
-}
-
-.topic-option:active {
-  background: var(--surface-2);
-}
-
-.topic-option-label {
-  flex: 1;
-}
-
-/* "Stufe 2" / "Fachwortschatz" next to topics of a higher Stufe */
-.topic-tag {
-  margin-left: 8px;
-  padding: 2px 8px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--muted);
-  background: var(--surface-2);
-  border-radius: 999px;
-}
-
-.topic-option[aria-selected="true"]::after {
-  margin-left: 10px;
-}
-
-/* The chosen topic: mint text and a check mark */
-.topic-option[aria-selected="true"] {
-  color: var(--mint);
-  font-weight: 600;
-}
-
-.topic-option[aria-selected="true"]::after {
-  content: "✓";
-}
-
-.start-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-.error {
-  color: var(--danger);
-  margin: 0;
-}
-
-.howto {
-  list-style: none;
-  margin: 0;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-}
-
-.howto li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.howto-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background: var(--surface-2);
-  font-weight: 700;
-}
-
-.howto-icon.yes {
-  color: var(--mint);
-}
-
-.howto-icon.no {
-  color: var(--danger);
-}
-
-/* ---------- Top bar (card + spot screens) ---------- */
+/* ---------- Session: top bar ---------- */
 
 .topbar {
   display: flex;
@@ -787,7 +1057,7 @@ h1 {
   flex: 1;
   height: 8px;
   border-radius: 4px;
-  background: var(--surface-2);
+  background: var(--surface-3);
   overflow: hidden;
 }
 
@@ -795,17 +1065,58 @@ h1 {
   height: 100%;
   width: 0;
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--green-2), var(--mint));
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
   transition: width 0.3s;
 }
 
 .counter {
-  color: var(--muted);
-  font-size: 0.9rem;
+  min-width: 44px;
+  text-align: right;
+  color: var(--text-2);
+  font: 600 0.9rem var(--font-ui);
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Card screen ---------- */
+/* Name of the current section under the bar ("Wiederholen", "Nochmal" …) */
+.topbar-section {
+  margin: -6px 0 0;
+  font: 600 0.75rem var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* ---------- Section title screen ---------- */
+
+.intro-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.intro-step {
+  margin: 0;
+  font: 600 0.8rem var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.intro-title {
+  font-size: 2.2rem;
+  letter-spacing: -0.02em;
+}
+
+.intro-text {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ---------- Flashcard ---------- */
 
 .card-area {
   flex: 1;
@@ -819,17 +1130,19 @@ h1 {
   --swipe: 0;
   position: relative;
   width: 100%;
-  min-height: 340px;
+  min-height: 360px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 72px 24px 56px;
+  padding: 76px 24px 64px;
   text-align: center;
-  background: linear-gradient(160deg, var(--surface-2), var(--surface));
-  border: 1px solid var(--border);
-  border-radius: 28px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--accent-soft), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 30px;
   box-shadow: var(--shadow);
   cursor: pointer;
   user-select: none;
@@ -844,65 +1157,78 @@ h1 {
 }
 
 .card.enter {
-  animation: card-in 0.25s ease-out;
+  animation: card-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
 @keyframes card-in {
-  from { opacity: 0; transform: scale(0.94); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 
 .card-cat {
   position: absolute;
-  top: 20px;
-  left: 16px;
-  right: 16px;
-  font-size: 0.75rem;
+  top: 22px;
+  left: 20px;
+  right: 96px;
+  font: 600 0.7rem var(--font-ui);
+  text-align: left;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  color: var(--text-3);
+}
+
+.card-badge {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  padding: 4px 10px;
+  font: 700 0.72rem var(--font-ui);
+  border-radius: 999px;
+}
+
+.card-badge:empty {
+  display: none;
+}
+
+.card-badge.new {
+  color: var(--warm);
+  background: var(--warm-soft);
+}
+
+.card-badge.retry {
+  color: var(--danger);
+  background: var(--danger-soft);
 }
 
 .card-front {
-  font-size: 2.4rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .divider {
-  width: 40px;
+  width: 36px;
   height: 3px;
   border-radius: 2px;
-  background: var(--mint);
+  background: var(--accent);
   opacity: 0;
   transition: opacity 0.25s;
 }
 
 .card-back {
-  font-size: 1.5rem;
-  color: var(--mint);
+  font-size: 1.55rem;
+  line-height: 1.3;
+  color: var(--accent);
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.25s, transform 0.25s;
 }
 
-/* Article coloured by gender (setItalian in cards.js) */
-.art-m {
-  color: var(--masc);
-}
-
-.art-f {
-  color: var(--fem);
-}
-
-.art-mf {
-  color: var(--mint);  /* e.g. l'insegnante: both */
-}
-
 /* Speaking cards: German hint what to answer, visible from the start */
 .card-hint {
   font-size: 1rem;
-  color: var(--muted);
+  color: var(--text-2);
   font-style: italic;
 }
 
@@ -913,7 +1239,7 @@ h1 {
 /* Plural line under the answer, appears with it */
 .card-extra {
   font-size: 0.95rem;
-  color: var(--muted);
+  color: var(--text-2);
   opacity: 0;
   transition: opacity 0.25s;
 }
@@ -922,40 +1248,32 @@ h1 {
   display: none;
 }
 
-.card.revealed .card-extra {
-  opacity: 1;
-}
-
 /* Sentences are longer → smaller text */
 .card.long .card-front {
   font-size: 1.6rem;
   line-height: 1.3;
-  letter-spacing: 0;
 }
 
 .card.long .card-back {
   font-size: 1.2rem;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .hint {
   position: absolute;
-  bottom: 20px;
+  bottom: 22px;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text-3);
 }
 
-.hint-after {
-  display: none;
-}
-
-/* After tapping: show the hidden side and the swipe hint. */
+/* After tapping: show the hidden side. */
 .card.revealed {
   cursor: grab;
 }
 
 .card.revealed .card-back,
-.card.revealed .divider {
+.card.revealed .divider,
+.card.revealed .card-extra {
   opacity: 1;
   transform: none;
 }
@@ -964,16 +1282,12 @@ h1 {
   display: none;
 }
 
-.card.revealed .hint-after {
-  display: inline;
-}
-
 /* 🔊 pronunciation button (audio.js) */
 .speak-btn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface-2);
   font-size: 1.1rem;
@@ -996,14 +1310,14 @@ h1 {
   display: none;
 }
 
-/* "Gewusst" / "Nicht gewusst" stamps fade in while dragging. */
+/* "Gut" / "Nochmal" stamps fade in while dragging. */
 .stamp {
   position: absolute;
-  top: 52px;  /* below the topic label */
+  top: 56px;
   padding: 6px 12px;
   border: 3px solid;
   border-radius: 10px;
-  font-weight: 800;
+  font: 800 0.95rem var(--font-ui);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   pointer-events: none;
@@ -1011,7 +1325,7 @@ h1 {
 
 .stamp-yes {
   left: 20px;
-  color: var(--mint);
+  color: var(--accent);
   transform: rotate(-12deg);
   opacity: clamp(0, var(--swipe), 1);
 }
@@ -1023,50 +1337,69 @@ h1 {
   opacity: clamp(0, calc(var(--swipe) * -1), 1);
 }
 
-.answer-buttons {
-  display: flex;
-  gap: 12px;
+/* Rating buttons: Nochmal · Schwer · Gut · Leicht, each with the time until the card returns */
+.rate-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
   transition: opacity 0.2s;
 }
 
-.answer-buttons.inactive {
+.rate-buttons.inactive {
   opacity: 0;
   pointer-events: none;
 }
 
-.answer-buttons .btn {
-  padding: 16px 8px;
-  font-size: 1rem;
-  white-space: nowrap;
+.rate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 4px;
+  font-family: var(--font-ui);
+  color: var(--tone);
+  background: var(--tone-soft);
+  border: 1px solid transparent;
+  border-radius: var(--r-m);
+  cursor: pointer;
+  transition: transform 0.1s;
 }
 
-.btn-no {
-  background: transparent;
-  color: var(--danger);
-  border: 2px solid var(--danger);
+.rate:active {
+  transform: scale(0.96);
 }
 
-.btn-yes {
-  background: var(--mint);
-  color: var(--on-mint);
+.rate-label {
+  font-weight: 700;
+  font-size: 0.95rem;
 }
+
+.rate-ivl {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate.again { --tone: var(--danger); --tone-soft: var(--danger-soft); }
+.rate.hard { --tone: var(--warm); --tone-soft: var(--warm-soft); }
+.rate.good { --tone: var(--accent-ink); --tone-soft: var(--accent); }
+.rate.easy { --tone: var(--blue); --tone-soft: var(--blue-soft); }
 
 /* ---------- Spot screen ("Fehler finden") ---------- */
 
 .spot-intro h2 {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   margin-bottom: 6px;
 }
 
 .spot-intro .muted {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 .spot-focus {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--mint);
+  color: var(--warm);
 }
 
 .spot-focus:empty {
@@ -1074,7 +1407,6 @@ h1 {
 }
 
 .spot-list {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1090,27 +1422,31 @@ h1 {
   color: inherit;
   text-align: left;
   background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 16px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-m);
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
+}
+
+.spot-text {
+  font-family: var(--font-it);
 }
 
 /* Marked as "has a mistake" */
 .spot-item.selected {
   border-color: var(--danger);
-  background: var(--danger-bg);
+  background: var(--danger-soft);
 }
 
 /* After checking: judged right / wrong */
 .spot-item.ok {
-  border-color: var(--mint);
-  background: var(--mint-bg);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .spot-item.bad {
   border-color: var(--danger);
-  background: var(--danger-bg);
+  background: var(--danger-soft);
 }
 
 .spot-feedback {
@@ -1125,7 +1461,7 @@ h1 {
 }
 
 .spot-item.ok .spot-verdict {
-  color: var(--mint);
+  color: var(--accent);
 }
 
 .spot-item.bad .spot-verdict {
@@ -1133,80 +1469,78 @@ h1 {
 }
 
 .spot-fix {
+  font-family: var(--font-it);
   font-weight: 600;
-  color: var(--mint);
+  color: var(--accent);
 }
 
 .spot-why,
 .spot-de {
-  color: var(--muted);
+  color: var(--text-2);
 }
 
 .spot-de {
   font-style: italic;
 }
 
-/* ---------- Quiz screen (multiple choice, gap, typing) ---------- */
+/* ---------- Quiz screen (choice, gap, typing, listening, drills) ---------- */
 
 .quiz-body {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-top: 4vh;
 }
 
 .quiz-label {
-  margin: 0;
-  font-size: 0.75rem;
+  margin: 8px 0 0;
+  font: 600 0.75rem var(--font-ui);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--muted);
-  text-align: center;
+  color: var(--text-3);
 }
 
 .quiz-prompt {
-  margin: 8px 0 0;
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-align: center;
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .quiz-prompt.long {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   line-height: 1.4;
-  letter-spacing: 0;
 }
 
 .quiz-hint {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-style: italic;
-  text-align: center;
+  margin: -6px 0 0;
+  color: var(--text-2);
+  font-size: 0.95rem;
 }
 
 .quiz-hint:empty {
   display: none;
 }
 
-/* The blank in a gap sentence */
+/* The blank in gap and drill sentences */
 .gap {
   display: inline-block;
   min-width: 3em;
-  padding: 0 4px;
-  border-bottom: 3px dashed var(--mint);
+  padding: 0 6px;
+  border-bottom: 3px solid var(--accent);
+  color: var(--accent);
 }
 
 .gap.ok {
-  color: var(--mint);
-  border-bottom-style: solid;
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
+/* Wrong answer: the blank shows the right word, underlined red */
 .gap.bad {
-  color: var(--danger);
-  border-bottom-color: var(--danger);
-  border-bottom-style: solid;
+  color: var(--accent);
+  border-color: var(--danger);
 }
 
 .quiz-options {
@@ -1216,16 +1550,20 @@ h1 {
 }
 
 .quiz-option {
-  padding: 16px;
+  padding: 16px 18px;
   font: inherit;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: inherit;
   text-align: left;
   background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 16px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-m);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  transition: transform 0.1s, border-color 0.15s;
+}
+
+.quiz-option[lang="it"] {
+  font-family: var(--font-it);
 }
 
 .quiz-option:active {
@@ -1243,83 +1581,79 @@ h1 {
 }
 
 .quiz-option.ok {
-  border-color: var(--mint);
-  background: var(--mint-bg);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .quiz-option.bad {
   border-color: var(--danger);
-  background: var(--danger-bg);
+  background: var(--danger-soft);
 }
 
-/* Listening tasks: ▶ Anhören / 🐢 Langsam instead of the written prompt */
+/* ▶ Anhören / 🐢 Langsam */
 .audio-prompt {
   display: flex;
   gap: 10px;
-  justify-content: center;
-  margin: 8px 0;
 }
 
 .audio-prompt .btn {
-  width: auto;
-  padding: 16px 22px;
+  padding: 14px 8px;
+  font-size: 1rem;
 }
 
 .quiz-input {
   width: 100%;
-  padding: 16px;
-  font: inherit;
-  font-size: 1.2rem;  /* 16px or more stops iPhone from zooming in */
+  padding: 16px 18px;
+  font: 1.25rem var(--font-it);
   color: var(--text);
   background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 16px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-m);
+  outline: none;
 }
 
 .quiz-input:focus {
-  outline: none;
-  border-color: var(--mint);
+  border-color: var(--accent);
 }
 
 .quiz-input.ok {
-  border-color: var(--mint);
+  border-color: var(--accent);
 }
 
 .quiz-input.bad {
   border-color: var(--danger);
-  text-decoration: line-through;
 }
 
 .quiz-feedback {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 14px 16px;
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface);
+  padding: 16px;
+  border-radius: var(--r-m);
+  animation: screen-in 0.2s ease-out;
 }
 
 .quiz-feedback.ok {
-  border-color: var(--mint);
+  background: var(--accent-soft);
 }
 
 .quiz-feedback.bad {
-  border-color: var(--danger);
+  background: var(--danger-soft);
 }
 
 .quiz-feedback-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .quiz-verdict {
-  font-weight: 700;
+  font: 700 1rem var(--font-ui);
 }
 
 .quiz-feedback.ok .quiz-verdict {
-  color: var(--mint);
+  color: var(--accent);
 }
 
 .quiz-feedback.bad .quiz-verdict {
@@ -1327,105 +1661,203 @@ h1 {
 }
 
 .quiz-answer {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font: 600 1.25rem var(--font-it);
 }
 
 .quiz-note {
   font-size: 0.9rem;
-  color: var(--muted);
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* Satzbau: the sentence being built, and the words still to place */
+.tile-line {
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  padding: 10px 4px 12px;
+  border-bottom: 2px dashed var(--line-strong);
+}
+
+/* The sentence's final . ? ! sits at the end of the line, it is not a tile */
+.tile-line::after {
+  content: attr(data-end);
+  align-self: center;
+  font: 1.2rem var(--font-it);
+  color: var(--text-2);
+}
+
+.tile-line.ok {
+  border-color: var(--accent);
+}
+
+.tile-line.bad {
+  border-color: var(--danger);
+}
+
+.tile-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.tile {
+  padding: 10px 14px;
+  font: 1.1rem var(--font-it);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: var(--r-s);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.tile:active {
+  transform: scale(0.95);
+}
+
+.tile:disabled {
+  cursor: default;
 }
 
 /* ---------- Result screen ---------- */
 
 .screen-done {
-  justify-content: center;
+  align-items: stretch;
   text-align: center;
 }
 
-.score {
+/* Ring that fills with the share of solved tasks ("--share" 0 … 1, set by round.js) */
+.score-ring {
+  --share: 0;
+  position: relative;
+  align-self: center;
+  width: 152px;
+  height: 152px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--share) * 360deg), var(--surface-3) 0);
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.score-num,
+.score-label {
+  position: relative;
 }
 
 .score-num {
-  font-size: 3.5rem;
-  font-weight: 800;
-  color: var(--mint);
-}
-
-/* "Vokabeln 7 / 8" … per section */
-.section-results {
-  margin: 0;
-  padding: 12px 18px;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-
-.section-results li {
-  display: flex;
-  justify-content: space-between;
-}
-
-.section-score {
-  color: var(--mint);
-  font-weight: 600;
+  font: 700 2.1rem var(--font-ui);
   font-variant-numeric: tabular-nums;
+}
+
+.score-label {
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+.done-title {
+  margin: 4px 0 0;
+  font-size: 1.8rem;
+}
+
+.done-forecast {
+  margin: -6px 0 0;
+  color: var(--text-2);
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .level-up {
   margin: 0;
   padding: 12px 16px;
-  font-weight: 600;
-  color: var(--mint);
-  background: var(--mint-bg);
-  border: 1px solid var(--mint);
-  border-radius: 14px;
+  font: 600 1rem var(--font-ui);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-m);
 }
 
-.etappe-result {
+.section-results {
+  margin: 0;
+  padding: 8px 18px;
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 0.9rem;
-  color: var(--muted);
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+}
+
+.section-results li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-results li:last-child {
+  border-bottom: none;
+}
+
+.section-score {
+  color: var(--accent);
+  font: 600 1rem var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.level-result {
+  text-align: left;
+  gap: 10px;
 }
 
 .missed-box {
+  padding: 18px;
   text-align: left;
-  padding: 16px 20px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
 }
 
 .missed-box h3 {
-  margin: 0 0 8px;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  margin: 0 0 10px;
+  font-size: 1rem;
 }
 
 .missed-list {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.missed-list strong {
+  color: var(--text);
+  font-family: var(--font-it);
 }
 
 .done-actions {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-top: auto;
 }

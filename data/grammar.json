@@ -170,6 +170,94 @@
         ],
         "de": "Das Programm beginnt um neun.",
         "why": "Ausnahme: „programma“ ist männlich (trotz -a)."
+      },
+      {
+        "text": "___ finestra è aperta.",
+        "answer": "La",
+        "options": [
+          "La",
+          "Il",
+          "Lo"
+        ],
+        "de": "Das Fenster ist offen.",
+        "why": "„finestra“ endet auf -a → weiblich: „la“."
+      },
+      {
+        "text": "___ treno parte alle otto.",
+        "answer": "Il",
+        "options": [
+          "Il",
+          "La",
+          "Lo"
+        ],
+        "de": "Der Zug fährt um acht ab.",
+        "why": "„treno“ endet auf -o → männlich: „il“."
+      },
+      {
+        "text": "___ lezione comincia alle nove.",
+        "answer": "La",
+        "options": [
+          "La",
+          "Il",
+          "Lo"
+        ],
+        "de": "Der Unterricht beginnt um neun.",
+        "why": "Wörter auf -ione sind weiblich: „la lezione“."
+      },
+      {
+        "text": "___ fiore è rosso.",
+        "answer": "Il",
+        "options": [
+          "Il",
+          "La",
+          "Lo"
+        ],
+        "de": "Die Blume ist rot.",
+        "why": "„fiore“ ist männlich – anders als im Deutschen."
+      },
+      {
+        "text": "___ mano è fredda.",
+        "answer": "La",
+        "options": [
+          "La",
+          "Il",
+          "Lo"
+        ],
+        "de": "Die Hand ist kalt.",
+        "why": "„mano“ endet auf -o, ist aber weiblich (Ausnahme)."
+      },
+      {
+        "text": "___ problema è difficile.",
+        "answer": "Il",
+        "options": [
+          "Il",
+          "La",
+          "Lo"
+        ],
+        "de": "Das Problem ist schwierig.",
+        "why": "Wörter auf -ma aus dem Griechischen sind männlich: „il problema“."
+      },
+      {
+        "text": "___ latte è freddo.",
+        "answer": "Il",
+        "options": [
+          "Il",
+          "La",
+          "Lo"
+        ],
+        "de": "Die Milch ist kalt.",
+        "why": "„latte“ ist männlich – anders als im Deutschen."
+      },
+      {
+        "text": "___ mare è calmo.",
+        "answer": "Il",
+        "options": [
+          "Il",
+          "La",
+          "Lo"
+        ],
+        "de": "Das Meer ist ruhig.",
+        "why": "„mare“ ist männlich."
       }
     ]
   },
@@ -339,6 +427,94 @@
         ],
         "de": "Ich kaufe eine Zeitung.",
         "why": "„giornale“ ist männlich, vor g → „un“."
+      },
+      {
+        "text": "Ho ___ zaino nuovo.",
+        "answer": "uno",
+        "options": [
+          "uno",
+          "un",
+          "una"
+        ],
+        "de": "Ich habe einen neuen Rucksack.",
+        "why": "z am Anfang → „uno“."
+      },
+      {
+        "text": "C'è ___ studente in classe.",
+        "answer": "uno",
+        "options": [
+          "uno",
+          "un",
+          "una"
+        ],
+        "de": "Es ist ein Student in der Klasse.",
+        "why": "s + Konsonant → „uno“."
+      },
+      {
+        "text": "Vorrei ___ caffè.",
+        "answer": "un",
+        "options": [
+          "un",
+          "uno",
+          "una"
+        ],
+        "de": "Ich hätte gern einen Kaffee.",
+        "why": "Männlich, normaler Konsonant → „un“."
+      },
+      {
+        "text": "___ zucchero è finito.",
+        "answer": "Lo",
+        "options": [
+          "Lo",
+          "Il",
+          "La"
+        ],
+        "de": "Der Zucker ist alle.",
+        "why": "z am Anfang → „lo“."
+      },
+      {
+        "text": "___ specchio è rotto.",
+        "answer": "Lo",
+        "options": [
+          "Lo",
+          "Il",
+          "La"
+        ],
+        "de": "Der Spiegel ist kaputt.",
+        "why": "s + Konsonant → „lo“."
+      },
+      {
+        "text": "Cerco ___ farmacia.",
+        "answer": "una",
+        "options": [
+          "una",
+          "un",
+          "uno"
+        ],
+        "de": "Ich suche eine Apotheke.",
+        "why": "Weiblich → „una“."
+      },
+      {
+        "text": "È ___ psicologo bravo.",
+        "answer": "uno",
+        "options": [
+          "uno",
+          "un",
+          "una"
+        ],
+        "de": "Er ist ein guter Psychologe.",
+        "why": "ps am Anfang → „uno“."
+      },
+      {
+        "text": "___ yogurt è nel frigo.",
+        "answer": "Lo",
+        "options": [
+          "Lo",
+          "Il",
+          "La"
+        ],
+        "de": "Der Joghurt ist im Kühlschrank.",
+        "why": "y am Anfang → „lo“."
       }
     ]
   },
@@ -528,6 +704,94 @@
         ],
         "de": "Giulia? Sie ist zu Hause.",
         "why": "eine Frau → lei."
+      },
+      {
+        "text": "___ siamo di Berlino.",
+        "answer": "Noi",
+        "options": [
+          "Noi",
+          "Voi",
+          "Loro"
+        ],
+        "de": "Wir sind aus Berlin.",
+        "why": "„siamo“ → wir = „noi“."
+      },
+      {
+        "text": "___ parli molto bene.",
+        "answer": "Tu",
+        "options": [
+          "Tu",
+          "Io",
+          "Lei"
+        ],
+        "de": "Du sprichst sehr gut.",
+        "why": "„parli“ ist die Form für „tu“."
+      },
+      {
+        "text": "Marco? ___ lavora in banca.",
+        "answer": "Lui",
+        "options": [
+          "Lui",
+          "Lei",
+          "Loro"
+        ],
+        "de": "Marco? Er arbeitet in einer Bank.",
+        "why": "Marco ist männlich → „lui“."
+      },
+      {
+        "text": "Anna e Sara? ___ abitano a Roma.",
+        "answer": "Loro",
+        "options": [
+          "Loro",
+          "Voi",
+          "Lei"
+        ],
+        "de": "Anna und Sara? Sie wohnen in Rom.",
+        "why": "Mehrere Personen (sie) → „loro“."
+      },
+      {
+        "text": "___ avete tempo stasera?",
+        "answer": "Voi",
+        "options": [
+          "Voi",
+          "Noi",
+          "Tu"
+        ],
+        "de": "Habt ihr heute Abend Zeit?",
+        "why": "„avete“ → ihr = „voi“."
+      },
+      {
+        "text": "Giulia? ___ è medico.",
+        "answer": "Lei",
+        "options": [
+          "Lei",
+          "Lui",
+          "Loro"
+        ],
+        "de": "Giulia? Sie ist Ärztin.",
+        "why": "Giulia ist weiblich → „lei“."
+      },
+      {
+        "text": "___ sono stanco.",
+        "answer": "Io",
+        "options": [
+          "Io",
+          "Tu",
+          "Lui"
+        ],
+        "de": "Ich bin müde.",
+        "why": "„sono stanco“ (Einzahl) → „io“."
+      },
+      {
+        "text": "Signora, ___ è italiana?",
+        "answer": "Lei",
+        "options": [
+          "Lei",
+          "Tu",
+          "Voi"
+        ],
+        "de": "Sind Sie Italienerin?",
+        "why": "Höfliche Anrede: „Lei“ (wie „Sie“), das Verb steht in der 3. Person."
       }
     ]
   },
@@ -712,6 +976,94 @@
         ],
         "de": "Sie sind Italiener.",
         "why": "loro → sono."
+      },
+      {
+        "text": "Io ___ fame.",
+        "answer": "ho",
+        "options": [
+          "ho",
+          "sono",
+          "ha"
+        ],
+        "de": "Ich habe Hunger.",
+        "why": "Hunger haben = „avere fame“."
+      },
+      {
+        "text": "Noi ___ a casa stasera.",
+        "answer": "siamo",
+        "options": [
+          "siamo",
+          "abbiamo",
+          "sono"
+        ],
+        "de": "Wir sind heute Abend zu Hause.",
+        "why": "noi → siamo."
+      },
+      {
+        "text": "Quanti anni ___?",
+        "answer": "hai",
+        "options": [
+          "hai",
+          "sei",
+          "è"
+        ],
+        "de": "Wie alt bist du?",
+        "why": "Das Alter steht mit „avere“: Quanti anni hai?"
+      },
+      {
+        "text": "I miei vicini ___ un cane.",
+        "answer": "hanno",
+        "options": [
+          "hanno",
+          "sono",
+          "ha"
+        ],
+        "de": "Meine Nachbarn haben einen Hund.",
+        "why": "loro → hanno."
+      },
+      {
+        "text": "Voi ___ di Monaco?",
+        "answer": "siete",
+        "options": [
+          "siete",
+          "avete",
+          "sono"
+        ],
+        "de": "Seid ihr aus München?",
+        "why": "voi → siete."
+      },
+      {
+        "text": "Lei ___ ragione.",
+        "answer": "ha",
+        "options": [
+          "ha",
+          "è",
+          "hai"
+        ],
+        "de": "Sie hat recht.",
+        "why": "Recht haben = „avere ragione“."
+      },
+      {
+        "text": "Tu ___ di Amburgo?",
+        "answer": "sei",
+        "options": [
+          "sei",
+          "hai",
+          "è"
+        ],
+        "de": "Bist du aus Hamburg?",
+        "why": "tu → sei."
+      },
+      {
+        "text": "Marco ___ sete.",
+        "answer": "ha",
+        "options": [
+          "ha",
+          "è",
+          "hanno"
+        ],
+        "de": "Marco hat Durst.",
+        "why": "Durst haben = „avere sete“."
       }
     ]
   },
@@ -896,6 +1248,94 @@
         ],
         "de": "Wartest du auf den Zug?",
         "why": "tu → -i."
+      },
+      {
+        "text": "Noi ___ in centro.",
+        "answer": "abitiamo",
+        "options": [
+          "abitiamo",
+          "abitate",
+          "abitano"
+        ],
+        "de": "Wir wohnen im Zentrum.",
+        "why": "noi → -iamo."
+      },
+      {
+        "text": "Tu ___ la televisione?",
+        "answer": "guardi",
+        "options": [
+          "guardi",
+          "guarda",
+          "guardo"
+        ],
+        "de": "Schaust du fern?",
+        "why": "tu → -i."
+      },
+      {
+        "text": "I bambini ___ in giardino.",
+        "answer": "giocano",
+        "options": [
+          "giocano",
+          "giocate",
+          "gioca"
+        ],
+        "de": "Die Kinder spielen im Garten.",
+        "why": "loro → -ano."
+      },
+      {
+        "text": "Io ___ il conto.",
+        "answer": "pago",
+        "options": [
+          "pago",
+          "paghi",
+          "paga"
+        ],
+        "de": "Ich bezahle die Rechnung.",
+        "why": "pagare: io pago, tu paghi (das h hält den harten Laut)."
+      },
+      {
+        "text": "Voi ___ la musica?",
+        "answer": "ascoltate",
+        "options": [
+          "ascoltate",
+          "ascoltano",
+          "ascoltiamo"
+        ],
+        "de": "Hört ihr Musik?",
+        "why": "voi → -ate."
+      },
+      {
+        "text": "Lei ___ le chiavi.",
+        "answer": "cerca",
+        "options": [
+          "cerca",
+          "cerchi",
+          "cercano"
+        ],
+        "de": "Sie sucht die Schlüssel.",
+        "why": "lei → -a."
+      },
+      {
+        "text": "Tu ___ l'italiano da un anno.",
+        "answer": "studi",
+        "options": [
+          "studi",
+          "studii",
+          "studia"
+        ],
+        "de": "Du lernst seit einem Jahr Italienisch.",
+        "why": "studiare: tu studi – nur ein i."
+      },
+      {
+        "text": "Noi ___ alle otto.",
+        "answer": "cominciamo",
+        "options": [
+          "cominciamo",
+          "comincia",
+          "cominciate"
+        ],
+        "de": "Wir fangen um acht an.",
+        "why": "noi → -iamo (cominciare: kein doppeltes i)."
       }
     ]
   },
@@ -1070,6 +1510,94 @@
         ],
         "de": "Mir tun die Arme weh.",
         "why": "Unregelmäßig: il braccio → le braccia."
+      },
+      {
+        "text": "In città ci sono molti ___.",
+        "answer": "ristoranti",
+        "options": [
+          "ristoranti",
+          "ristorante",
+          "ristorantes"
+        ],
+        "de": "In der Stadt gibt es viele Restaurants.",
+        "why": "-e → -i."
+      },
+      {
+        "text": "Sul tavolo ci sono tre ___.",
+        "answer": "bottiglie",
+        "options": [
+          "bottiglie",
+          "bottiglia",
+          "bottiglii"
+        ],
+        "de": "Auf dem Tisch stehen drei Flaschen.",
+        "why": "-a → -e."
+      },
+      {
+        "text": "Ho due ___.",
+        "answer": "fratelli",
+        "options": [
+          "fratelli",
+          "fratello",
+          "fratelle"
+        ],
+        "de": "Ich habe zwei Brüder.",
+        "why": "-o → -i."
+      },
+      {
+        "text": "Le ___ della casa sono grandi.",
+        "answer": "finestre",
+        "options": [
+          "finestre",
+          "finestri",
+          "finestra"
+        ],
+        "de": "Die Fenster des Hauses sind groß.",
+        "why": "-a → -e."
+      },
+      {
+        "text": "Bevo due ___ al giorno.",
+        "answer": "caffè",
+        "options": [
+          "caffè",
+          "caffi",
+          "caffès"
+        ],
+        "de": "Ich trinke zwei Kaffee am Tag.",
+        "why": "Wörter mit Akzent am Ende bleiben gleich."
+      },
+      {
+        "text": "Le ___ italiane sono belle.",
+        "answer": "città",
+        "options": [
+          "città",
+          "citte",
+          "cittì"
+        ],
+        "de": "Die italienischen Städte sind schön.",
+        "why": "Wörter mit Akzent am Ende bleiben gleich."
+      },
+      {
+        "text": "I ___ partono alle nove.",
+        "answer": "treni",
+        "options": [
+          "treni",
+          "trene",
+          "treno"
+        ],
+        "de": "Die Züge fahren um neun ab.",
+        "why": "-o → -i."
+      },
+      {
+        "text": "Le ___ di questa casa sono nuove.",
+        "answer": "porte",
+        "options": [
+          "porte",
+          "porti",
+          "porta"
+        ],
+        "de": "Die Türen dieses Hauses sind neu.",
+        "why": "-a → -e."
       }
     ]
   },
@@ -1241,6 +1769,94 @@
         ],
         "de": "Es ist ein schöner Tag.",
         "why": "„bello“ vor einem Konsonanten → „bel“."
+      },
+      {
+        "text": "La pizza è ___.",
+        "answer": "buona",
+        "options": [
+          "buona",
+          "buono",
+          "buone"
+        ],
+        "de": "Die Pizza ist gut.",
+        "why": "„pizza“ weiblich Einzahl → -a."
+      },
+      {
+        "text": "I bambini sono ___.",
+        "answer": "contenti",
+        "options": [
+          "contenti",
+          "contento",
+          "contente"
+        ],
+        "de": "Die Kinder sind froh.",
+        "why": "männlich Mehrzahl → -i."
+      },
+      {
+        "text": "Le scarpe sono ___.",
+        "answer": "nuove",
+        "options": [
+          "nuove",
+          "nuovi",
+          "nuova"
+        ],
+        "de": "Die Schuhe sind neu.",
+        "why": "„scarpe“ weiblich Mehrzahl → -e."
+      },
+      {
+        "text": "Ho una macchina ___.",
+        "answer": "rossa",
+        "options": [
+          "rossa",
+          "rosso",
+          "rosse"
+        ],
+        "de": "Ich habe ein rotes Auto.",
+        "why": "„macchina“ weiblich Einzahl → -a."
+      },
+      {
+        "text": "Sono due libri ___.",
+        "answer": "interessanti",
+        "options": [
+          "interessanti",
+          "interessante",
+          "interessanto"
+        ],
+        "de": "Das sind zwei interessante Bücher.",
+        "why": "Adjektive auf -e: Mehrzahl -i (männlich und weiblich)."
+      },
+      {
+        "text": "Il caffè è ___.",
+        "answer": "caldo",
+        "options": [
+          "caldo",
+          "calda",
+          "caldi"
+        ],
+        "de": "Der Kaffee ist heiß.",
+        "why": "„caffè“ männlich Einzahl → -o."
+      },
+      {
+        "text": "Le mie amiche sono ___.",
+        "answer": "simpatiche",
+        "options": [
+          "simpatiche",
+          "simpatici",
+          "simpatica"
+        ],
+        "de": "Meine Freundinnen sind nett.",
+        "why": "weiblich Mehrzahl: -ca → -che."
+      },
+      {
+        "text": "È una città ___.",
+        "answer": "antica",
+        "options": [
+          "antica",
+          "antico",
+          "antiche"
+        ],
+        "de": "Es ist eine alte Stadt.",
+        "why": "„città“ weiblich Einzahl → -a."
       }
     ]
   },
@@ -1432,6 +2048,94 @@
         ],
         "de": "Öffnet ihr das Fenster?",
         "why": "voi bei -ire → -ite."
+      },
+      {
+        "text": "Io ___ il giornale ogni mattina.",
+        "answer": "leggo",
+        "options": [
+          "leggo",
+          "leggi",
+          "legge"
+        ],
+        "de": "Ich lese jeden Morgen die Zeitung.",
+        "why": "io → -o."
+      },
+      {
+        "text": "Voi ___ troppo.",
+        "answer": "dormite",
+        "options": [
+          "dormite",
+          "dormete",
+          "dormono"
+        ],
+        "de": "Ihr schlaft zu viel.",
+        "why": "Verben auf -ire: voi → -ite."
+      },
+      {
+        "text": "I miei genitori ___ per Parigi.",
+        "answer": "partono",
+        "options": [
+          "partono",
+          "partiamo",
+          "parte"
+        ],
+        "de": "Meine Eltern fahren nach Paris.",
+        "why": "loro → -ono."
+      },
+      {
+        "text": "Tu ___ l'italiano?",
+        "answer": "capisci",
+        "options": [
+          "capisci",
+          "capisce",
+          "capisco"
+        ],
+        "de": "Verstehst du Italienisch?",
+        "why": "capire: tu capisci (mit -isc-)."
+      },
+      {
+        "text": "Noi ___ una lettera.",
+        "answer": "scriviamo",
+        "options": [
+          "scriviamo",
+          "scrivete",
+          "scrivono"
+        ],
+        "de": "Wir schreiben einen Brief.",
+        "why": "noi → -iamo."
+      },
+      {
+        "text": "Lui ___ la porta.",
+        "answer": "apre",
+        "options": [
+          "apre",
+          "apri",
+          "aprono"
+        ],
+        "de": "Er öffnet die Tür.",
+        "why": "lui → -e."
+      },
+      {
+        "text": "A che ora ___ di lavorare?",
+        "answer": "finisci",
+        "options": [
+          "finisci",
+          "finisco",
+          "finite"
+        ],
+        "de": "Wann hörst du auf zu arbeiten?",
+        "why": "finire: tu finisci (mit -isc-)."
+      },
+      {
+        "text": "Loro ___ il treno.",
+        "answer": "prendono",
+        "options": [
+          "prendono",
+          "prendete",
+          "prende"
+        ],
+        "de": "Sie nehmen den Zug.",
+        "why": "loro → -ono."
       }
     ]
   },
@@ -1626,6 +2330,94 @@
         ],
         "de": "Ich wohne in Deutschland.",
         "why": "Land → „in“."
+      },
+      {
+        "text": "Domani vado ___ Firenze.",
+        "answer": "a",
+        "options": [
+          "a",
+          "in",
+          "da"
+        ],
+        "de": "Morgen fahre ich nach Florenz.",
+        "why": "Städte: „a“."
+      },
+      {
+        "text": "Marco lavora ___ Svizzera.",
+        "answer": "in",
+        "options": [
+          "in",
+          "a",
+          "di"
+        ],
+        "de": "Marco arbeitet in der Schweiz.",
+        "why": "Länder: „in“."
+      },
+      {
+        "text": "Vengo ___ Milano.",
+        "answer": "da",
+        "options": [
+          "da",
+          "a",
+          "in"
+        ],
+        "de": "Ich komme aus Mailand.",
+        "why": "„venire da“: woher man gerade kommt."
+      },
+      {
+        "text": "Sono ___ Napoli.",
+        "answer": "di",
+        "options": [
+          "di",
+          "a",
+          "in"
+        ],
+        "de": "Ich bin aus Neapel.",
+        "why": "„essere di“ + Stadt = stammen aus."
+      },
+      {
+        "text": "Parto ___ tre giorni.",
+        "answer": "tra",
+        "options": [
+          "tra",
+          "di",
+          "con"
+        ],
+        "de": "Ich fahre in drei Tagen ab.",
+        "why": "„tra“ = in (Zeitpunkt in der Zukunft)."
+      },
+      {
+        "text": "Questo regalo è ___ te.",
+        "answer": "per",
+        "options": [
+          "per",
+          "con",
+          "a"
+        ],
+        "de": "Dieses Geschenk ist für dich.",
+        "why": "für = „per“."
+      },
+      {
+        "text": "Parlo ___ mia madre ogni giorno.",
+        "answer": "con",
+        "options": [
+          "con",
+          "per",
+          "tra"
+        ],
+        "de": "Ich spreche jeden Tag mit meiner Mutter.",
+        "why": "mit = „con“."
+      },
+      {
+        "text": "Lavoro qui ___ due anni.",
+        "answer": "da",
+        "options": [
+          "da",
+          "di",
+          "tra"
+        ],
+        "de": "Ich arbeite seit zwei Jahren hier.",
+        "why": "seit = „da“ (mit Präsens)."
       }
     ]
   },
@@ -1824,6 +2616,94 @@
         ],
         "de": "Kommst du mit mir?",
         "why": "venire: tu → vieni."
+      },
+      {
+        "text": "Stasera io ___ al cinema.",
+        "answer": "vado",
+        "options": [
+          "vado",
+          "vai",
+          "va"
+        ],
+        "de": "Heute Abend gehe ich ins Kino.",
+        "why": "andare: io vado."
+      },
+      {
+        "text": "Che cosa ___ voi domenica?",
+        "answer": "fate",
+        "options": [
+          "fate",
+          "fanno",
+          "facciamo"
+        ],
+        "de": "Was macht ihr am Sonntag?",
+        "why": "fare: voi fate."
+      },
+      {
+        "text": "Come ___ tua madre?",
+        "answer": "sta",
+        "options": [
+          "sta",
+          "stai",
+          "stanno"
+        ],
+        "de": "Wie geht es deiner Mutter?",
+        "why": "stare: lei sta."
+      },
+      {
+        "text": "Loro ___ da Firenze.",
+        "answer": "vengono",
+        "options": [
+          "vengono",
+          "venite",
+          "viene"
+        ],
+        "de": "Sie kommen aus Florenz.",
+        "why": "venire: loro vengono."
+      },
+      {
+        "text": "Noi ___ in vacanza ad agosto.",
+        "answer": "andiamo",
+        "options": [
+          "andiamo",
+          "andate",
+          "vanno"
+        ],
+        "de": "Wir fahren im August in den Urlaub.",
+        "why": "andare: noi andiamo."
+      },
+      {
+        "text": "Tu ___ con noi?",
+        "answer": "vieni",
+        "options": [
+          "vieni",
+          "viene",
+          "venite"
+        ],
+        "de": "Kommst du mit uns?",
+        "why": "venire: tu vieni."
+      },
+      {
+        "text": "Io ___ colazione alle sette.",
+        "answer": "faccio",
+        "options": [
+          "faccio",
+          "fai",
+          "fa"
+        ],
+        "de": "Ich frühstücke um sieben.",
+        "why": "fare colazione = frühstücken; io faccio."
+      },
+      {
+        "text": "Oggi ___ a casa.",
+        "answer": "sto",
+        "options": [
+          "sto",
+          "sta",
+          "stai"
+        ],
+        "de": "Heute bleibe ich zu Hause.",
+        "why": "stare: io sto."
       }
     ]
   },
@@ -2033,6 +2913,94 @@
         ],
         "de": "Das ist das Buch der Studenten.",
         "why": "di + gli → degli (vor s + Konsonant)."
+      },
+      {
+        "text": "Ho lasciato il cellulare ___ divano.",
+        "answer": "sul",
+        "options": [
+          "sul",
+          "sulla",
+          "sullo"
+        ],
+        "de": "Ich habe das Handy auf dem Sofa liegen lassen.",
+        "why": "su + il = sul."
+      },
+      {
+        "text": "Vado ___ supermercato.",
+        "answer": "al",
+        "options": [
+          "al",
+          "allo",
+          "alla"
+        ],
+        "de": "Ich gehe zum Supermarkt.",
+        "why": "a + il = al."
+      },
+      {
+        "text": "I soldi sono ___ portafoglio.",
+        "answer": "nel",
+        "options": [
+          "nel",
+          "nella",
+          "nello"
+        ],
+        "de": "Das Geld ist im Portemonnaie.",
+        "why": "in + il = nel."
+      },
+      {
+        "text": "È il cane ___ vicini.",
+        "answer": "dei",
+        "options": [
+          "dei",
+          "degli",
+          "delle"
+        ],
+        "de": "Das ist der Hund der Nachbarn.",
+        "why": "di + i = dei."
+      },
+      {
+        "text": "Domani vado ___ dentista.",
+        "answer": "dal",
+        "options": [
+          "dal",
+          "dalla",
+          "dallo"
+        ],
+        "de": "Morgen gehe ich zum Zahnarzt.",
+        "why": "Zu einer Person: „da“; da + il = dal."
+      },
+      {
+        "text": "Ci vediamo ___ fermata dell'autobus.",
+        "answer": "alla",
+        "options": [
+          "alla",
+          "al",
+          "allo"
+        ],
+        "de": "Wir treffen uns an der Bushaltestelle.",
+        "why": "a + la = alla."
+      },
+      {
+        "text": "Le foto ___ vacanze sono belle.",
+        "answer": "delle",
+        "options": [
+          "delle",
+          "dei",
+          "degli"
+        ],
+        "de": "Die Urlaubsfotos sind schön.",
+        "why": "di + le = delle."
+      },
+      {
+        "text": "Metto il latte ___ frigo.",
+        "answer": "nel",
+        "options": [
+          "nel",
+          "nello",
+          "nella"
+        ],
+        "de": "Ich stelle die Milch in den Kühlschrank.",
+        "why": "in + il = nel."
       }
     ]
   },
@@ -2231,6 +3199,94 @@
         ],
         "de": "Wie heißt dein Hund?",
         "why": "„cane“ ist männlich und kein Verwandter → mit Artikel."
+      },
+      {
+        "text": "___ madre è insegnante.",
+        "answer": "Mia",
+        "options": [
+          "Mia",
+          "La mia",
+          "Mio"
+        ],
+        "de": "Meine Mutter ist Lehrerin.",
+        "why": "Verwandte in der Einzahl: ohne Artikel – „mia madre“."
+      },
+      {
+        "text": "___ amici sono simpatici.",
+        "answer": "I miei",
+        "options": [
+          "I miei",
+          "Miei",
+          "Le mie"
+        ],
+        "de": "Meine Freunde sind nett.",
+        "why": "Sonst immer mit Artikel: „i miei amici“."
+      },
+      {
+        "text": "Dov'è ___ macchina?",
+        "answer": "la tua",
+        "options": [
+          "la tua",
+          "tua",
+          "il tuo"
+        ],
+        "de": "Wo ist dein Auto?",
+        "why": "„macchina“ weiblich → „la tua“, mit Artikel."
+      },
+      {
+        "text": "___ fratelli abitano a Milano.",
+        "answer": "I suoi",
+        "options": [
+          "I suoi",
+          "Suoi",
+          "Le sue"
+        ],
+        "de": "Seine Brüder wohnen in Mailand.",
+        "why": "Verwandte in der Mehrzahl: mit Artikel."
+      },
+      {
+        "text": "Questa è ___ casa.",
+        "answer": "la nostra",
+        "options": [
+          "la nostra",
+          "nostra",
+          "il nostro"
+        ],
+        "de": "Das ist unser Haus.",
+        "why": "„casa“ weiblich → „la nostra“."
+      },
+      {
+        "text": "___ padre lavora in banca.",
+        "answer": "Suo",
+        "options": [
+          "Suo",
+          "Il suo",
+          "Sua"
+        ],
+        "de": "Ihr Vater arbeitet in einer Bank.",
+        "why": "Verwandter, Einzahl → ohne Artikel; „suo“ richtet sich nach „padre“, nicht nach der Besitzerin."
+      },
+      {
+        "text": "Ecco ___ biglietti.",
+        "answer": "i vostri",
+        "options": [
+          "i vostri",
+          "vostri",
+          "le vostre"
+        ],
+        "de": "Hier sind eure Fahrkarten.",
+        "why": "„biglietti“ männlich Mehrzahl → „i vostri“."
+      },
+      {
+        "text": "___ sorella più piccola si chiama Lia.",
+        "answer": "La mia",
+        "options": [
+          "La mia",
+          "Mia",
+          "Il mio"
+        ],
+        "de": "Meine jüngere Schwester heißt Lia.",
+        "why": "Mit Zusatz (più piccola) steht der Artikel auch bei Verwandten."
       }
     ]
   },
@@ -2422,6 +3478,94 @@
         ],
         "de": "Hier darf man nicht rauchen.",
         "why": "man darf = „si può“."
+      },
+      {
+        "text": "Io ___ andare a casa.",
+        "answer": "voglio",
+        "options": [
+          "voglio",
+          "vuoi",
+          "vuole"
+        ],
+        "de": "Ich will nach Hause gehen.",
+        "why": "volere: io voglio."
+      },
+      {
+        "text": "___ chiudere la porta, per favore?",
+        "answer": "Puoi",
+        "options": [
+          "Puoi",
+          "Posso",
+          "Possono"
+        ],
+        "de": "Kannst du bitte die Tür schließen?",
+        "why": "potere: tu puoi."
+      },
+      {
+        "text": "Noi ___ partire presto.",
+        "answer": "dobbiamo",
+        "options": [
+          "dobbiamo",
+          "dovete",
+          "devono"
+        ],
+        "de": "Wir müssen früh losfahren.",
+        "why": "dovere: noi dobbiamo."
+      },
+      {
+        "text": "Loro non ___ venire.",
+        "answer": "possono",
+        "options": [
+          "possono",
+          "potete",
+          "può"
+        ],
+        "de": "Sie können nicht kommen.",
+        "why": "potere: loro possono."
+      },
+      {
+        "text": "Tu ___ studiare di più.",
+        "answer": "devi",
+        "options": [
+          "devi",
+          "deve",
+          "devo"
+        ],
+        "de": "Du musst mehr lernen.",
+        "why": "dovere: tu devi."
+      },
+      {
+        "text": "Voi ___ un gelato?",
+        "answer": "volete",
+        "options": [
+          "volete",
+          "vogliono",
+          "vuole"
+        ],
+        "de": "Wollt ihr ein Eis?",
+        "why": "volere: voi volete."
+      },
+      {
+        "text": "Lui ___ lavorare domani.",
+        "answer": "deve",
+        "options": [
+          "deve",
+          "devi",
+          "devono"
+        ],
+        "de": "Er muss morgen arbeiten.",
+        "why": "dovere: lui deve."
+      },
+      {
+        "text": "Qui non si ___ fumare.",
+        "answer": "può",
+        "options": [
+          "può",
+          "puoi",
+          "possono"
+        ],
+        "de": "Hier darf man nicht rauchen.",
+        "why": "„si può“ = man kann / man darf."
       }
     ]
   },
@@ -2606,6 +3750,94 @@
         ],
         "de": "Ich bin sehr zufrieden.",
         "why": "vor einem Adjektiv: „molto“ ändert sich nicht."
+      },
+      {
+        "text": "Guida molto ___.",
+        "answer": "attentamente",
+        "options": [
+          "attentamente",
+          "attento",
+          "attenta"
+        ],
+        "de": "Er fährt sehr vorsichtig.",
+        "why": "Adverb: weibliche Form + -mente → attentamente."
+      },
+      {
+        "text": "Canta molto ___.",
+        "answer": "bene",
+        "options": [
+          "bene",
+          "buono",
+          "buona"
+        ],
+        "de": "Sie singt sehr gut.",
+        "why": "gut (wie?) = „bene“, nicht „buono“."
+      },
+      {
+        "text": "Oggi mi sento ___.",
+        "answer": "bene",
+        "options": [
+          "bene",
+          "buono",
+          "bello"
+        ],
+        "de": "Heute fühle ich mich gut.",
+        "why": "gut (wie?) = „bene“."
+      },
+      {
+        "text": "Si risolve ___.",
+        "answer": "facilmente",
+        "options": [
+          "facilmente",
+          "facilemente",
+          "facile"
+        ],
+        "de": "Das lässt sich leicht lösen.",
+        "why": "facile → facilmente (das -e fällt nach -l weg)."
+      },
+      {
+        "text": "Parli italiano molto ___!",
+        "answer": "bene",
+        "options": [
+          "bene",
+          "buono",
+          "bravo"
+        ],
+        "de": "Du sprichst sehr gut Italienisch!",
+        "why": "gut (wie?) = „bene“."
+      },
+      {
+        "text": "Ha risposto ___.",
+        "answer": "gentilmente",
+        "options": [
+          "gentilmente",
+          "gentile",
+          "gentilemente"
+        ],
+        "de": "Er hat höflich geantwortet.",
+        "why": "gentile → gentilmente (das -e fällt nach -l weg)."
+      },
+      {
+        "text": "Siamo ___ felici.",
+        "answer": "veramente",
+        "options": [
+          "veramente",
+          "vera",
+          "vero"
+        ],
+        "de": "Wir sind wirklich glücklich.",
+        "why": "vero → vera + -mente → veramente."
+      },
+      {
+        "text": "Ho dormito ___ stanotte.",
+        "answer": "male",
+        "options": [
+          "male",
+          "cattivo",
+          "brutto"
+        ],
+        "de": "Ich habe heute Nacht schlecht geschlafen.",
+        "why": "schlecht (wie?) = „male“."
       }
     ]
   },
@@ -2783,6 +4015,94 @@
         ],
         "de": "Ich habe mir die Hände gewaschen.",
         "why": "Reflexiv im Perfekt: immer mit essere."
+      },
+      {
+        "text": "Di solito ___ addormento tardi.",
+        "answer": "mi",
+        "options": [
+          "mi",
+          "si",
+          "ti"
+        ],
+        "de": "Normalerweise schlafe ich spät ein.",
+        "why": "io → mi."
+      },
+      {
+        "text": "A che ora ___ svegli?",
+        "answer": "ti",
+        "options": [
+          "ti",
+          "si",
+          "vi"
+        ],
+        "de": "Wann wachst du auf?",
+        "why": "tu → ti."
+      },
+      {
+        "text": "Noi ___ incontriamo in piazza.",
+        "answer": "ci",
+        "options": [
+          "ci",
+          "vi",
+          "si"
+        ],
+        "de": "Wir treffen uns auf dem Platz.",
+        "why": "noi → ci."
+      },
+      {
+        "text": "Loro ___ sposano a giugno.",
+        "answer": "si",
+        "options": [
+          "si",
+          "ci",
+          "vi"
+        ],
+        "de": "Sie heiraten im Juni.",
+        "why": "loro → si."
+      },
+      {
+        "text": "Voi ___ divertite?",
+        "answer": "vi",
+        "options": [
+          "vi",
+          "ci",
+          "si"
+        ],
+        "de": "Amüsiert ihr euch?",
+        "why": "voi → vi."
+      },
+      {
+        "text": "Lei ___ lava i capelli.",
+        "answer": "si",
+        "options": [
+          "si",
+          "mi",
+          "ti"
+        ],
+        "de": "Sie wäscht sich die Haare.",
+        "why": "lei → si."
+      },
+      {
+        "text": "Non ___ sento bene.",
+        "answer": "mi",
+        "options": [
+          "mi",
+          "ti",
+          "si"
+        ],
+        "de": "Ich fühle mich nicht wohl.",
+        "why": "io → mi."
+      },
+      {
+        "text": "Marco ___ veste in fretta.",
+        "answer": "si",
+        "options": [
+          "si",
+          "se",
+          "ci"
+        ],
+        "de": "Marco zieht sich schnell an.",
+        "why": "lui → si."
       }
     ]
   },
@@ -2977,6 +4297,94 @@
         ],
         "de": "Das Buch? Ich will es heute Abend lesen.",
         "why": "Mit Grundform hängt das Pronomen hinten an."
+      },
+      {
+        "text": "Conosci Maria? Sì, ___ conosco.",
+        "answer": "la",
+        "options": [
+          "la",
+          "lo",
+          "le"
+        ],
+        "de": "Kennst du Maria? Ja, ich kenne sie.",
+        "why": "Maria (weiblich, Einzahl) → „la“."
+      },
+      {
+        "text": "Dove sono le chiavi? Non ___ trovo.",
+        "answer": "le",
+        "options": [
+          "le",
+          "li",
+          "la"
+        ],
+        "de": "Wo sind die Schlüssel? Ich finde sie nicht.",
+        "why": "„chiavi“ weiblich Mehrzahl → „le“."
+      },
+      {
+        "text": "Compri il pane? Sì, ___ compro.",
+        "answer": "lo",
+        "options": [
+          "lo",
+          "la",
+          "li"
+        ],
+        "de": "Kaufst du das Brot? Ja, ich kaufe es.",
+        "why": "„pane“ männlich Einzahl → „lo“."
+      },
+      {
+        "text": "Vedi i ragazzi? Sì, ___ vedo.",
+        "answer": "li",
+        "options": [
+          "li",
+          "le",
+          "gli"
+        ],
+        "de": "Siehst du die Jungen? Ja, ich sehe sie.",
+        "why": "männlich Mehrzahl → „li“."
+      },
+      {
+        "text": "Mangi la pasta? No, non ___ mangio.",
+        "answer": "la",
+        "options": [
+          "la",
+          "lo",
+          "le"
+        ],
+        "de": "Isst du die Nudeln? Nein, ich esse sie nicht.",
+        "why": "„pasta“ weiblich Einzahl → „la“."
+      },
+      {
+        "text": "Inviti Marco e Luca? Sì, ___ invito.",
+        "answer": "li",
+        "options": [
+          "li",
+          "le",
+          "gli"
+        ],
+        "de": "Lädst du Marco und Luca ein? Ja, ich lade sie ein.",
+        "why": "männlich Mehrzahl → „li“."
+      },
+      {
+        "text": "Prendi le scarpe? Sì, ___ prendo.",
+        "answer": "le",
+        "options": [
+          "le",
+          "li",
+          "la"
+        ],
+        "de": "Nimmst du die Schuhe? Ja, ich nehme sie.",
+        "why": "„scarpe“ weiblich Mehrzahl → „le“."
+      },
+      {
+        "text": "Chi ___ aiuta?",
+        "answer": "mi",
+        "options": [
+          "mi",
+          "me",
+          "io"
+        ],
+        "de": "Wer hilft mir?",
+        "why": "„aiutare“ hat ein direktes Objekt: „mi“."
       }
     ]
   },
@@ -3166,6 +4574,94 @@
         ],
         "de": "Wir mögen italienische Filme sehr.",
         "why": "Mehrzahl → piacciono."
+      },
+      {
+        "text": "A mio padre ___ piace cucinare.",
+        "answer": "gli",
+        "options": [
+          "gli",
+          "le",
+          "lo"
+        ],
+        "de": "Mein Vater kocht gern.",
+        "why": "ihm = „gli“."
+      },
+      {
+        "text": "A Giulia ___ piacciono i gatti.",
+        "answer": "le",
+        "options": [
+          "le",
+          "gli",
+          "la"
+        ],
+        "de": "Giulia mag Katzen.",
+        "why": "ihr = „le“."
+      },
+      {
+        "text": "___ piace il gelato al cioccolato?",
+        "answer": "Ti",
+        "options": [
+          "Ti",
+          "Te",
+          "Tu"
+        ],
+        "de": "Magst du Schokoladeneis?",
+        "why": "dir = „ti“."
+      },
+      {
+        "text": "Mi ___ i film italiani.",
+        "answer": "piacciono",
+        "options": [
+          "piacciono",
+          "piace",
+          "piaci"
+        ],
+        "de": "Ich mag italienische Filme.",
+        "why": "Mehrzahl (i film) → „piacciono“."
+      },
+      {
+        "text": "Telefono a Sara e ___ dico tutto.",
+        "answer": "le",
+        "options": [
+          "le",
+          "gli",
+          "la"
+        ],
+        "de": "Ich rufe Sara an und sage ihr alles.",
+        "why": "ihr = „le“."
+      },
+      {
+        "text": "Scrivo a mio fratello e ___ mando una foto.",
+        "answer": "gli",
+        "options": [
+          "gli",
+          "le",
+          "lo"
+        ],
+        "de": "Ich schreibe meinem Bruder und schicke ihm ein Foto.",
+        "why": "ihm = „gli“."
+      },
+      {
+        "text": "Ci ___ molto Roma.",
+        "answer": "piace",
+        "options": [
+          "piace",
+          "piacciono",
+          "piaciamo"
+        ],
+        "de": "Uns gefällt Rom sehr.",
+        "why": "Einzahl (Roma) → „piace“."
+      },
+      {
+        "text": "___ dai il sale, per favore?",
+        "answer": "Mi",
+        "options": [
+          "Mi",
+          "Me",
+          "Io"
+        ],
+        "de": "Gibst du mir bitte das Salz?",
+        "why": "mir = „mi“."
       }
     ]
   },
@@ -3355,6 +4851,94 @@
         ],
         "de": "Was hat Marco gesagt?",
         "why": "unregelmäßig: dire → detto."
+      },
+      {
+        "text": "Ieri ___ mangiato troppo.",
+        "answer": "ho",
+        "options": [
+          "ho",
+          "sono",
+          "hai"
+        ],
+        "de": "Gestern habe ich zu viel gegessen.",
+        "why": "mangiare bildet das Perfekt mit avere: io ho mangiato."
+      },
+      {
+        "text": "Hai ___ la lettera?",
+        "answer": "scritto",
+        "options": [
+          "scritto",
+          "scrivuto",
+          "scrivato"
+        ],
+        "de": "Hast du den Brief geschrieben?",
+        "why": "scrivere → scritto (unregelmäßig)."
+      },
+      {
+        "text": "Abbiamo ___ un bel film.",
+        "answer": "visto",
+        "options": [
+          "visto",
+          "vedito",
+          "visti"
+        ],
+        "de": "Wir haben einen schönen Film gesehen.",
+        "why": "vedere → visto (unregelmäßig)."
+      },
+      {
+        "text": "Che cosa ___ fatto?",
+        "answer": "avete",
+        "options": [
+          "avete",
+          "siete",
+          "hanno"
+        ],
+        "de": "Was habt ihr gemacht?",
+        "why": "fare bildet das Perfekt mit avere: voi avete fatto."
+      },
+      {
+        "text": "Marco ha ___ il giornale.",
+        "answer": "letto",
+        "options": [
+          "letto",
+          "leggiuto",
+          "letta"
+        ],
+        "de": "Marco hat die Zeitung gelesen.",
+        "why": "leggere → letto; mit avere bleibt das Partizip auf -o."
+      },
+      {
+        "text": "Non ho ___ la domanda.",
+        "answer": "capito",
+        "options": [
+          "capito",
+          "capisciuto",
+          "capita"
+        ],
+        "de": "Ich habe die Frage nicht verstanden.",
+        "why": "capire → capito; mit avere bleibt das Partizip auf -o."
+      },
+      {
+        "text": "Loro ___ comprato una casa.",
+        "answer": "hanno",
+        "options": [
+          "hanno",
+          "sono",
+          "avete"
+        ],
+        "de": "Sie haben ein Haus gekauft.",
+        "why": "comprare bildet das Perfekt mit avere: loro hanno."
+      },
+      {
+        "text": "Hai ___ la finestra?",
+        "answer": "aperto",
+        "options": [
+          "aperto",
+          "aprito",
+          "aperta"
+        ],
+        "de": "Hast du das Fenster geöffnet?",
+        "why": "aprire → aperto (unregelmäßig)."
       }
     ]
   },
@@ -3532,6 +5116,94 @@
         ],
         "de": "Mein Vater ist in Rom geboren.",
         "why": "„nascere“ → essere."
+      },
+      {
+        "text": "Giulia è ___ a Roma.",
+        "answer": "andata",
+        "options": [
+          "andata",
+          "andato",
+          "andati"
+        ],
+        "de": "Giulia ist nach Rom gefahren.",
+        "why": "Mit essere passt sich das Partizip an: Giulia → andata."
+      },
+      {
+        "text": "I miei amici sono ___ alle undici.",
+        "answer": "tornati",
+        "options": [
+          "tornati",
+          "tornato",
+          "tornate"
+        ],
+        "de": "Meine Freunde sind um elf zurückgekommen.",
+        "why": "männlich Mehrzahl → tornati."
+      },
+      {
+        "text": "Ieri ___ uscita con Paolo.",
+        "answer": "sono",
+        "options": [
+          "sono",
+          "ho",
+          "hai"
+        ],
+        "de": "Gestern bin ich mit Paolo ausgegangen.",
+        "why": "uscire bildet das Perfekt mit essere: io sono uscita."
+      },
+      {
+        "text": "Le mie amiche sono ___ ieri.",
+        "answer": "partite",
+        "options": [
+          "partite",
+          "partiti",
+          "partita"
+        ],
+        "de": "Meine Freundinnen sind gestern abgereist.",
+        "why": "weiblich Mehrzahl → partite."
+      },
+      {
+        "text": "Il treno è ___ in ritardo.",
+        "answer": "arrivato",
+        "options": [
+          "arrivato",
+          "arrivata",
+          "arrivati"
+        ],
+        "de": "Der Zug ist verspätet angekommen.",
+        "why": "„treno“ männlich Einzahl → arrivato."
+      },
+      {
+        "text": "Noi ___ rimasti a casa.",
+        "answer": "siamo",
+        "options": [
+          "siamo",
+          "abbiamo",
+          "sono"
+        ],
+        "de": "Wir sind zu Hause geblieben.",
+        "why": "rimanere bildet das Perfekt mit essere: noi siamo rimasti."
+      },
+      {
+        "text": "Anna, a che ora sei ___?",
+        "answer": "tornata",
+        "options": [
+          "tornata",
+          "tornato",
+          "tornati"
+        ],
+        "de": "Anna, wann bist du zurückgekommen?",
+        "why": "Anna (weiblich) → tornata."
+      },
+      {
+        "text": "Marco e Sara sono ___ in Italia.",
+        "answer": "venuti",
+        "options": [
+          "venuti",
+          "venute",
+          "venuto"
+        ],
+        "de": "Marco und Sara sind nach Italien gekommen.",
+        "why": "Gemischte Gruppe → männliche Mehrzahl: venuti."
       }
     ]
   }

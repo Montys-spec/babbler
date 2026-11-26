@@ -8,7 +8,10 @@ const STUFE_NAMES = { 1: "Stufe 1 · Grundwortschatz", 2: "Stufe 2 · Alltag", 3
 function showStats() {
   const body = $("stats-body");
   body.innerHTML = "";
-  body.append(levelCard(), wordsCard(), grammarCard(), practiceCard());
+  body.append(levelCard(), forecastCard());
+  const leeches = leechCard();
+  if (leeches) body.append(leeches);
+  body.append(wordsCard(), grammarCard(), practiceCard());
   showScreen("stats");
 }
 
@@ -74,6 +77,57 @@ function levelCard() {
   return card;
 }
 
+// ---------- Wiederholungen: what comes back in the next 7 days ----------
+
+function forecastCard() {
+  const card = statsCard("Wiederholungen");
+  const counts = dueForecast(7);
+  const max = Math.max(...counts, 1);
+  const chart = element("div", "forecast");
+  counts.forEach((count, i) => {
+    const day = element("div", "forecast-day" + (i === 0 ? " is-today" : ""));
+    const column = element("span", "forecast-col");
+    column.style.height = Math.max((count / max) * 80, 4) + "px";
+    const date = new Date();
+    date.setDate(date.getDate() + i);
+    const label = i === 0 ? "heute" : date.toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "");
+    day.append(element("span", "forecast-num", String(count)), column, element("span", "forecast-label", label));
+    chart.append(day);
+  });
+  card.append(
+    chart,
+    element("p", "stats-note",
+      "So viele Karten sind an den nächsten Tagen fällig. Was du leicht fandest, kommt seltener – " +
+      "was du schwer fandest, öfter.")
+  );
+  return card;
+}
+
+// ---------- Schwierige Wörter: forgotten again and again ----------
+
+function leechCard() {
+  const cards = leechCards();
+  if (!cards.length) return null;
+  const card = statsCard("Schwierige Wörter");
+  const list = element("ul", "leech-list");
+  for (const c of cards.slice(0, 12)) {
+    const row = element("li");
+    const it = element("span");
+    setItalian(it, c.item);
+    it.lang = "it";
+    row.append(it, element("span", "leech-de", c.item.de));
+    list.append(row);
+  }
+  const button = element("button", "btn btn-ghost", "Diese Wörter üben (" + cards.length + ")");
+  button.addEventListener("click", practiseLeeches);
+  card.append(
+    element("p", "stats-note", "Diese Wörter hast du schon oft wieder vergessen. Eine Eselsbrücke hilft – oder eine kurze Extra-Runde."),
+    list,
+    button
+  );
+  return card;
+}
+
 // ---------- Wörter: totals and every topic ----------
 
 function wordsCard() {
@@ -90,7 +144,7 @@ function wordsCard() {
   card.append(
     tiles,
     element("p", "stats-note",
-      "Gekonnt: mindestens einmal richtig. Sicher: mehrmals richtig, über Tage verteilt. " +
+      "Gekonnt: mindestens einmal richtig. Sicher: kommt erst in einer Woche oder später wieder. " +
       "Im Balken: hell = gekonnt, kräftig = sicher.")
   );
 
@@ -147,4 +201,3 @@ function practiceCard() {
 }
 
 $("btn-progress").addEventListener("click", showStats);
-$("btn-stats-close").addEventListener("click", () => showStart());

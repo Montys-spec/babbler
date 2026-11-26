@@ -6,7 +6,7 @@
 //
 // When you add a new file to the app, add it to FILES below.
 
-const CACHE = "babbler-v5";
+const CACHE = "babbler-v6";
 const NETWORK_TIMEOUT = 4000;  // ms – after this, use the kept copy instead of waiting
 
 const FILES = [
@@ -24,6 +24,7 @@ const FILES = [
   "round.js",
   "spot.js",
   "quiz.js",
+  "drills.js",
   "grammar.js",
   "listen.js",
   "speak.js",
@@ -39,6 +40,7 @@ const FILES = [
   "data/grammar.json",
   "data/dialogues.json",
   "data/core.json",
+  "data/verbs.json",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/apple-touch-icon.png",

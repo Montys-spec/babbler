@@ -82,11 +82,11 @@ function checkDictation(typed, item) {
   if (got === want) return { right: true, verdict: "✓ Richtig" };
   const plainGot = withoutAccents(got);
   const plainWant = withoutAccents(want);
-  if (plainGot === plainWant) return { right: true, verdict: "✓ Richtig – achte auf die Akzente:" };
+  if (plainGot === plainWant) return { right: true, hard: true, verdict: "✓ Richtig – achte auf die Akzente:" };
   const distance = editDistance(plainGot, plainWant);
   const isSentence = want.includes(" ");
   if (isSentence && distance <= Math.max(2, Math.round(want.length * 0.08))) {
-    return { right: true, verdict: "✓ Fast perfekt – kleine Fehler:" };
+    return { right: true, hard: true, verdict: "✓ Fast perfekt – kleine Fehler:" };
   }
   if (distance === 1) return { right: false, verdict: "✗ Fast – ein Buchstabe stimmt nicht:" };
   return { right: false, verdict: "✗ Gehört hast du:" };

@@ -225,35 +225,73 @@
   - `level.js`: `levelHintText` and `levelShare` (bar = way from the current Niveau to the next,
     words and grammar half each). `sw.js`: cache "babbler-v5", `stats.js` added.
   - Status: tested by Claude in the browser (dark + light, iPhone size, fresh / middle / highest
-    Niveau texts, links back and forth, result screen, no errors). Committed, not pushed yet.
+    Niveau texts, links back and forth, result screen, no errors). Committed and published.
+- **Session 13 (2026-11-26, Claude Code):** big overhaul (Monty: "in-depth overhaul … rebuild the app").
+  - **Spaced repetition like Anki (SM-2)** in `progress.js`: every card has its own interval and
+    ease. After revealing a card you rate it **Nochmal / Schwer / Gut / Leicht**; each button shows
+    when the card comes back. Swiping still works (left = Nochmal, right = Gut). Quiz tasks rate
+    themselves (wrong = Nochmal, right with an accent slip = Schwer, right = Gut). Hard cards
+    (low ease) come back more often; ease recovers slowly with "Gut".
+  - **Relearning in the session:** a card you did not know comes back about 4 tasks later
+    (at most twice), marked "Nochmal".
+  - **Daily limit for new words** (10/15/20/30, default 20, in "Mehr"); reviews always first; when
+    many reviews are waiting, fewer new words come. "+10 neue Wörter" on the home screen.
+  - **Schwierige Wörter** (forgotten 4× after being known) are listed on the Fortschritt page and
+    can be practised in an extra round from the home screen.
+  - Old progress is converted automatically (box → interval). Every entry still keeps its "box",
+    so older app versions and older backups keep working.
+  - **New task types from the data** (`drills.js`): Artikel wählen (all known nouns), Mehrzahl
+    (known nouns), Verbformen Präsens + Perfekt (new `data/verbs.json`: 57 verbs, gated by the
+    grammar units you have reached), Satz bauen (known sentences; one or two words from the
+    faulty version join as decoy tiles). Drills and topic gaps only use due or new items.
+  - **Bigger pools:** grammar 228 → 380 exercises (20 per unit), topic gaps 85 → 186 (every topic,
+    the three Stufe-2 topics included), conversations 18 → 27 (9 per level).
+  - **Grammar pace:** a unit is done at 70 % but at most 10 known exercises; sessions bring mostly
+    new exercises of the current unit (4 + 1 topic gap + verb drills). The unit explanation shows
+    the first two times only (always readable in the Grammatik tab).
+  - **Session order:** Wiederholen → Neue Wörter → Vokabel-Check → Hören → Sätze → Grammatik →
+    Sprechen → Fehler finden. Section title screens show the first 3 times, then only the name
+    under the progress bar.
+  - **Redesign:** new home "Heute" (greeting, fällig / neue Wörter / Minuten, one button), tab bar
+    (Heute · Grammatik · Fortschritt · Mehr), settings page "Mehr" (daily limit, how it works,
+    backup, reset), rating buttons, result screen with score ring and "Morgen fällig",
+    Fortschritt with a 7-day forecast. Italian text in a serif (New York on iPhone), interface in
+    SF Rounded; dark mode first, warm light mode.
+  - `sw.js`: cache "babbler-v6" with `drills.js` and `data/verbs.json`.
+  - Status: tested by Claude in the browser – 90 simulated days of one session per day (no
+    errors, every multiple-choice task has exactly one right answer, Satz bauen accepts the right
+    order), conversion of old progress, dark + light, iPhone size. Committed, not pushed yet.
 
 ## iPhone: install & transfer progress
 1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ → Teilen (□↑) →
    **"Zum Home-Bildschirm"** → Hinzufügen. Then always start Babbler from the home-screen icon.
-2. Transfer from the Mac: open Babbler on the Mac as before (start.command) → **"Sicherung speichern"**
+2. Transfer from the Mac: open Babbler on the Mac as before (start.command) → tab **Mehr** → **"Sicherung speichern"**
    → AirDrop to the iPhone (in Chrome the file is downloaded; then Finder → right-click → Teilen → AirDrop).
 3. On the iPhone, **in the home-screen app** (not in a Safari tab – they have separate storage):
-   **"Sicherung laden"** → choose the file (Dateien → Downloads) → confirm.
+   tab **Mehr** → **"Sicherung laden"** → choose the file (Dateien → Downloads) → confirm.
 
 ## Files
-- `index.html` – the page with five screens (start, card, spot, quiz, result)
+- `index.html` – all screens: the four tabs (Heute, Grammatik, Fortschritt, Mehr) and the session
+  screens (section title, card, spot, quiz, result); the tab bar
 - `style.css` – design (colours defined once at the top)
 - `util.js` – small helpers (find element, switch screen, shuffle, random number)
-- `progress.js` – saving progress and choosing which cards come next (card box system)
+- `progress.js` – spaced repetition (SM-2 like Anki), daily limit for new words, choosing cards
 - `rules.js` – counting right/wrong per grammar rule, weighted picking
 - `journey.js` – Etappen: counting solved tasks (shown on the Fortschritt page)
 - `cards.js` – turns words/sentences into cards (direction, sentence levels), coloured articles
 - `audio.js` – pronunciation (🔊)
 - `swipe.js` – the drag/swipe gesture for the card
-- `round.js` – a round: runs the mixed tasks, flashcards, result screen
+- `round.js` – a session: sections, flashcards with rating buttons, relearning, result screen
 - `spot.js` – one "Fehler finden" task
 - `quiz.js` – multiple choice, fill the gap, typing
+- `drills.js` – drills built from the data: Artikel, Mehrzahl, Verbformen, Satz bauen
 - `grammar.js` – grammar units: current unit, explanations, Grammatik screen
 - `level.js` – Niveau 1–5, the session plan per Niveau, the progress line text
 - `stats.js` – the Fortschritt page (all progress details)
 - `listen.js` – listening tasks (hear → choose, dictation)
 - `speak.js` – speaking: conversations as self-check cards
-- `app.js` – start screen, putting a round together, loading the data, registers the service worker
+- `app.js` – home screen "Heute", settings, putting a session together, loading the data,
+  registers the service worker
 - `backup.js` – backup & transfer of the progress (file)
 - `sw.js` – service worker: offline mode (list of all app files inside)
 - `manifest.json`, `icons/` – iPhone app name and icons
@@ -262,6 +300,8 @@
 - `data/sentences.json` – sentences (`{ "cat", "level", "it", "de", "wrong", "why", "rule" }`)
 - `data/gaps.json` – gap sentences (`{ "cat", "level", "text" with ___, "answer", "options", "de", "why", "rule" }`)
 - `data/core.json` – the most important everyday words (Italian text), learned first in this order
+- `data/verbs.json` – verbs for the verb drills (`{ "it", "de", "unit", "present": [6 forms], "pp",
+  "aux"? }`); "unit" = grammar unit that unlocks the verb; no "aux" = no Perfekt drill (aux unclear)
 - `data/dialogues.json` – conversations (`{ "id", "level", "title", "situation",
   "turns": [{ "q", "qDe", "hint", "answers": [model answer, alternatives…] }] }`)
 - `data/grammar.json` – grammar units in learning order (`{ "id", "topic", "rule", "title", "intro",
@@ -286,11 +326,10 @@
   - "la Borsa" (stock exchange) is written with a capital B, unlike "la borsa" (bag).
 
 ## Next
-- Monty: install on the iPhone and transfer the progress (see "iPhone: install & transfer progress").
-- Ideas, not decided: progress backup as a file; more sentences/gaps per level and a level 4;
-  feminine/plural forms for adjectives.
-- Other ideas from session 6, not decided: progress backup/transfer (do with the PWA),
-  verb trainer (present tense), listening task, more sentences/gaps and a level 4.
+- Monty: test the overhaul on the iPhone; then decide on publishing and on a new app name
+  (suggestions in the chat of session 13).
+- Ideas, not decided: a level 4 for sentences; feminine/plural forms for adjectives;
+  more conversations; own mnemonics ("Eselsbrücken") for difficult words.
 
 ## Open questions
-- None right now.
+- New app name? (Babbler stays until Monty picks one.)
