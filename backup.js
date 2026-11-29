@@ -7,6 +7,10 @@
 const BACKUP_PREFIX = "babbler-";
 const BACKUP_APPS = ["Talk-IT", "Babbler"];  // backups made before the rename say "Babbler"
 
+function isPlainObject(value) {
+  return Boolean(value && typeof value === "object" && !Array.isArray(value));
+}
+
 function babblerKeys() {
   return Object.keys(localStorage).filter((key) => key.startsWith(BACKUP_PREFIX));
 }
@@ -15,6 +19,57 @@ function collectBackup() {
   const data = {};
   for (const key of babblerKeys()) data[key] = localStorage.getItem(key);
   return { app: "Talk-IT", format: 1, created: new Date().toISOString(), data: data };
+}
+
+// Validate the entire backup payload BEFORE touching localStorage.
+// Every key must start with "babbler-" and every value must be a valid JSON string.
+function validateBackupObject(backup) {
+  if (!isPlainObject(backup) || !BACKUP_APPS.includes(backup.app) || !isPlainObject(backup.data)) {
+    return { ok: false, error: "Diese Datei ist keine Talk-IT-Sicherung." };
+  }
+  const entries = Object.entries(backup.data);
+  for (const [key, value] of entries) {
+    if (typeof key !== "string" || !key.startsWith(BACKUP_PREFIX)) {
+      return { ok: false, error: "Die Sicherung enthält ungültige Einträge und wurde nicht geladen." };
+    }
+    if (typeof value !== "string") {
+      return { ok: false, error: "Die Sicherung ist beschädigt und wurde nicht geladen." };
+    }
+    try {
+      JSON.parse(value);
+    } catch (err) {
+      return { ok: false, error: "Die Sicherung enthält fehlerhafte Daten und wurde nicht geladen." };
+    }
+  }
+  const parsed = backup.created ? new Date(backup.created) : null;
+  const dateText = parsed && !Number.isNaN(parsed.getTime())
+    ? parsed.toLocaleDateString("de-DE")
+    : "unbekanntem Datum";
+  return { ok: true, dateText: dateText };
+}
+
+// Atomic restore: snapshot existing keys first; if writing fails partway through, roll back.
+function restoreBackupData(data) {
+  const snapshot = {};
+  for (const key of babblerKeys()) snapshot[key] = localStorage.getItem(key);
+  try {
+    for (const key of Object.keys(snapshot)) localStorage.removeItem(key);
+    for (const [key, value] of Object.entries(data)) {
+      localStorage.setItem(key, value);
+    }
+    return { ok: true };
+  } catch (err) {
+    // Roll back to the exact previous state so no user progress is lost
+    try {
+      for (const key of babblerKeys()) localStorage.removeItem(key);
+      for (const [key, value] of Object.entries(snapshot)) {
+        if (value !== null) localStorage.setItem(key, value);
+      }
+    } catch (rollbackErr) {
+      console.warn("Wiederherstellung des alten Stands fehlgeschlagen", rollbackErr);
+    }
+    return { ok: false, error: "Die Sicherung konnte nicht gespeichert werden. Dein alter Stand blieb erhalten." };
+  }
 }
 
 // Save: on iPhone/Mac Safari the share sheet opens (AirDrop, Dateien, Mail …),
@@ -48,30 +103,30 @@ async function saveBackup() {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
-// Load: check the file, ask before replacing, then restart the app with the loaded progress.
+// Load: validate the file completely, ask before replacing, restore atomically, then restart.
 function loadBackup(file) {
   const reader = new FileReader();
+  reader.onerror = () => {
+    alert("Die Datei konnte nicht gelesen werden.");
+  };
   reader.onload = () => {
     let backup = null;
     try {
       backup = JSON.parse(reader.result);
     } catch (err) {
-      // not JSON – handled below
+      // not JSON – handled by validateBackupObject
     }
-    if (!backup || !BACKUP_APPS.includes(backup.app) || typeof backup.data !== "object") {
-      alert("Diese Datei ist keine Talk-IT-Sicherung.");
+    const check = validateBackupObject(backup);
+    if (!check.ok) {
+      alert(check.error);
       return;
     }
-    const date = new Date(backup.created).toLocaleDateString("de-DE");
-    const question = "Sicherung vom " + date + " laden?\nDer Fortschritt auf diesem Gerät wird dadurch ersetzt.";
+    const question =
+      "Sicherung vom " + check.dateText + " laden?\nDer Fortschritt auf diesem Gerät wird dadurch ersetzt.";
     if (!confirm(question)) return;
-    try {
-      for (const key of babblerKeys()) localStorage.removeItem(key);
-      for (const [key, value] of Object.entries(backup.data)) {
-        if (key.startsWith(BACKUP_PREFIX)) localStorage.setItem(key, value);
-      }
-    } catch (err) {
-      alert("Die Sicherung konnte nicht gespeichert werden.");
+    const restored = restoreBackupData(backup.data);
+    if (!restored.ok) {
+      alert(restored.error);
       return;
     }
     location.reload();
@@ -79,9 +134,11 @@ function loadBackup(file) {
   reader.readAsText(file);
 }
 
-$("btn-backup-save").addEventListener("click", saveBackup);
-$("btn-backup-load").addEventListener("click", () => $("backup-file").click());
-$("backup-file").addEventListener("change", (e) => {
-  if (e.target.files[0]) loadBackup(e.target.files[0]);
-  e.target.value = "";  // so the same file can be chosen again later
-});
+if (typeof document !== "undefined" && $("btn-backup-save")) {
+  $("btn-backup-save").addEventListener("click", saveBackup);
+  $("btn-backup-load").addEventListener("click", () => $("backup-file").click());
+  $("backup-file").addEventListener("change", (e) => {
+    if (e.target.files[0]) loadBackup(e.target.files[0]);
+    e.target.value = "";  // so the same file can be chosen again later
+  });
+}

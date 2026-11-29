@@ -35,11 +35,12 @@ function splitArticle(text) {
 }
 
 function articleWhy(article, item) {
+  const lReplaced = item.g === "f" ? "statt la" : item.g === "mf" ? "statt lo/la" : "statt lo";
   const reasons = {
     il: "Männlich, beginnt mit einem Konsonanten → il.",
     lo: "Männlich, beginnt mit s + Konsonant, z, gn, ps oder y → lo.",
     la: "Weiblich, beginnt mit einem Konsonanten → la.",
-    "l'": "Beginnt mit einem Vokal → l' (" + (item.g === "f" ? "statt la" : "statt lo") + ").",
+    "l'": "Beginnt mit einem Vokal → l' (" + lReplaced + ").",
     i: "Männliche Mehrzahl (Einzahl il) → i.",
     gli: "Männliche Mehrzahl vor Vokal, s + Konsonant, z … → gli.",
     le: "Weibliche Mehrzahl → le.",
@@ -50,7 +51,7 @@ function articleWhy(article, item) {
 function artikelCards(nouns) {
   return nouns
     .filter((w) => w.g && splitArticle(w.it) && !/[(/,]/.test(w.it))
-    .map((w) => drillCard("artikel", w, w.it));
+    .map((w) => drillCard("artikel", w, w.it, { rule: "artikel" }));
 }
 
 function makeArtikelTask(card) {
@@ -64,7 +65,7 @@ function makeArtikelTask(card) {
 function mehrzahlCards(nouns) {
   return nouns
     .filter((w) => w.pl && !/[(/,]/.test(w.it + w.pl) && splitArticle(w.it) && splitArticle(w.pl) && w.pl !== w.it)
-    .map((w) => drillCard("mehrzahl", w, w.it));
+    .map((w) => drillCard("mehrzahl", w, w.it, { rule: "mehrzahl" }));
 }
 
 // Three choices: the right plural, the same with the wrong article, and the singular form with
@@ -115,11 +116,37 @@ function verbCards() {
   for (const verb of verbs) {
     if (!units.has(verb.unit)) continue;
     PERSONS.forEach((person, i) => {
-      cards.push(drillCard("verb", verb, "praesens|" + verb.it + "|" + person, { tense: "praesens", person: i }));
+      cards.push(drillCard("verb", verb, "praesens|" + verb.it + "|" + person, {
+        tense: "praesens", person: i, rule: "verbform",
+      }));
     });
     if (verb.aux && units.has(verb.aux === "essere" ? "perfekt-essere" : "perfekt-avere")) {
       for (const subject of perfectSubjects(verb)) {
-        cards.push(drillCard("verb", verb, "perfekt|" + verb.it + "|" + subject.name, { tense: "perfekt", subject: subject }));
+        cards.push(drillCard("verb", verb, "perfekt|" + verb.it + "|" + subject.name, {
+          tense: "perfekt", subject: subject, rule: "hilfsverb",
+        }));
+      }
+    }
+  }
+  return cards;
+}
+
+// Verb drills specifically matching one grammar unit (for "Dieses Thema üben").
+function verbCardsForUnit(unitId) {
+  const cards = [];
+  for (const verb of verbs) {
+    if (verb.unit === unitId) {
+      PERSONS.forEach((person, i) => {
+        cards.push(drillCard("verb", verb, "praesens|" + verb.it + "|" + person, {
+          tense: "praesens", person: i, rule: "verbform",
+        }));
+      });
+    }
+    if ((unitId === "perfekt-essere" && verb.aux === "essere") || (unitId === "perfekt-avere" && verb.aux === "avere")) {
+      for (const subject of perfectSubjects(verb)) {
+        cards.push(drillCard("verb", verb, "perfekt|" + verb.it + "|" + subject.name, {
+          tense: "perfekt", subject: subject, rule: "hilfsverb",
+        }));
       }
     }
   }
@@ -186,22 +213,44 @@ function makeVerbTask(card) {
 function satzbauCards(sentences) {
   return sentences
     .filter((s) => s.it.split(" ").length >= 4 && s.it.split(" ").length <= SATZBAU_MAX_WORDS)
-    .map((s) => drillCard("satzbau", s, s.it));
+    .map((s) => drillCard("satzbau", s, s.it, { rule: s.rule }));
 }
 
-// The words of the sentence, shuffled (never in the right order already). The final . ? !
-// is not a tile – it would give the end away. One or two words from the sentence's faulty
-// version (data/sentences.json "wrong") join as extra tiles: they look right, but do not belong.
+function cleanTileWord(w) {
+  return w.replace(/,+$/, "");
+}
+
+// The words of the sentence, shuffled (never in the right order already). Final . ? ! and
+// trailing commas on tiles are stripped so punctuation does not leak word position.
+// Up to two words from the sentence's faulty version join as extra decoy tiles.
 function makeSatzbauTask(card) {
   const sentence = card.item;
   const end = (sentence.it.match(/[.?!…]+$/) || [""])[0];
   const body = sentence.it.slice(0, sentence.it.length - end.length);
-  const words = body.split(" ");
-  const wrongWords = (sentence.wrong || "").replace(/[.?!…]+$/, "").split(" ");
-  const extra = wrongWords.filter((w) => w && !words.includes(w)).slice(0, 2);
-  let tiles = shuffle(words.concat(extra));
-  for (let i = 0; i < 5 && tiles.join(" ") === body; i++) tiles = shuffle(tiles);
-  return { type: "satzbau", card: card, tiles: tiles, answer: body, end: end };
+  const wordList = body.split(" ").map(cleanTileWord).filter(Boolean);
+  const answer = wordList.join(" ");
+  const wrongWords = (sentence.wrong || "").replace(/[.?!…]+$/, "").split(" ").map(cleanTileWord).filter(Boolean);
+  const extra = wrongWords.filter((w) => w && !wordList.includes(w)).slice(0, 2);
+  const lowerWords = new Set(wordList.map((w) => w.toLowerCase()));
+  const caseSensitive = extra.some((d) => lowerWords.has(d.toLowerCase()));
+  let tiles = shuffle(wordList.concat(extra));
+  for (let i = 0; i < 5 && tiles.join(" ") === answer; i++) tiles = shuffle(tiles);
+  return {
+    type: "satzbau",
+    card: card,
+    tiles: tiles,
+    answer: answer,
+    end: end,
+    hasDecoys: extra.length > 0,
+    caseSensitive: caseSensitive,
+  };
+}
+
+function checkSatzbau(built, task) {
+  if (task.caseSensitive) {
+    return normalizeAnswerCaseSensitive(built) === normalizeAnswerCaseSensitive(task.answer);
+  }
+  return normalizeAnswer(built) === normalizeAnswer(task.answer);
 }
 
 // ---------- Showing and checking drills (on the quiz screen, see quiz.js) ----------
@@ -211,9 +260,11 @@ function promptWithBlank(before, after) {
   const prompt = $("quiz-prompt");
   prompt.textContent = "";
   prompt.lang = "it";
-  const blank = element("span", "gap", " ".repeat(6));  // non-breaking spaces keep it visible
+  const blank = element("span", "gap", "\u00a0".repeat(6));  // non-breaking spaces keep it visible
   blank.id = "quiz-blank";
-  prompt.append(before, blank, after);
+  const afterSpan = element("span", "", after || "");
+  afterSpan.id = "quiz-after";
+  prompt.append(before, blank, afterSpan);
 }
 
 function showDrill(task) {
@@ -221,11 +272,11 @@ function showDrill(task) {
   const item = card.item;
   $("quiz-prompt").className = "quiz-prompt";
   if (task.type === "artikel") {
-    const { noun } = splitArticle(item.it);
+    const { article, noun } = splitArticle(item.it);
     $("quiz-label").textContent = "Artikel · Welcher Artikel passt?";
     promptWithBlank("", " " + noun);
     $("quiz-hint").textContent = item.de;
-    task.answer = splitArticle(item.it).article;
+    task.answer = article;
   } else if (task.type === "mehrzahl") {
     $("quiz-label").textContent = "Mehrzahl · Wie heißt die Mehrzahl?";
     setItalian($("quiz-prompt"), item);
@@ -253,22 +304,31 @@ function answerDrill(right, picked) {
   const rule = DRILL_RULES[task.type] || (card.tense === "perfekt" ? "hilfsverb" : "verbform");
   recordRule(rule, right);
 
-  let answer, note, toSpeak;
+  let answer, note, toSpeak, missedBold;
   if (task.type === "artikel") {
-    $("quiz-blank").textContent = task.answer === "l'" ? "l'" : task.answer;
+    $("quiz-blank").textContent = task.answer;
+    if (task.answer === "l'" && $("quiz-after")) {
+      $("quiz-after").textContent = $("quiz-after").textContent.replace(/^\s+/, "");
+    }
     answer = element("span");
     setItalian(answer, card.item);
     note = articleWhy(task.answer, card.item);
     toSpeak = card.item.it;
+    missedBold = card.item.it;
   } else if (task.type === "mehrzahl") {
     answer = element("span", "", card.item.pl);
     note = pluralWhy(card.item);
     toSpeak = card.item.pl;
+    missedBold = card.item.it + " → " + card.item.pl;
   } else {
     $("quiz-blank").textContent = task.answer;
     answer = task.before + task.answer + task.after;
     note = task.why;
     toSpeak = answer;
+    missedBold = answer;
+  }
+  if (!right && typeof missedDrills !== "undefined") {
+    missedDrills.push({ bold: missedBold, rest: note });
   }
   if ($("quiz-blank")) $("quiz-blank").classList.add(right ? "ok" : "bad");
   showQuizFeedback(right, answer, note, toSpeak);
@@ -281,7 +341,9 @@ function showSatzbau(task) {
   $("quiz-prompt").className = "quiz-prompt long";
   $("quiz-prompt").lang = "de";
   $("quiz-prompt").textContent = sentence.de;
-  $("quiz-hint").textContent = "Tippe die Wörter in der richtigen Reihenfolge an – nicht alle gehören dazu.";
+  $("quiz-hint").textContent = task.hasDecoys
+    ? "Tippe die Wörter in der richtigen Reihenfolge an – nicht alle gehören dazu."
+    : "Tippe die Wörter in der richtigen Reihenfolge an.";
 
   const line = element("div", "tile-line");
   line.dataset.end = task.end;
@@ -308,9 +370,17 @@ function answerSatzbau() {
   const card = task.card;
   const line = document.querySelector(".tile-line");
   const built = [...line.children].map((tile) => tile.textContent).join(" ");
-  const right = normalizeAnswer(built) === normalizeAnswer(task.answer);
+  const right = checkSatzbau(built, task);
   for (const tile of document.querySelectorAll(".tile")) tile.disabled = true;
   line.classList.add(right ? "ok" : "bad");
   recordAnswer(card.key, right);
-  showQuizFeedback(right, card.item.it, right ? card.item.de : "Deine Lösung: " + built + task.end, card.item.it);
+  if (card.item.rule) recordRule(card.item.rule, right);
+  if (!right && typeof missedDrills !== "undefined") {
+    missedDrills.push({
+      bold: card.item.it,
+      rest: card.item.why || card.item.de,
+    });
+  }
+  const wrongNote = "Deine Lösung: " + built + task.end + (card.item.why ? " · " + card.item.why : "");
+  showQuizFeedback(right, card.item.it, right ? card.item.de : wrongNote, card.item.it);
 }

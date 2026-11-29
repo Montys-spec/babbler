@@ -8,17 +8,23 @@
 let quizTask = null;      // the task on screen
 let quizAnswered = false;
 let quizRight = false;
+let quizLastAudio = "";   // Italian text to replay with R / S shortcuts
 
 // ---------- Building tasks ----------
 
-// Multiple choice for a word card. The 3 wrong options use the same direction and the
-// same kind of word (noun or not), preferably from the same topic – so the article
-// or the word type does not give the answer away.
-function makeChoiceTask(card, topicWords) {
+// Multiple choice for a word or sentence card. Wrong options use the same direction and the
+// same kind of item (sentence vs noun vs non-noun), preferably from the same topic – so the
+// article or item type never gives the answer away. Sentence tasks fall back to `sentences`, NEVER `words`.
+function makeChoiceTask(card, topicPool, allPool) {
   const answerText = (item) => (card.dir === "it-de" ? item.de : item.it);
-  const sameKind = (item) => item !== card.item && Boolean(item.g) === Boolean(card.item.g);
-  let candidates = topicWords.filter(sameKind);
-  if (candidates.length < 3) candidates = words.filter(sameKind);
+  const isSentence = card.itemKind === "satz" || card.kind === "satz";
+  const sameKind = isSentence
+    ? (item) => item !== card.item
+    : (item) => item !== card.item && Boolean(item.g) === Boolean(card.item.g);
+  const fallbackPool = allPool || (isSentence ? sentences : words);
+
+  let candidates = (topicPool || []).filter(sameKind);
+  if (candidates.length < 3) candidates = (fallbackPool || []).filter(sameKind);
 
   const wrong = [];
   for (const item of shuffle(candidates)) {
@@ -40,8 +46,9 @@ function gapCards(topicGaps, topicSentences) {
     .filter((card) => card.level <= maxLevel || boxOf(card.key) >= 0);
 }
 
-// The full sentence with the gap filled in.
+// The full sentence with the gap filled in. Strips space after apostrophe answers ("L'" + " amico" → "L'amico").
 function gapSolved(gap) {
+  if (gap.answer && gap.answer.endsWith("'")) return gap.text.replace(/___\s*/, gap.answer);
   return gap.text.replace("___", gap.answer);
 }
 
@@ -50,6 +57,7 @@ function gapSolved(gap) {
 function showQuizTask(task) {
   quizTask = task;
   quizAnswered = false;
+  quizLastAudio = "";
   $("quiz-options").innerHTML = "";
   $("quiz-feedback").innerHTML = "";
   $("quiz-feedback").classList.add("hidden");
@@ -66,6 +74,7 @@ function showQuizTask(task) {
 
 // Listening tasks (listen.js): ▶ buttons instead of the text, read out right away.
 function showAudioPrompt(item) {
+  quizLastAudio = item.it;
   $("quiz-prompt").className = "quiz-prompt";
   $("quiz-prompt").textContent = "";
   $("quiz-prompt").append(audioPrompt(item.it));
@@ -74,6 +83,7 @@ function showAudioPrompt(item) {
 
 function addOption(label, onPick) {
   const button = document.createElement("button");
+  button.type = "button";
   button.className = "quiz-option";
   if (typeof label === "string") button.textContent = label;
   else button.append(label);
@@ -117,9 +127,12 @@ function showGap(task) {
   const blank = document.createElement("span");
   blank.id = "quiz-blank";
   blank.className = "gap";
-  blank.textContent = " ".repeat(6);  // non-breaking spaces keep the blank visible
+  blank.textContent = "\u00a0".repeat(6);  // non-breaking spaces keep the blank visible
+  const afterSpan = document.createElement("span");
+  afterSpan.id = "quiz-after";
+  afterSpan.textContent = after || "";
   $("quiz-prompt").textContent = "";
-  $("quiz-prompt").append(before, blank, after);
+  $("quiz-prompt").append(before, blank, afterSpan);
   $("quiz-hint").textContent = gap.de;
 
   for (const option of shuffle(gap.options)) {
@@ -151,18 +164,35 @@ function showTyping(task) {
 
 // ---------- Checking typed answers ----------
 
-// Lower case, straight apostrophes, no end punctuation, single spaces.
+// Lower case, straight apostrophes, collapse iOS space after consonant elision ("l' acqua" → "l'acqua"),
+// no end punctuation, single spaces.
 function normalizeAnswer(text) {
-  return text
+  return String(text || "")
     .toLowerCase()
     .replace(/[’‘`´]/g, "'")
+    .replace(/([bcdfghjklmnpqrstvwxyz])'\s+/g, "$1'")
     .replace(/[.!?¿¡…,]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
 
+// Same normalization while keeping original letter case (used for case-sensitive Satzbau decoys).
+function normalizeAnswerCaseSensitive(text) {
+  return String(text || "")
+    .replace(/[’‘`´]/g, "'")
+    .replace(/([bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ])'\s+/g, "$1'")
+    .replace(/[.!?¿¡…,]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Remove typewriter apostrophe used in place of a stressed final vowel ("citta'" → "citta", "e'" → "e").
+function stripTypewriterAccent(text) {
+  return text.replace(/([aeiou])'(?=$|\s)/g, "$1");
+}
+
 function withoutAccents(text) {
-  return text.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 // How many single-letter edits turn a into b: add, remove, change a letter,
@@ -182,52 +212,140 @@ function editDistance(a, b) {
   return d[a.length][b.length];
 }
 
+// Character-level alignment between what the learner typed and the expected answer.
+// Returns an array of { type: "same" | "del" | "ins" | "sub", got?, want? }.
+function buildCharDiff(typed, expected) {
+  const a = normalizeAnswer(typed);
+  const b = normalizeAnswer(expected);
+  const m = a.length;
+  const n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  const ops = [];
+  let i = m, j = n;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && a[i - 1] === b[j - 1] && dp[i][j] === dp[i - 1][j - 1]) {
+      ops.push({ type: "same", got: a[i - 1], want: b[j - 1] });
+      i--; j--;
+    } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+      ops.push({ type: "sub", got: a[i - 1], want: b[j - 1] });
+      i--; j--;
+    } else if (j > 0 && dp[i][j] === dp[i][j - 1] + 1) {
+      ops.push({ type: "ins", want: b[j - 1] });
+      j--;
+    } else {
+      ops.push({ type: "del", got: a[i - 1] });
+      i--;
+    }
+  }
+  return ops.reverse();
+}
+
+function renderCharDiff(typed, expected) {
+  if (!normalizeAnswer(typed)) return null;
+  const ops = buildCharDiff(typed, expected);
+  if (!ops.some((op) => op.type !== "same")) return null;
+  const wrap = element("div", "quiz-diff");
+  const label = element("span", "quiz-diff-label", "Vergleich: ");
+  const line = element("span", "quiz-diff-line");
+  line.lang = "it";
+  for (const op of ops) {
+    if (op.type === "same") {
+      line.append(element("span", "diff-same", op.want));
+    } else if (op.type === "sub") {
+      line.append(element("span", "diff-del", op.got), element("span", "diff-ins", op.want));
+    } else if (op.type === "del") {
+      line.append(element("span", "diff-del", op.got));
+    } else if (op.type === "ins") {
+      line.append(element("span", "diff-ins", op.want));
+    }
+  }
+  wrap.append(label, line);
+  return wrap;
+}
+
 // Compare the typed text with the Italian word. Any word with exactly the same German
-// translation is accepted too. Returns { right, verdict }.
-//   exact                → right
-//   only accents differ  → right, with a hint
-//   article missing      → wrong ("Fast – der Artikel fehlt")
-//   one letter off       → wrong ("Fast – ein Buchstabe stimmt nicht")
+// translation is accepted too (O(1) via wordsByDe). Returns { right, hard?, verdict, showDiff? }.
 function checkTyped(typed, item) {
   const got = normalizeAnswer(typed);
   if (!got) return { right: false, verdict: "✗ Keine Antwort – richtig wäre:" };
-  const accepted = words.filter((w) => w.de === item.de).map((w) => normalizeAnswer(w.it));
+  const synonyms = (typeof wordsByDe !== "undefined" && wordsByDe.get(item.de))
+    || (typeof words !== "undefined" && words.length ? words.filter((w) => w.de === item.de) : [item]);
+  const accepted = synonyms.map((w) => normalizeAnswer(w.it));
+  if (!accepted.includes(normalizeAnswer(item.it))) accepted.unshift(normalizeAnswer(item.it));
+
   if (accepted.includes(got)) return { right: true, verdict: "✓ Richtig" };
 
   const plain = withoutAccents(got);
   const plainAccepted = accepted.map(withoutAccents);
   if (plainAccepted.includes(plain)) {
-    return { right: true, hard: true, verdict: "✓ Richtig – achte auf den Akzent:" };
+    return { right: true, hard: true, verdict: "✓ Richtig – achte auf den Akzent:", showDiff: true };
   }
-  const nounOnly = plainAccepted.map((a) => a.replace(/^(il |lo |la |i |gli |le |l')/, ""));
-  if (item.g && nounOnly.includes(plain)) {
-    return { right: false, verdict: "✗ Fast – der Artikel fehlt:" };
+  const stripped = stripTypewriterAccent(got);
+  if (stripped !== got) {
+    const strippedPlain = withoutAccents(stripped);
+    const hasAccentTarget = accepted.some((a, idx) => plainAccepted[idx] === strippedPlain && a !== plainAccepted[idx]);
+    if (hasAccentTarget) {
+      return {
+        right: true,
+        hard: true,
+        verdict: "✓ Richtig – Tipp: Nutze die Akzent-Leiste (à, è, é …):",
+        showDiff: true,
+      };
+    }
+  }
+
+  const nounOnly = plainAccepted.map((a) => a.replace(ARTICLE_START, ""));
+  if (item.g) {
+    const typedArticle = plain.match(/^(il |lo |la |i |gli |le |l')(.+)$/);
+    if (typedArticle && nounOnly.includes(typedArticle[2])) {
+      const bare = item.it.replace(ARTICLE_START, "");
+      const genderWord = item.g === "f" ? "weiblich" : item.g === "m" ? "männlich" : "";
+      const verdict = genderWord
+        ? "✗ Falscher Artikel – " + bare + " ist " + genderWord + ":"
+        : "✗ Falscher Artikel – richtig wäre:";
+      return { right: false, verdict: verdict, showDiff: true };
+    }
+    if (nounOnly.includes(plain)) {
+      return { right: false, verdict: "✗ Fast – der Artikel fehlt:", showDiff: true };
+    }
   }
   if (plainAccepted.some((a) => editDistance(plain, a) === 1)) {
-    return { right: false, verdict: "✗ Fast – ein Buchstabe stimmt nicht:" };
+    return { right: false, verdict: "✗ Fast – ein Buchstabe stimmt nicht:", showDiff: true };
   }
-  return { right: false, verdict: "✗ Richtig wäre:" };
+  return { right: false, verdict: "✗ Richtig wäre:", showDiff: true };
 }
 
 function answerTyping() {
   const card = quizTask.card;
   const input = $("quiz-input");
+  const typed = input.value;
   const dictation = quizTask.type === "diktat";
-  const result = dictation ? checkDictation(input.value, card.item) : checkTyped(input.value, card.item);
+  const result = dictation
+    ? checkDictation(typed, card.item, card.itemKind)
+    : checkTyped(typed, card.item);
   input.disabled = true;
   input.blur();  // so Enter now means "Weiter"
   input.classList.add(result.right ? "ok" : "bad");
   review(card.key, !result.right ? GRADE.again : result.hard ? GRADE.hard : GRADE.good);
   if (!result.right) {
-    missedCards.push(card);
-    relearnLater(card);
+    if (!quizTask.retry) missedCards.push(card);
+    relearnLater(card, quizTask);
   }
 
   const answer = document.createElement("span");
   setItalian(answer, card.item);
   // Dictation: show what it means; typing: show the plural of nouns
   const note = dictation ? card.item.de : card.item.pl ? "Mehrzahl: " + card.item.pl : "";
-  showQuizFeedback(result.right, answer, note, card.item.it, result.verdict);
+  const diffEl = result.showDiff ? renderCharDiff(typed, card.item.it) : null;
+  showQuizFeedback(result.right, answer, note, card.item.it, result.verdict, diffEl);
 }
 
 // ---------- Answering ----------
@@ -246,8 +364,8 @@ function answerChoice(right, picked) {
   markOptions(picked);
   recordAnswer(card.key, right);
   if (!right) {
-    missedCards.push(card);
-    relearnLater(card);
+    if (!quizTask.retry) missedCards.push(card);
+    relearnLater(card, quizTask);
   }
 
   const answer = document.createElement("span");
@@ -267,16 +385,20 @@ function answerGap(right, picked) {
   markOptions(picked);
   $("quiz-blank").textContent = gap.answer;
   $("quiz-blank").classList.add(right ? "ok" : "bad");
+  if (gap.answer.endsWith("'") && $("quiz-after")) {
+    $("quiz-after").textContent = $("quiz-after").textContent.replace(/^\s+/, "");
+  }
   recordAnswer(quizTask.card.key, right);
   recordRule(gap.rule, right);
   if (!right) missedGaps.push(gap);
   showQuizFeedback(right, gapSolved(gap), gap.why, gapSolved(gap));
 }
 
-// The box under the options: verdict, the right answer, a note, and 🔊.
-function showQuizFeedback(right, answer, note, italianToSpeak, verdictText) {
+// The box under the options: verdict, the right answer, optional char diff, a note, and 🔊/🐢.
+function showQuizFeedback(right, answer, note, italianToSpeak, verdictText, extraNode) {
   quizAnswered = true;
   quizRight = right;
+  quizLastAudio = italianToSpeak || "";
   const box = $("quiz-feedback");
   box.innerHTML = "";
   box.classList.remove("hidden");
@@ -288,13 +410,17 @@ function showQuizFeedback(right, answer, note, italianToSpeak, verdictText) {
   const verdict = document.createElement("span");
   verdict.className = "quiz-verdict";
   verdict.textContent = verdictText || (right ? "✓ Richtig" : "✗ Richtig wäre:");
-  head.append(verdict, makeSpeakButton(() => italianToSpeak));
+  const audioBtns = element("div", "quiz-audio-btns");
+  audioBtns.append(makeSpeakButton(() => italianToSpeak, 0.65), makeSpeakButton(() => italianToSpeak));
+  head.append(verdict, audioBtns);
   box.append(head);
 
   const answerLine = document.createElement("div");
   answerLine.className = "quiz-answer";
   answerLine.append(answer);
   box.append(answerLine);
+
+  if (extraNode) box.append(extraNode);
 
   if (note) {
     const noteLine = document.createElement("div");
@@ -304,6 +430,7 @@ function showQuizFeedback(right, answer, note, italianToSpeak, verdictText) {
   }
 
   $("btn-quiz").textContent = "Weiter";
+  $("btn-quiz").disabled = false;
   $("btn-quiz").classList.remove("hidden");
 }
 
@@ -314,28 +441,74 @@ function quizNext() {
   finishTask(quizRight);
 }
 
-// The main button: "Prüfen" for an unanswered typing task, otherwise "Weiter".
-$("btn-quiz").addEventListener("click", () => {
-  if (!quizAnswered && (quizTask.type === "tippen" || quizTask.type === "diktat")) answerTyping();
-  else if (!quizAnswered && quizTask.type === "satzbau") answerSatzbau();
-  else quizNext();
-});
-
-// Enter in the text field checks the answer.
-$("quiz-type-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!quizAnswered) answerTyping();
-});
-
-// Keyboard (desktop): 1–4 pick an option, Enter continues.
-document.addEventListener("keydown", (e) => {
-  if ($("screen-quiz").classList.contains("hidden")) return;
-  if (document.activeElement === $("quiz-input")) return;  // typing tasks handle their own keys
-  const options = $("quiz-options").querySelectorAll(".quiz-option");
-  if (!quizAnswered && e.key >= "1" && e.key <= String(options.length)) {
-    options[Number(e.key) - 1].click();
-  } else if (e.key === "Enter") {
-    e.preventDefault();
-    $("btn-quiz").click();
+// Insert an accented vowel at the current caret position without blurring #quiz-input.
+function insertAccentChar(ch) {
+  const input = $("quiz-input");
+  if (!input || input.disabled) return;
+  const start = input.selectionStart != null ? input.selectionStart : input.value.length;
+  const end = input.selectionEnd != null ? input.selectionEnd : input.value.length;
+  input.value = input.value.slice(0, start) + ch + input.value.slice(end);
+  const pos = start + ch.length;
+  input.focus();
+  try {
+    input.setSelectionRange(pos, pos);
+  } catch (err) {
+    // ignore
   }
-});
+}
+
+if (typeof document !== "undefined" && $("btn-quiz")) {
+  // Touch-friendly Italian accent bar
+  const accentBar = $("accent-bar");
+  if (accentBar) {
+    for (const btn of accentBar.querySelectorAll(".accent-key")) {
+      // Prevent focus loss on both desktop mouse and mobile touch
+      btn.addEventListener("pointerdown", (e) => e.preventDefault());
+      btn.addEventListener("mousedown", (e) => e.preventDefault());
+      btn.addEventListener("click", () => insertAccentChar(btn.dataset.char));
+    }
+  }
+
+  // The main button: "Prüfen" for an unanswered typing / Satzbau task, otherwise "Weiter".
+  $("btn-quiz").addEventListener("click", () => {
+    if (!quizTask) return;
+    if (!quizAnswered && (quizTask.type === "tippen" || quizTask.type === "diktat")) answerTyping();
+    else if (!quizAnswered && quizTask.type === "satzbau") answerSatzbau();
+    else quizNext();
+  });
+
+  // Enter in the text field checks the answer – but ignores empty input so accidental Enter never fails a card.
+  $("quiz-type-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!quizAnswered && $("quiz-input").value.trim()) answerTyping();
+  });
+
+  // Keyboard (desktop): 1–4 pick an option, R/S replay audio, Enter/Space continue.
+  document.addEventListener("keydown", (e) => {
+    if (isModifiedKey(e)) return;
+    if ($("screen-quiz").classList.contains("hidden") || !quizTask) return;
+    const inInput = document.activeElement === $("quiz-input");
+    if (inInput) return;  // typing tasks handle their own keys inside #quiz-input
+
+    const options = $("quiz-options").querySelectorAll(".quiz-option");
+    if (!quizAnswered && e.key >= "1" && e.key <= String(options.length)) {
+      options[Number(e.key) - 1].click();
+    } else if ((e.key === "r" || e.key === "R") && quizLastAudio) {
+      e.preventDefault();
+      speak(quizLastAudio);
+    } else if ((e.key === "s" || e.key === "S") && quizLastAudio) {
+      e.preventDefault();
+      speak(quizLastAudio, 0.65);
+    } else if (!isInteractiveControl(document.activeElement) && (e.key === "Enter" || (e.key === " " && quizAnswered))) {
+      e.preventDefault();
+      // Never submit an empty or unfocused typing/dictation input via Enter
+      if (!quizAnswered && (quizTask.type === "tippen" || quizTask.type === "diktat")) {
+        $("quiz-input").focus();
+        return;
+      }
+      if (!$("btn-quiz").classList.contains("hidden") && !$("btn-quiz").disabled) {
+        $("btn-quiz").click();
+      }
+    }
+  });
+}

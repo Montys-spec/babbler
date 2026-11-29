@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0b1411">
+  <meta name="theme-color" content="#0b1411" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f3ec" media="(prefers-color-scheme: light)">
   <title>Talk-IT</title>
   <!-- iPhone app (PWA): name, icon, full screen when opened from the home screen -->
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json?v=talkit">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=talkit">
+  <link rel="icon" type="image/png" href="icons/icon-192.png?v=talkit">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Talk-IT">
@@ -20,7 +21,7 @@
   <main>
     <!-- One screen at a time; util.js shows it by removing "hidden".
          Home, Grammatik, Fortschritt and Mehr are tabs (tab bar at the bottom);
-         the other screens belong to a running session and hide the tab bar. -->
+         the other screens belong to a running session or subpage and hide the tab bar. -->
 
     <!-- ===== Heute (home) ===== -->
     <section id="screen-start" class="screen screen-start">
@@ -43,7 +44,7 @@
           <span id="today-note-text"></span>
           <button id="btn-more-new" class="link-btn">+10 neue Wörter</button>
         </p>
-        <p id="error" class="error hidden"></p>
+        <p id="error" class="error hidden" role="alert"></p>
       </section>
 
       <!-- Kept calm: only the Niveau (level.js) and the way to the next one.
@@ -78,15 +79,25 @@
       </div>
     </section>
 
-    <!-- ===== Grammatik: list of all units and their explanations (grammar.js) ===== -->
+    <!-- ===== Grammatik: current unit hero + linear 1→19 list & explanations (grammar.js) ===== -->
     <section id="screen-grammar" class="screen screen-grammar hidden">
       <header class="page-head">
         <h2 class="page-title">Grammatik</h2>
         <p id="grammar-current" class="page-sub"></p>
       </header>
-      <div id="grammar-list" class="grammar-list"></div>
+      <div id="grammar-overview" class="grammar-overview">
+        <div id="grammar-hero" class="grammar-hero"></div>
+        <div id="grammar-filters" class="vocab-filters" role="group" aria-label="Grammatik filtern">
+          <button type="button" class="vocab-chip active" data-filter="alle" aria-pressed="true">Alle</button>
+          <button type="button" class="vocab-chip" data-filter="offen" aria-pressed="false">Offen</button>
+          <button type="button" class="vocab-chip" data-filter="geschafft" aria-pressed="false">Geschafft</button>
+        </div>
+        <div id="grammar-list" class="grammar-list"></div>
+      </div>
       <div id="grammar-detail" class="grammar-detail hidden">
+        <p id="grammar-detail-progress" class="grammar-detail-progress"></p>
         <div id="grammar-detail-body" class="explanation"></div>
+        <button id="btn-grammar-practice" class="btn btn-primary">Dieses Thema üben</button>
         <button id="btn-grammar-back" class="btn btn-ghost">Zurück zur Übersicht</button>
       </div>
     </section>
@@ -99,7 +110,32 @@
       <div id="stats-body" class="stats-body"></div>
     </section>
 
-    <!-- ===== Mehr: settings, how it works, backup (settings in app.js, backup.js) ===== -->
+    <!-- ===== Wörterbuch & Suche (browser.js, opened from Fortschritt) ===== -->
+    <section id="screen-vocab" class="screen screen-vocab hidden">
+      <div class="vocab-head">
+        <button id="btn-vocab-back" class="icon-btn" aria-label="Zurück zu Fortschritt">←</button>
+        <div class="vocab-head-text">
+          <h2 class="page-title">Wörterbuch</h2>
+          <p id="vocab-count" class="page-sub"></p>
+        </div>
+      </div>
+      <div class="vocab-controls">
+        <input id="vocab-search" class="vocab-search" type="search" placeholder="Italienisch oder Deutsch suchen …"
+               autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Wörter suchen">
+        <select id="vocab-topic" class="vocab-select" aria-label="Nach Thema filtern"></select>
+        <div id="vocab-filters" class="vocab-filters" role="group" aria-label="Nach Lernstand filtern">
+          <button type="button" class="vocab-chip active" data-filter="alle" aria-pressed="true">Alle</button>
+          <button type="button" class="vocab-chip" data-filter="faellig" aria-pressed="false">Fällig</button>
+          <button type="button" class="vocab-chip" data-filter="sicher" aria-pressed="false">Sicher</button>
+          <button type="button" class="vocab-chip" data-filter="schwierig" aria-pressed="false">Schwierig</button>
+          <button type="button" class="vocab-chip" data-filter="neu" aria-pressed="false">Neu</button>
+        </div>
+      </div>
+      <div id="vocab-list" class="vocab-list"></div>
+      <button id="btn-vocab-more" class="btn btn-ghost hidden">Mehr anzeigen</button>
+    </section>
+
+    <!-- ===== Mehr: settings, audio, how it works, backup (app.js, audio.js, backup.js) ===== -->
     <section id="screen-settings" class="screen screen-settings hidden">
       <header class="page-head">
         <h2 class="page-title">Mehr</h2>
@@ -117,11 +153,28 @@
           Weniger neue Wörter = kürzere Wiederholungen in den nächsten Tagen.</p>
       </section>
 
+      <section id="audio-settings-panel" class="panel">
+        <h3 class="panel-title">Aussprache</h3>
+        <div class="voice-row">
+          <select id="voice-select" class="voice-select" aria-label="Italienische Stimme"></select>
+          <button id="btn-voice-test" type="button" class="btn btn-ghost voice-test-btn">Test</button>
+        </div>
+        <p id="voice-warning" class="voice-warning hidden">
+          Auf diesem Gerät wurde keine italienische Stimme gefunden. Auf dem iPhone kannst du unter
+          Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Italienisch eine Stimme laden.
+        </p>
+        <label class="toggle-row" for="toggle-autospeak">
+          <span>Karten automatisch vorlesen</span>
+          <input id="toggle-autospeak" type="checkbox">
+        </label>
+        <p class="panel-note">Auf dem Desktop: R = anhören, S = langsam, Z = letzte Karte rückgängig.</p>
+      </section>
+
       <section class="panel">
         <h3 class="panel-title">So funktioniert's</h3>
         <ul class="howto">
           <li><span class="howto-icon">👆</span><span>Karte antippen – die Übersetzung erscheint.</span></li>
-          <li><span class="howto-icon rate-dot again"></span><span><b>Nochmal</b>: nicht gewusst. Kommt in dieser Runde wieder und morgen nochmal.</span></li>
+          <li><span class="howto-icon rate-dot again"></span><span><b>Nochmal</b>: nicht gewusst. Kommt in dieser Runde wieder.</span></li>
           <li><span class="howto-icon rate-dot hard"></span><span><b>Schwer</b>: mit Mühe gewusst. Kommt bald wieder.</span></li>
           <li><span class="howto-icon rate-dot good"></span><span><b>Gut</b>: gewusst. Der Abstand wächst mit jedem Mal.</span></li>
           <li><span class="howto-icon rate-dot easy"></span><span><b>Leicht</b>: sofort gewusst. Kommt erst viel später wieder.</span></li>
@@ -169,7 +222,10 @@
         <div class="progress"><div class="progress-bar"></div></div>
         <span class="counter"></span>
       </div>
-      <p class="topbar-section"></p>
+      <div class="topbar-meta">
+        <p class="topbar-section"></p>
+        <button id="btn-undo" type="button" class="undo-btn hidden" aria-label="Letzte Bewertung rückgängig machen">↩ Rückgängig</button>
+      </div>
 
       <div class="card-area">
         <!-- The card: tap to reveal, then rate or swipe. See swipe.js and round.js. -->
@@ -183,16 +239,27 @@
           <span class="divider"></span>
           <span id="card-back" class="card-back"></span>
           <span id="card-extra" class="card-extra"></span>
+          <div id="card-example" class="card-example"></div>
+          <div id="card-note-box" class="card-note-box hidden">
+            <div class="card-note-row">
+              <span id="card-note-text" class="card-note-text"></span>
+              <button id="btn-card-note" type="button" class="link-btn card-note-btn">+ Eselsbrücke</button>
+            </div>
+            <form id="card-note-form" class="note-editor hidden" autocomplete="off">
+              <input id="card-note-input" class="note-input" type="text" maxlength="180" placeholder="Kurze Eselsbrücke …">
+              <button type="submit" class="btn btn-ghost note-save">OK</button>
+            </form>
+          </div>
           <span id="hint-before" class="hint hint-before">Tippen zum Aufdecken</span>
         </div>
       </div>
 
       <!-- Rating like Anki; each button shows when the card comes back. Keys 1–4 on desktop. -->
-      <div id="answer-buttons" class="rate-buttons inactive">
-        <button class="rate again" data-grade="1"><span class="rate-label">Nochmal</span><span class="rate-ivl"></span></button>
-        <button class="rate hard" data-grade="2"><span class="rate-label">Schwer</span><span class="rate-ivl"></span></button>
-        <button class="rate good" data-grade="3"><span class="rate-label">Gut</span><span class="rate-ivl"></span></button>
-        <button class="rate easy" data-grade="4"><span class="rate-label">Leicht</span><span class="rate-ivl"></span></button>
+      <div id="answer-buttons" class="rate-buttons inactive" inert>
+        <button class="rate again" data-grade="1" disabled><span class="rate-label">Nochmal</span><span class="rate-ivl"></span></button>
+        <button class="rate hard" data-grade="2" disabled><span class="rate-label">Schwer</span><span class="rate-ivl"></span></button>
+        <button class="rate good" data-grade="3" disabled><span class="rate-label">Gut</span><span class="rate-ivl"></span></button>
+        <button class="rate easy" data-grade="4" disabled><span class="rate-label">Leicht</span><span class="rate-ivl"></span></button>
       </div>
     </section>
 
@@ -233,8 +300,16 @@
         <form id="quiz-type-form" class="quiz-type hidden" autocomplete="off">
           <input id="quiz-input" class="quiz-input" type="text" lang="it" placeholder="Auf Italienisch …"
                  autocapitalize="off" autocorrect="off" spellcheck="false">
+          <div id="accent-bar" class="accent-bar" role="group" aria-label="Italienische Akzente">
+            <button type="button" class="accent-key" data-char="à">à</button>
+            <button type="button" class="accent-key" data-char="è">è</button>
+            <button type="button" class="accent-key" data-char="é">é</button>
+            <button type="button" class="accent-key" data-char="ì">ì</button>
+            <button type="button" class="accent-key" data-char="ò">ò</button>
+            <button type="button" class="accent-key" data-char="ù">ù</button>
+          </div>
         </form>
-        <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+        <div id="quiz-feedback" class="quiz-feedback hidden" aria-live="polite"></div>
       </div>
 
       <button id="btn-quiz" class="btn btn-primary hidden">Weiter</button>
@@ -249,7 +324,7 @@
       <p id="result-forecast" class="done-forecast"></p>
 
       <!-- Shown when a new Niveau was reached during the session (round.js) -->
-      <p id="level-up" class="level-up hidden"></p>
+      <p id="level-up" class="level-up hidden" aria-live="polite"></p>
 
       <!-- How each section went (round.js) -->
       <ul id="section-results" class="section-results hidden"></ul>
@@ -268,6 +343,7 @@
       <div class="done-actions">
         <button id="btn-again" class="btn btn-primary">Weiterlernen</button>
         <button id="btn-repeat" class="btn btn-ghost hidden">Fehler nochmal üben</button>
+        <button id="btn-done-undo" class="btn btn-ghost hidden">↩ Letzte Karte rückgängig</button>
         <button id="btn-home" class="btn btn-ghost">Fertig</button>
       </div>
     </section>
@@ -310,6 +386,7 @@
   <script src="speak.js"></script>
   <script src="level.js"></script>
   <script src="stats.js"></script>
+  <script src="browser.js"></script>
   <script src="backup.js"></script>
   <script src="app.js"></script>
 </body>

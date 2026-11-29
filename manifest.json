@@ -1,5 +1,5 @@
 {
-  "name": "Talk-IT – Italienisch",
+  "name": "Talk-IT",
   "short_name": "Talk-IT",
   "description": "Italienisch lernen mit Wiederholung wie bei Anki: Vokabeln, Grammatik, Hören und Sprechen.",
   "lang": "de",
@@ -9,7 +9,7 @@
   "background_color": "#0b1411",
   "theme_color": "#0b1411",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icons/icon-192.png?v=talkit", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png?v=talkit", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

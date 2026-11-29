@@ -283,6 +283,77 @@
     a note explains that reviews are caught up first (up to 15 per session).
   - `sw.js`: cache "talk-it-v8".
   - Status: tested by Claude in the browser. Committed and published.
+- **Session 16 (2026-11-29, Antigravity):** comprehensive Efficiency, Efficacy & Functionality rework.
+  - **Reliability & data safety (`backup.js`, `sw.js`, `round.js`, `app.js`, `swipe.js`):**
+    - Atomic backup validation & restore (`backup.js`): validates plain object shape, `babbler-` key
+      prefix, valid JSON values, and invalid dates *before* modifying `localStorage`, with automatic
+      snapshot rollback on storage errors and `reader.onerror`. Full reset now also clears
+      `babbler-intros-v1`, `babbler-settings-v1`, and `babbler-notes-v1`.
+    - Service worker (`sw.js`, cache `talk-it-v9`): switched to stale-while-revalidate with
+      `AbortController` timeout for instant startup, and restricted `index.html` offline fallback
+      strictly to navigation requests (never HTML for `.js`/`.json`).
+    - Home screen topic picker immediately refreshes today's numbers (`showToday()`), and `today-due`,
+      `today-new`, and `allDone` consistently filter by the selected focus topic.
+    - Guarded empty sessions gracefully (no `NaN%` or crashes), added mid-session quit confirmation
+      when progress has been made, ignored OS/browser modifier combos (`Cmd/Ctrl/Alt`) in all keyboard
+      handlers, prevented empty/unfocused `Enter` submission in typing tasks, fixed multi-touch &
+      non-primary mouse buttons + `prefers-reduced-motion` in `swipe.js`, removed `background-attachment:
+      fixed` (iOS scroll jank), and added light/dark `theme-color` meta tags.
+  - **Pedagogical efficacy (`progress.js`, `cards.js`, `listen.js`, `quiz.js`, `drills.js`, `rules.js`, `grammar.js`, `data/grammar.json`, `data/vocab-2.json`):**
+    - Upgraded SM-2 scheduling: deterministic rating previews (button interval always matches committed
+      interval), distinct Hard (`1 T`) vs Good (`2 T`) vs Easy (`4 T`) on new cards, softened lapse
+      cliff (mature cards retain 25% stability on relearn instead of dropping to 1 day), early-review
+      safety (`Hard` never postpones due date), Day-1 false-lapse prevention in `Vokabel-Check`,
+      automatic leech recovery (`ivl ≥ 21`, 3+ streak) with per-word deduplication, smarter `de-it`
+      unlock (`reps ≥ 2` or `ivl ≥ 3`), and interleaved overdue queue ordering (`elapsed / ivl`).
+    - Fixed listening & dictation pipeline: listening cards now use `kind: "hoeren"` + `itemKind`
+      so they never consume `newBudget` and replay as listening tasks when missed; sentence choice
+      distractors always fall back to `sentences`; dictation no longer mistakes spaced vocab nouns
+      (`il pane`) for sentences.
+    - Typing & dictation upgrades: touch-friendly Italian accent bar (`à è é ì ò ù`) that keeps input
+      focus, iOS `l' ` normalization, typewriter apostrophe accents (`citta'` → Hard + tip),
+      wrong-article gender feedback (`il casa` → weiblich), and character-level visual diff.
+    - Drills & data fixes: non-breaking spaces in `promptWithBlank`, fixed `l'acqua` spacing & `mf`
+      explanation (`statt lo/la`), case-sensitive Satzbau decoys, stripped trailing commas from tiles,
+      hidden decoy hint when 0 decoys, shown `sentence.why` on wrong Satzbau, recorded all missed
+      drills into the session summary, normalized 4 clue-leaking gaps in `data/grammar.json` (with
+      automatic progress key migration), and added `offrire` & `rimanere` to `data/vocab-2.json`.
+    - Recency-weighted rule tracking (EMA in `rules.js`) driving `spot`, `topicGaps`, and verb drills
+      and displayed on **Fortschritt**; up to 2 due exercises from earlier units in `grammar.js`.
+  - **Efficiency & functionality (`audio.js`, `round.js`, `stats.js`, `browser.js`, `index.html`, `style.css`):**
+    - Pre-indexed `wordsByDe`, `wordsByCat`, and `wordExampleMap` (contextual example sentences shown
+      on flashcard backs & vocabulary browser), cached daily counter, O(N) `mixNewCards` & `spot.js`,
+      single `levelInfo()` pass per render, active-screen-only progress bar updates, and zero forced
+      synchronous `offsetWidth` reflows per card.
+    - New features: 1-step Undo for flashcard ratings (`↩ Rückgängig` / `Z`), personal mnemonics
+      ("Eselsbrücken" in `babbler-notes-v1` on card backs, leech list, and vocab browser), full
+      Vocabulary Browser & Search (`browser.js`, opened from **Fortschritt**), `"Dieses Thema üben"`
+      targeted unit practice on **Grammatik**, ranked Italian voice selector + test button + auto-speak
+      toggle in **Mehr**, `🐢` slow audio on flashcards & feedback, desktop shortcuts (`R`/`S`/`Z`/`Space`/`Escape`),
+      and a11y polish (`:focus-visible`, `inert`, `aria-live`, `aria-current`, `aria-pressed`).
+  - **Simplified Fortschritt & Grammatik + iPhone PWA icon/name polish (`stats.js`, `grammar.js`, `manifest.json`, `index.html`, `sw.js`, `style.css`):**
+    - **Fortschritt** decluttered to ~1.5 iPhone screens: one top **Übersicht** card (Niveau,
+      compact bars to next Niveau, 3-tile glance for Wörter / Grammatik / Sätze, Wörterbuch & Suche,
+      and collapsible `Alle 5 Niveaus`), up to 5 compact **Schwierige Wörter** rows (with `"Alle N
+      anzeigen"` toggle), clean **Nächste 7 Tage** chart (`"Fällige Karten pro Tag"`), and closed-by-default
+      `<details>` sections for `Wörter nach Thema`, `Regel-Überblick`, and `Weitere Zahlen` (redundant
+      standalone Grammatik card removed).
+    - **Grammatik** simplified to an **Aktuelles Thema** hero card (`Erklärung` + `Üben` side by side,
+      or `Zufällig üben` once all 19 are done), simple filter pills (`Alle` · `Offen` · `Geschafft`),
+      strict linear `1 → 19` learning order, and a compact progress subtitle on the detail screen.
+    - **iPhone PWA name & icon refresh**: `manifest.json` (`name`/`short_name`: `"Talk-IT"`) and
+      `index.html` (`apple-touch-icon` 180×180, `icon-192`, `manifest.json`) carry `?v=talkit`
+      cache-busting, matched cleanly by `sw.js` (`ignoreSearch: true` and awaited `cache.put()`).
+  - **QA hardening (`progress.js`, `swipe.js`, `round.js`, `util.js`, `quiz.js`, `spot.js`):**
+    - Fixed SM-2 early-review check (`today < e.due` and `late = Math.max(0, daysBetween(e.due, today))`)
+      so cards reviewed early never get trapped due on their due date.
+    - Added `swiper.cancel()` cancelling in-flight fly-out timers on Quit and Undo + guarded `answer()`
+      with `if (!inSession) return;`.
+    - Added `isInteractiveControl()` so global `Enter`/`Space` shortcuts never hijack focused `<button>` controls.
+  - **Automated tests (`tests/talk-it.test.mjs`):** zero-dependency `node --test` suite (23 tests)
+    verifying SRS math, early-review safety, mid-fly swipe cancel/quit safety, grading, drills,
+    backup validation/rollback, audio ranking, PWA cache-busting, grammar progress, and full JSON +
+    `sw.js` integrity. All 20 `.js` files pass `node --check` and all 23 tests pass.
 
 ## iPhone: install & transfer progress
 1. On the iPhone open **Safari** → https://montys-spec.github.io/babbler/ (address keeps the old name) → Teilen (□↑) →
@@ -309,13 +380,15 @@
 - `drills.js` – drills built from the data: Artikel, Mehrzahl, Verbformen, Satz bauen
 - `grammar.js` – grammar units: current unit, explanations, Grammatik screen
 - `level.js` – Niveau 1–5, the session plan per Niveau, the progress line text
-- `stats.js` – the Fortschritt page (all progress details)
+- `stats.js` – the Fortschritt page (all progress details, rule overview, leeches with Eselsbrücken)
+- `browser.js` – vocabulary browser & search (all words, filters, audio, examples, Eselsbrücken)
 - `listen.js` – listening tasks (hear → choose, dictation)
 - `speak.js` – speaking: conversations as self-check cards
-- `app.js` – home screen "Heute", settings, putting a session together, loading the data,
+- `app.js` – home screen "Heute", settings, putting a session together, loading & indexing the data,
   registers the service worker
-- `backup.js` – backup & transfer of the progress (file)
-- `sw.js` – service worker: offline mode (list of all app files inside)
+- `backup.js` – validated atomic backup & transfer of the progress (file)
+- `sw.js` – service worker: stale-while-revalidate offline mode (list of all app files inside)
+- `tests/talk-it.test.mjs` – zero-dependency Node (`node --test`) automated verification suite
 - `manifest.json`, `icons/` – iPhone app name and icons
 - `data/vocab.json`, `data/vocab-2.json`, `data/vocab-3.json` – words of Stufe 1 / 2 / 3
   (`{ "it", "de", "cat", "g"?, "pl"? }`), order matters (most useful first); every `it` unique across all three
@@ -348,10 +421,9 @@
   - "la Borsa" (stock exchange) is written with a capital B, unlike "la borsa" (bag).
 
 ## Next
-- Monty: test Talk-IT on the iPhone (the home-screen icon and name update after reopening; if not,
-  remove the icon and add it again from Safari – the progress stays).
+- Monty: test the updated Talk-IT build locally (`start.command`) and on iPhone before pushing.
 - Ideas, not decided: a level 4 for sentences; feminine/plural forms for adjectives;
-  more conversations; own mnemonics ("Eselsbrücken") for difficult words.
+  more conversations.
 
 ## Open questions
 - Rename the GitHub repository / web address to "talk-it" too? Only together with re-installing

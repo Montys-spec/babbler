@@ -65,6 +65,12 @@ function itemStarted(kind, item) {
   return boxOf(cardKey(kind, item, "it-de")) >= 0 || boxOf(cardKey(kind, item, "de-it")) >= 0;
 }
 
+// Has the Italian→German card stabilised enough to unlock active German→Italian recall?
+function forwardStabilized(key) {
+  const entry = progress[key];
+  return Boolean(entry && entry.ivl > 0 && (entry.reps >= 2 || entry.ivl >= 3));
+}
+
 // The highest vocabulary Stufe that is open: Stufe 2 opens once 70 % of the Stufe 1 words
 // were answered right at least once, Stufe 3 likewise after Stufe 2.
 function unlockedStufe(allWords) {
@@ -90,15 +96,15 @@ function unlockedLevel(sentences) {
 }
 
 // All cards for a list of items, in both directions.
-// An item's German→Italian card only joins once its Italian→German card was answered
-// right – first you learn to recognise a word, then to recall it.
+// An item's German→Italian card joins once its Italian→German card has stabilised
+// (reps ≥ 2 or interval ≥ 3 days) – or immediately if the reverse card already has progress.
 function buildCards(kind, items) {
   const cards = [];
   for (const item of items) {
     const forward = makeCard(kind, item, "it-de");
     const backward = makeCard(kind, item, "de-it");
     cards.push(forward);
-    if (boxOf(forward.key) >= 1 || boxOf(backward.key) >= 0) cards.push(backward);
+    if (forwardStabilized(forward.key) || boxOf(backward.key) >= 0) cards.push(backward);
   }
   if (kind !== "satz") return cards;
 

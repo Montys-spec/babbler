@@ -1,13 +1,14 @@
-// Talk-IT – service worker: lets the app work offline (e.g. on the iPhone without internet).
+// Talk-IT – service worker: lets the app work offline and start instantly.
 //
-// Strategy "network first": with internet, every file is fetched fresh – so updates arrive
-// right away – and a copy is kept. Without internet (or if the network takes too long),
-// the kept copy is used. All app files are copied once when the service worker is installed.
+// Strategy "stale-while-revalidate": cached files are served right away for instant startup,
+// while a background fetch (with AbortController timeout) refreshes the cache for next time.
+// Offline HTML fallback (index.html) is strictly limited to navigation requests – never for
+// scripts or JSON data files.
 //
-// When you add a new file to the app, add it to FILES below.
+// When you add a new runtime file to the app, add it to FILES below and bump CACHE.
 
-const CACHE = "talk-it-v8";
-const NETWORK_TIMEOUT = 4000;  // ms – after this, use the kept copy instead of waiting
+const CACHE = "talk-it-v9";
+const NETWORK_TIMEOUT = 4000;  // ms – abort hanging network fetches cleanly
 
 const FILES = [
   "./",
@@ -30,6 +31,7 @@ const FILES = [
   "speak.js",
   "level.js",
   "stats.js",
+  "browser.js",
   "backup.js",
   "app.js",
   "data/vocab.json",
@@ -46,14 +48,14 @@ const FILES = [
   "icons/apple-touch-icon.png",
 ];
 
-// Install: copy all files, then take over straight away.
+// Install: precache all app files, then activate immediately.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())
   );
 });
 
-// Activate: remove copies from older versions.
+// Activate: remove caches from older versions and take control.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
@@ -63,43 +65,50 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Fetch from the network, but give up after NETWORK_TIMEOUT.
-function fromNetwork(url) {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("timeout")), NETWORK_TIMEOUT);
-    fetch(url, { cache: "no-cache" }).then(
-      (response) => {
-        clearTimeout(timer);
-        resolve(response);
-      },
-      (error) => {
-        clearTimeout(timer);
-        reject(error);
-      }
-    );
+// Fetch with AbortController timeout so slow connections do not hang background updates.
+function fetchWithTimeout(url) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), NETWORK_TIMEOUT) : null;
+  const options = controller ? { cache: "no-cache", signal: controller.signal } : { cache: "no-cache" };
+  return fetch(url, options).finally(() => {
+    if (timer) clearTimeout(timer);
   });
 }
 
 self.addEventListener("fetch", (event) => {
-  const url = new URL(event.request.url);
-  // Only our own files; everything else goes its normal way.
-  if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
-  url.search = "";  // "index.html?x=1" and "index.html" are the same file
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  url.search = "";  // "index.html?x=1" and "index.html" map to the same cached asset
+
+  const cacheKey = url.href;
+  const isNavigate = request.mode === "navigate";
 
   event.respondWith(
-    fromNetwork(url.href)
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(url.href, copy));
+    caches.open(CACHE).then((cache) =>
+      cache.match(cacheKey, { ignoreSearch: true }).then((cached) => {
+        const networkUpdate = fetchWithTimeout(cacheKey)
+          .then((response) => {
+            if (response && response.ok) {
+              return cache.put(cacheKey, response.clone()).then(() => response);
+            }
+            return response;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(networkUpdate);
+          return cached;
         }
-        return response;
+
+        return networkUpdate.then((response) => {
+          if (response) return response;
+          if (isNavigate) {
+            return cache.match("index.html").then((shell) => shell || new Response("Offline", { status: 503 }));
+          }
+          return new Response("Offline", { status: 503, statusText: "Offline" });
+        });
       })
-      .catch(() =>
-        caches
-          .match(url.href)
-          .then((kept) => kept || caches.match("index.html"))
-          .then((kept) => kept || fetch(event.request))  // nothing kept yet: try the network after all
-      )
+    )
   );
 });

@@ -23,17 +23,40 @@ function makeSpotTasks(sentences, count, rules) {
   if (!usable.some(canBeFaulty)) return [];
 
   // Draw sentences without repeats until the pool is used up, then start again.
-  // The faulty ones are picked with memory: rules you often miss come more often (rules.js).
+  // Uses Set lookups (O(N)) instead of repeated includes/splice.
   let queue = [];
+  let inQueue = new Set();
+  const refill = (list) => {
+    for (const s of shuffle(list)) {
+      if (!inQueue.has(s)) {
+        queue.push(s);
+        inQueue.add(s);
+      }
+    }
+  };
+
   const result = [];
   for (let t = 0; t < count; t++) {
-    if (queue.length < SPOT_SIZE) queue = queue.concat(shuffle(usable.filter((s) => !queue.includes(s))));
-    if (!queue.some(canBeFaulty)) queue = queue.concat(shuffle(usable.filter((s) => canBeFaulty(s) && !queue.includes(s))));
+    if (queue.length < SPOT_SIZE) refill(usable);
+    if (!queue.some(canBeFaulty)) refill(usable.filter(canBeFaulty));
     const mistakes = randomInt(1, 2);  // 1 or 2 faulty sentences
     const candidates = queue.filter(canBeFaulty);
     const faulty = takeByRule(candidates, mistakes);
-    for (const s of faulty) queue.splice(queue.indexOf(s), 1);
-    const correct = queue.splice(0, SPOT_SIZE - faulty.length);
+    const faultySet = new Set(faulty);
+    const correct = [];
+    const remaining = [];
+    const needCorrect = SPOT_SIZE - faulty.length;
+    for (const s of queue) {
+      if (faultySet.has(s)) {
+        inQueue.delete(s);
+      } else if (correct.length < needCorrect) {
+        correct.push(s);
+        inQueue.delete(s);
+      } else {
+        remaining.push(s);
+      }
+    }
+    queue = remaining;
     const entries = faulty
       .map((s) => ({ sentence: s, wrong: true, selected: false }))
       .concat(correct.map((s) => ({ sentence: s, wrong: false, selected: false })));
@@ -55,7 +78,9 @@ function showSpotTask(entries) {
   entries.forEach((entry, i) => {
     entry.selected = false;
     const tile = document.createElement("button");
+    tile.type = "button";
     tile.className = "spot-item";
+    tile.setAttribute("aria-pressed", "false");
     const text = document.createElement("span");
     text.className = "spot-text";
     text.textContent = entry.wrong ? entry.sentence.wrong : entry.sentence.it;
@@ -67,10 +92,12 @@ function showSpotTask(entries) {
 
 // Mark / unmark a sentence as "has a mistake".
 function toggleSpot(i) {
-  if (spotChecked) return;
+  if (spotChecked || !spotEntries[i]) return;
   const entry = spotEntries[i];
   entry.selected = !entry.selected;
-  $("spot-list").children[i].classList.toggle("selected", entry.selected);
+  const tile = $("spot-list").children[i];
+  tile.classList.toggle("selected", entry.selected);
+  tile.setAttribute("aria-pressed", String(entry.selected));
 }
 
 // Show which sentences were judged right, with corrections and rules.
@@ -115,14 +142,17 @@ function spotButton() {
   finishTask(misjudged.length === 0);
 }
 
-$("btn-spot").addEventListener("click", spotButton);
+if (typeof document !== "undefined" && $("btn-spot")) {
+  $("btn-spot").addEventListener("click", spotButton);
 
-// Keyboard (desktop): 1–4 mark a sentence, Enter checks / continues.
-document.addEventListener("keydown", (e) => {
-  if ($("screen-spot").classList.contains("hidden")) return;
-  if (e.key >= "1" && e.key <= String(SPOT_SIZE)) toggleSpot(Number(e.key) - 1);
-  else if (e.key === "Enter") {
-    e.preventDefault();
-    spotButton();
-  }
-});
+  // Keyboard (desktop): 1–4 mark a sentence, Enter/Space checks / continues.
+  document.addEventListener("keydown", (e) => {
+    if (isModifiedKey(e) || isTypingTarget(document.activeElement)) return;
+    if ($("screen-spot").classList.contains("hidden")) return;
+    if (e.key >= "1" && e.key <= String(SPOT_SIZE)) toggleSpot(Number(e.key) - 1);
+    else if (!isInteractiveControl(document.activeElement) && (e.key === "Enter" || (e.key === " " && spotChecked))) {
+      e.preventDefault();
+      spotButton();
+    }
+  });
+}

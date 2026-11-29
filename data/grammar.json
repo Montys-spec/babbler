@@ -319,7 +319,7 @@
         "why": "Vor s + Konsonant steht „lo“."
       },
       {
-        "text": "___amico di Marco è simpatico.",
+        "text": "___ amico di Marco è simpatico.",
         "answer": "L'",
         "options": [
           "L'",
@@ -352,7 +352,7 @@
         "why": "Vor s + Konsonant: „uno“."
       },
       {
-        "text": "Vorrei ___insalata.",
+        "text": "Vorrei ___ insalata.",
         "answer": "un'",
         "options": [
           "un'",
@@ -407,7 +407,7 @@
         "why": "Vor z steht „uno“."
       },
       {
-        "text": "___isola è bellissima.",
+        "text": "___ isola è bellissima.",
         "answer": "L'",
         "options": [
           "L'",
@@ -2882,7 +2882,7 @@
         "why": "su + il → sul."
       },
       {
-        "text": "Vengo ___ufficio.",
+        "text": "Vengo ___ ufficio.",
         "answer": "dall'",
         "options": [
           "dall'",

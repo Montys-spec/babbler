@@ -86,9 +86,13 @@ body {
   font-family: var(--font-text);
   color: var(--text);
   background: radial-gradient(120% 60% at 50% -10%, var(--accent-soft), transparent 60%) var(--bg);
-  background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 main {
@@ -966,9 +970,9 @@ body.with-tabs .tabbar {
 
 .leech-list li {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.95rem;
 }
@@ -977,9 +981,62 @@ body.with-tabs .tabbar {
   border-bottom: none;
 }
 
+.leech-row-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .leech-list .leech-de {
   color: var(--text-2);
   text-align: right;
+}
+
+.leech-note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.leech-note {
+  font-size: 0.82rem;
+  color: var(--text-2);
+  line-height: 1.35;
+}
+
+.leech-note:empty {
+  display: none;
+}
+
+.leech-note-btn {
+  padding: 2px 4px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.note-editor {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.note-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font: 0.9rem var(--font-text);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+}
+
+.note-save {
+  width: auto;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  border-radius: var(--r-s);
 }
 
 /* The five Niveaus as a short route */
@@ -1091,6 +1148,31 @@ body.with-tabs .tabbar {
 }
 
 /* Name of the current section under the bar ("Wiederholen", "Nochmal" …) */
+.topbar-meta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  margin: -6px 0 0;
+}
+
+.topbar-meta .topbar-section {
+  margin: 0;
+}
+
+.undo-btn {
+  position: absolute;
+  right: 0;
+  padding: 4px 10px;
+  font: 600 0.78rem var(--font-ui);
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
 .topbar-section {
   margin: -6px 0 0;
   font: 600 0.75rem var(--font-ui);
@@ -1291,24 +1373,92 @@ body.with-tabs .tabbar {
 
 .card.revealed .card-back,
 .card.revealed .divider,
-.card.revealed .card-extra {
+.card.revealed .card-extra,
+.card.revealed .card-example,
+.card.revealed .card-note-box {
   opacity: 1;
   transform: none;
+}
+
+.card:not(.revealed) .card-example,
+.card:not(.revealed) .card-note-box {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-example {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-radius: var(--r-s);
+  transition: opacity 0.25s;
+}
+
+.card-example:empty {
+  display: none;
+}
+
+.card-example-it {
+  font-size: 0.92rem;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.card-example-de {
+  font-size: 0.82rem;
+  color: var(--text-2);
+  line-height: 1.35;
+}
+
+.card-note-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+  transition: opacity 0.25s;
+}
+
+.card-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+}
+
+.card-note-text {
+  font-size: 0.84rem;
+  color: var(--warm);
+  line-height: 1.35;
+}
+
+.card-note-text:empty {
+  display: none;
+}
+
+.card-note-btn {
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  color: var(--text-3);
 }
 
 .card.revealed .hint-before {
   display: none;
 }
 
-/* 🔊 pronunciation button (audio.js) */
+/* 🔊 / 🐢 pronunciation buttons (audio.js) */
 .speak-btn {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface-2);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -1317,14 +1467,16 @@ body.with-tabs .tabbar {
   transform: scale(0.92);
 }
 
-.card-speak {
+.card-audio {
   position: absolute;
   right: 14px;
   bottom: 12px;
+  display: flex;
+  gap: 6px;
 }
 
-/* German→Italian: no 🔊 before revealing, it would give the answer away */
-.card.italian-hidden:not(.revealed) .card-speak {
+/* German→Italian: no audio buttons before revealing, they would give the answer away */
+.card.italian-hidden:not(.revealed) .card-audio {
   display: none;
 }
 
@@ -1878,4 +2030,424 @@ body.with-tabs .tabbar {
   flex-direction: column;
   gap: 10px;
   margin-top: auto;
+}
+
+
+/* ---------- Accent bar & character-level diff (quiz.js) ---------- */
+
+.quiz-type {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.accent-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.accent-key {
+  padding: 10px 0;
+  font: 600 1.1rem var(--font-it);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.accent-key:active {
+  transform: scale(0.94);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.quiz-audio-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.quiz-diff {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  padding: 6px 10px;
+  background: var(--surface);
+  border-radius: var(--r-s);
+}
+
+.quiz-diff-label {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.quiz-diff-line {
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.diff-same {
+  color: var(--text);
+}
+
+.diff-del {
+  color: var(--danger);
+  text-decoration: line-through;
+  background: var(--danger-soft);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.diff-ins {
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--accent-soft);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* ---------- Audio settings in Mehr ---------- */
+
+.voice-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.voice-select,
+.vocab-select {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  font: 0.92rem var(--font-text);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-s);
+}
+
+.voice-test-btn {
+  width: auto;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  border-radius: var(--r-s);
+}
+
+.voice-warning {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--warm);
+  background: var(--warm-soft);
+  border-radius: var(--r-s);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---------- Vocabulary browser & search (browser.js) ---------- */
+
+.vocab-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vocab-head-text {
+  min-width: 0;
+}
+
+.vocab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vocab-search {
+  width: 100%;
+  padding: 13px 14px;
+  font: 1rem var(--font-text);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-m);
+}
+
+.vocab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vocab-chip {
+  padding: 7px 12px;
+  font: 600 0.82rem var(--font-ui);
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vocab-chip.active {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.vocab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vocab-empty {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.vocab-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+}
+
+.vocab-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vocab-item-words {
+  min-width: 0;
+  flex: 1;
+}
+
+.vocab-it {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.vocab-de {
+  font-size: 0.92rem;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+
+.vocab-item-audio {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vocab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+.vocab-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: 600 0.74rem var(--font-ui);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.vocab-badge.state-sicher {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.vocab-badge.state-faellig {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.vocab-badge.state-schwierig {
+  color: var(--warm);
+  background: var(--warm-soft);
+}
+
+.vocab-pl {
+  color: var(--text-2);
+}
+
+.vocab-example {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-radius: var(--r-s);
+}
+
+.vocab-example-it {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.vocab-example-de {
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+
+/* ---------- Simplified Fortschritt collapsible details ---------- */
+
+.stats-sub {
+  margin: -6px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-2);
+}
+
+.stats-details {
+  padding: 0;
+}
+
+.stats-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stats-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.stats-summary-title {
+  font: 600 0.96rem var(--font-ui);
+  color: var(--text);
+}
+
+.stats-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stats-details[open] > summary .chevron {
+  transform: rotate(225deg);
+}
+
+.stats-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 18px 18px;
+}
+
+.stats-details-inline {
+  border-top: 1px solid var(--line);
+  margin: 2px -18px -18px;
+  border-radius: 0;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.stats-details-inline > summary {
+  padding: 14px 18px;
+}
+
+.stats-details-inline .level-route {
+  padding: 0 18px 18px;
+  margin-top: 0;
+}
+
+/* ---------- Simplified Grammatik hero & linear 1→19 list ---------- */
+
+.grammar-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grammar-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: linear-gradient(155deg, var(--hero-a), var(--hero-b));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-l);
+}
+
+.grammar-hero-title {
+  margin: -4px 0 0;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.grammar-hero-prog {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grammar-hero-meta {
+  font-size: 0.82rem;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.grammar-hero-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.grammar-hero-actions .btn {
+  padding: 13px 10px;
+  font-size: 0.96rem;
+}
+
+.grammar-row.is-current {
+  border-color: var(--accent);
+}
+
+.grammar-status.partial {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.grammar-detail-progress {
+  margin: -4px 4px 0;
+  font-size: 0.85rem;
+  color: var(--text-2);
 }
